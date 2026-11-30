@@ -12310,6 +12310,11 @@
     "source_fingerprint": "be770f345e3ac0f1b03b9271a8c93b0ddcba2582a92362016e06e2d8fbff52ce"
   },
   {
+    "reference": "ACI0106501",
+    "summary": "macOS Sequoia で実行中に、4D Server がクラッシュすることがありました。",
+    "source_fingerprint": "063c764099ffb65530d46d078c13e409ea35b9ab4fb2098e7fb23d93bf3c171e"
+  },
+  {
     "reference": "ACI0106502",
     "summary": "従来の出力（リスト）フォームでピクチャが描画されなくなり、ピクチャフィールドやピクチャ変数がリスト上で空のエリアとして表示されていました。",
     "source_fingerprint": "ce97c60d3bde6bcd082aaaa29210b27313d27b90fda4cbf942c36bd71e4407c5"
@@ -12470,6 +12475,11 @@
     "source_fingerprint": "d63ccf1e9d12bfa1d5f80d9e2118e1dceb8a464ae0cb06ef2bc48b0600f89586"
   },
   {
+    "reference": "ACI0106599",
+    "summary": "マージしたサーバーを Windows サービスとして実行している場合、[SET UPDATE FOLDER](https://developer.4d.com/docs/ja/commands/set-update-folder)でアップデートフォルダーを設定し、[RESTART 4D](https://developer.4d.com/docs/ja/commands/restart-4d)で再起動すると、その後の自動アップデートが機能していませんでした。",
+    "source_fingerprint": "a2d9cb22be6ba06a15143a712ad36ce867d83cb3f0d1177b39ba65d3f348b6e0"
+  },
+  {
     "reference": "ACI0106604",
     "summary": "コードエディターで、ブロックコメントの終わり（`*/`）がありません、という誤った警告が表示されることがあり、編集や保存の後も画面に残っていました。この警告は、メソッドエディターを閉じるか、シンタックスチェックを再実行するまで消えませんでした。",
     "source_fingerprint": "6385c4073bcada5700c17a2c1ff60bb7a2f457d7b8e623a4270530a6cadd1944"
@@ -12483,6 +12493,11 @@
     "reference": "ACI0106606",
     "summary": "4D Write Pro ドキュメントで、表の直後にカラムブレークまたはページブレークを挿入した場合、[WP Get breaks](https://developer.4d.com/docs/ja/WritePro/commands/wp-get-breaks) が表の外にあるブレークではなく、表の中にある文字のレンジ（[WP Table range](https://developer.4d.com/docs/ja/WritePro/commands/wp-table-range) で取得されるもの）を返していました。現在は、表の後に配置されたブレークも [WP Insert break](https://developer.4d.com/docs/ja/WritePro/commands/wp-insert-break) と `wk replace` で除去できます。ただし、表の末尾に空の段落としてブレークを追加することはできません。",
     "source_fingerprint": "3fe0bdd37221709b70ed0a5194788a002252f6611ebff62f15b97328b96e1787"
+  },
+  {
+    "reference": "ACI0106608",
+    "summary": "2つの外部ボリュームのパスとファイル名が同じ場合、4D はそれらを区別できませんでした。",
+    "source_fingerprint": "02bc1df55eb7eaa2530bed06bedbdbc790d63c2ffb16a6f81d7c4435ade1a8c5"
   },
   {
     "reference": "ACI0106610",
@@ -12535,6 +12550,11 @@
     "source_fingerprint": "30b2a5fcf25d2c01171b851c44ed64c0491082fb649b351c963a386ff630eede"
   },
   {
+    "reference": "ACI0106650",
+    "summary": "画像属性がエンティティ間で共有されず、新しく作成されたエンティティごとにキャッシュへコピーされていました。",
+    "source_fingerprint": "d10bea7bad0d5dc160147afe713fae88985dbd7f28b07b183f8e0ad06a8f919e"
+  },
+  {
     "reference": "ACI0106651",
     "summary": "コンポーネントクラスのインスタンスを ORDA クラスの `server` メンバー関数に渡すと、標準オブジェクトに変換され、クラスのアイデンティティが失われていました。`local` メンバー関数であればクラスはそのまま保持されていました。これは 21 R4 で発生したリグレッションでした。",
     "source_fingerprint": "e4f9a38599a711c84a7bcee4e9dd76e81567ddabe2dab6bd1dcdd89287db9ae5"
@@ -12546,8 +12566,8 @@
   },
   {
     "reference": "ACI0106654",
-    "summary": "`ck shared` オプションを指定して [OB Copy](https://developer.4d.com/docs/ja/commands/ob-copy) を実行した場合、入れ子にされたオブジェクトに格納された `4D.CryptoKey` のインスタンスが保持されず、共有コピーではそれらのプロパティが失われていました。",
-    "source_fingerprint": "56027d20ffebcc5de491872f650bd83d8f486602db60c908fe53f079081d2ada"
+    "summary": "`ck shared`オプションを指定して[OB Copy](https://developer.4d.com/docs/ja/commands/ob-copy)を実行すると、入れ子になったオブジェクト内の`4D.CryptoKey`インスタンスが保持されず、共有コピーから失われていました。",
+    "source_fingerprint": "4b271d8d820e927ccaa5304975676f374ac82d5d4a8b03cc9cd19d5528b23fe6"
   },
   {
     "reference": "ACI0106657",
@@ -12566,8 +12586,8 @@
   },
   {
     "reference": "ACI0106664",
-    "summary": "macOS で、サイズの大きなクラスを含むプロジェクトを初めてコンパイルすると失敗することがありましたが、再度コンパイルすると成功していました。この現象はクラスファイルのサイズに依存していました。",
-    "source_fingerprint": "8c6fd0bf10da6743210ae9d727351b7c99ef7ddf606ce9dc5e349986112ffb64"
+    "summary": "macOS で、クラスファイルのサイズに依存して、プロジェクトの初回コンパイルが失敗することがありました。再度コンパイルすると成功していました。",
+    "source_fingerprint": "9feae53d44fb2c0d4801e93b9a95d9a3ebbfba3fc38a45d4215f81e4ac3a309f"
   },
   {
     "reference": "ACI0106670",
@@ -12585,6 +12605,16 @@
     "source_fingerprint": "fc6dbf334f909a06ed5276ec78d11bc4eb342bedd43ae5d1d6f21bb0161ce876"
   },
   {
+    "reference": "ACI0106685",
+    "summary": "データベースパラメーター135の定数名が誤っていました。このパラメーターは QUIC セッションタイムアウトの設定でした。",
+    "source_fingerprint": "2feec798cde7226a3828b1423090554d04c6e8686bb5250598e7e13c9e811812"
+  },
+  {
+    "reference": "ACI0106686",
+    "summary": "`4D Volume Desktop.4DE`ファイルがすでに署名されている場合、SignTool エラー`0x800700C1`が発生してビルドに失敗していました。",
+    "source_fingerprint": "80110a5f54ae820cfeea6a1eb3a4aa42209b933fb887c473eb9740a07c7ab21c"
+  },
+  {
     "reference": "ACI0106688",
     "summary": "Mac 版で Liquid Glass テーマが有効にされている場合、リストフォームに配置した四角オブジェクトが、出力の各行に表示されませんでした。",
     "source_fingerprint": "dffc6a29763a363b6cf7c17d2e39573931bc0b033eb911454a411e46371ba4f8"
@@ -12595,8 +12625,28 @@
     "source_fingerprint": "c4c5f7f98ac1999f0eb733f1d4d5c911e30b4b18c5c103d4edbd9e86445a5103"
   },
   {
+    "reference": "ACI0106690",
+    "summary": "4D を再起動せずに1時間以上実行し続けると、`NO_LICENSE_OEMMAKER`が報告されることがありました。",
+    "source_fingerprint": "3d1f8aa7c47c749fd55f6866938bddca578f1be95451f5baf765e8d98fd5219d"
+  },
+  {
+    "reference": "ACI0106692",
+    "summary": "オブジェクトフィールドに保存された4D Write Pro ドキュメントの画像データが、逐次処理の[QUERY](https://developer.4d.com/docs/ja/commands/query)またはレコードループの後も割り当てられたままになっていました。[FLUSH CACHE](https://developer.4d.com/docs/ja/commands/flush-cache)を呼び出しても解放されませんでした。",
+    "source_fingerprint": "7853245b94073bfe152fcf68bd6cc2ba9371dcdb619d2ef1a2bce2efa8ad6bd9"
+  },
+  {
+    "reference": "ACI0106693",
+    "summary": "macOS GoldenGateで、4D Serverを使用してプロジェクトを開く際に、Cmd+Oショートカットを使うと4Dがクラッシュすることがありました。",
+    "source_fingerprint": "84d7a7c17622021482a643f88ff78e6674373317b19d9f184ebac4f96549c651"
+  },
+  {
     "reference": "ACI0106695",
     "summary": "Silicon コンパイラーが一部の文字列リテラルを誤って解釈しており、たとえば `\" &\"` を `\"…\"` として扱っていました。",
     "source_fingerprint": "ad903a5adaf7c939fa7800924443fdb08e8c6082b41ac5bed350d226a07e647e"
+  },
+  {
+    "reference": "ACI0106706",
+    "summary": "Windows 版で、埋め込みブラウザーが作成される前に Web エリアのウィンドウを閉じると、CEFで4Dがクラッシュすることがありました。",
+    "source_fingerprint": "360bafa2217aa703f80211ffdf98011c5fe101656ad78afaad05e81f60cb839c"
   }
 ]

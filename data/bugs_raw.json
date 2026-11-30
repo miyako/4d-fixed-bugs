@@ -27896,7 +27896,8 @@
     ],
     "versions": [
       "20",
-      "21_r5"
+      "21_r5",
+      "21.2_hf2"
     ]
   },
   {
@@ -28139,6 +28140,7 @@
       "4D Server may be unresponsive due to the CPU load in the Network Manager process."
     ],
     "versions": [
+      "21_r4",
       "21_r5",
       "21.2_hf2"
     ]
@@ -28362,6 +28364,16 @@
     "versions": [
       "21_r4",
       "21.2"
+    ]
+  },
+  {
+    "reference": "ACI0106501",
+    "raw_summary": "Crash 4D Server on Mac Os Sequoia",
+    "raw_summary_variants": [
+      "Crash 4D Server on Mac Os Sequoia"
+    ],
+    "versions": [
+      "21"
     ]
   },
   {
@@ -28631,6 +28643,7 @@
       "Assertion failure (SIGABRT) in QuicNetwork / ngtcp2 expiry timer handler that cause 4D Server to crash"
     ],
     "versions": [
+      "21_r4",
       "21_r5",
       "21.2_hf2"
     ]
@@ -28727,6 +28740,16 @@
     ]
   },
   {
+    "reference": "ACI0106599",
+    "raw_summary": "[DUMP] SET UPDATE FOLDER + RESTART 4D auto-update does not work when the merged server runs as a Windows Service",
+    "raw_summary_variants": [
+      "[DUMP] SET UPDATE FOLDER + RESTART 4D auto-update does not work when the merged server runs as a Windows Service"
+    ],
+    "versions": [
+      "21"
+    ]
+  },
+  {
     "reference": "ACI0106604",
     "raw_summary": "Code Editor shows false “Missing end of block comment (*/)” warning that does not clear after editing or saving",
     "raw_summary_variants": [
@@ -28756,6 +28779,16 @@
     "versions": [
       "21_r5",
       "21.2_hf2"
+    ]
+  },
+  {
+    "reference": "ACI0106608",
+    "raw_summary": "4D has no way to distinguish 2 different external volume if path and file name is identical",
+    "raw_summary_variants": [
+      "4D has no way to distinguish 2 different external volume if path and file name is identical"
+    ],
+    "versions": [
+      "21"
     ]
   },
   {
@@ -28840,7 +28873,8 @@
       "[4DWP] Transparent cell backgrounds are lost when table cells are vertically merged"
     ],
     "versions": [
-      "21_r5"
+      "21_r5",
+      "21.2_hf2"
     ]
   },
   {
@@ -28858,13 +28892,22 @@
     "reference": "ACI0106646",
     "raw_summary": "4D View Pro: French localization in the Find/Replace dialog contains some english text.",
     "raw_summary_variants": [
-      "4D View Pro: French localization in the Find/Replace dialog contains some english text.",
-      "4D View Pro: French localization of the Find/Replace dialog"
+      "4D View Pro: French localization in the Find/Replace dialog contains some english text."
     ],
     "versions": [
       "21",
       "21_r4_hf1",
       "21_r5"
+    ]
+  },
+  {
+    "reference": "ACI0106650",
+    "raw_summary": "Picture attribute is copied into the cache for every new entity instead of being shared",
+    "raw_summary_variants": [
+      "Picture attribute is copied into the cache for every new entity instead of being shared"
+    ],
+    "versions": [
+      "21_r4"
     ]
   },
   {
@@ -28891,9 +28934,9 @@
   },
   {
     "reference": "ACI0106654",
-    "raw_summary": "OB Copy with ck shared does not preserve 4D.CryptoKey instances in nested objects",
+    "raw_summary": "The command 'OB Copy' with 'ck shared' option doesn't preserve 4D.CryptoKey instances in nested objects",
     "raw_summary_variants": [
-      "OB Copy with ck shared does not preserve 4D.CryptoKey instances in nested objects"
+      "The command 'OB Copy' with 'ck shared' option doesn't preserve 4D.CryptoKey instances in nested objects"
     ],
     "versions": [
       "21",
@@ -28933,9 +28976,9 @@
   },
   {
     "reference": "ACI0106664",
-    "raw_summary": "Compiling a project for the first time with a big class may fail if many of function in the class (depends of the cache). The second compilation works; macOS only",
+    "raw_summary": "Compiling a project for the first time with a big class may fail if many functions in the class (depends of the cache). The second compilation works; macOS only",
     "raw_summary_variants": [
-      "Compiling a project for the first time with a big class may fail if many of function in the class (depends of the cache). The second compilation works; macOS only"
+      "Compiling a project for the first time with a big class may fail if many functions in the class (depends of the cache). The second compilation works; macOS only"
     ],
     "versions": [
       "21",
@@ -28976,6 +29019,28 @@
     ]
   },
   {
+    "reference": "ACI0106685",
+    "raw_summary": "Wrong constant name for database parameter #135",
+    "raw_summary_variants": [
+      "Wrong constant name for database parameter #135"
+    ],
+    "versions": [
+      "21_r4",
+      "21_r5"
+    ]
+  },
+  {
+    "reference": "ACI0106686",
+    "raw_summary": "since 4D Volume Desktop.4DE file is signed , building failed with SignTool in error \"0x800700C1\"",
+    "raw_summary_variants": [
+      "since 4D Volume Desktop.4DE file is signed , building failed with SignTool in error \"0x800700C1\""
+    ],
+    "versions": [
+      "21",
+      "21_r5"
+    ]
+  },
+  {
     "reference": "ACI0106688",
     "raw_summary": "Rectangle not displaying in each row of output form in 4D 21 R5",
     "raw_summary_variants": [
@@ -28997,10 +29062,55 @@
     ]
   },
   {
+    "reference": "ACI0106690",
+    "raw_summary": "NO_LICENSE_OEMMAKER if 4D has been running for more than an hour without a restart",
+    "raw_summary_variants": [
+      "NO_LICENSE_OEMMAKER if 4D has been running for more than an hour without a restart"
+    ],
+    "versions": [
+      "21_r4",
+      "21_r5"
+    ]
+  },
+  {
+    "reference": "ACI0106692",
+    "raw_summary": "The image data of 4D Write Pro documents stored in an Object field stays allocated after a sequential QUERY or a record loop and is not released by FLUSH CACHE(*)",
+    "raw_summary_variants": [
+      "The image data of 4D Write Pro documents stored in an Object field stays allocated after a sequential QUERY or a record loop and is not released by FLUSH CACHE(*)"
+    ],
+    "versions": [
+      "21_r4",
+      "21_r5"
+    ]
+  },
+  {
+    "reference": "ACI0106693",
+    "raw_summary": "Possible crash when opening a project with the 4D Server by using shortcuts (Cmd+O) in macOS GoldenGate.",
+    "raw_summary_variants": [
+      "Possible crash when opening a project with the 4D Server by using shortcuts (Cmd+O) in macOS GoldenGate."
+    ],
+    "versions": [
+      "21",
+      "21_r5"
+    ]
+  },
+  {
     "reference": "ACI0106695",
     "raw_summary": "Silicon compiler confuses some string literals. For instance, \" &\" considered as \"…\".",
     "raw_summary_variants": [
       "Silicon compiler confuses some string literals. For instance, \" &\" considered as \"…\"."
+    ],
+    "versions": [
+      "21",
+      "21_r4",
+      "21_r5"
+    ]
+  },
+  {
+    "reference": "ACI0106706",
+    "raw_summary": "[Windows][Web Area] 4D crashes in CEF when a Web Area's window is closed before its embedded browser is created",
+    "raw_summary_variants": [
+      "[Windows][Web Area] 4D crashes in CEF when a Web Area's window is closed before its embedded browser is created"
     ],
     "versions": [
       "21",

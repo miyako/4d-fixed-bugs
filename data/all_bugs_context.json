@@ -35802,7 +35802,8 @@
     "raw_summary": "Non-thread-safe trigger silently stops running on REST inserts/updates in compiled mode (100 \"REST\" processes limit)",
     "versions": [
       "20",
-      "21_r5"
+      "21_r5",
+      "21.2_hf2"
     ],
     "jp_notes": [
       "コンパイルモードのみ。REST APIでエンティティを更新した場合，スレッドアンセーフなトリガが`100`回までは実行されますが，その後は実行されず，エラーが返されこともありませんでした。"
@@ -36106,6 +36107,7 @@
     "reference": "ACI0106443",
     "raw_summary": "4D Server may be unresponsive due to the CPU load in the Network Manager process.",
     "versions": [
+      "21_r4",
       "21_r5",
       "21.2_hf2"
     ],
@@ -36413,6 +36415,15 @@
     "matched_commands": []
   },
   {
+    "reference": "ACI0106501",
+    "raw_summary": "Crash 4D Server on Mac Os Sequoia",
+    "versions": [
+      "21"
+    ],
+    "jp_notes": [],
+    "matched_commands": []
+  },
+  {
     "reference": "ACI0106502",
     "raw_summary": "It is no longer possible to display pictures in the classic output layout.",
     "versions": [
@@ -36715,6 +36726,7 @@
     "reference": "ACI0106554",
     "raw_summary": "Assertion failure (SIGABRT) in QuicNetwork / ngtcp2 expiry timer handler that cause 4D Server to crash",
     "versions": [
+      "21_r4",
       "21_r5",
       "21.2_hf2"
     ],
@@ -36859,6 +36871,24 @@
     ]
   },
   {
+    "reference": "ACI0106599",
+    "raw_summary": "[DUMP] SET UPDATE FOLDER + RESTART 4D auto-update does not work when the merged server runs as a Windows Service",
+    "versions": [
+      "21"
+    ],
+    "jp_notes": [],
+    "matched_commands": [
+      {
+        "title": "RESTART 4D",
+        "url": "https://developer.4d.com/docs/commands/restart-4d"
+      },
+      {
+        "title": "SET UPDATE FOLDER",
+        "url": "https://developer.4d.com/docs/commands/set-update-folder"
+      }
+    ]
+  },
+  {
     "reference": "ACI0106604",
     "raw_summary": "Code Editor shows false “Missing end of block comment (*/)” warning that does not clear after editing or saving",
     "versions": [
@@ -36905,6 +36935,15 @@
         "url": "https://developer.4d.com/docs/WritePro/commands/wp-table-range"
       }
     ]
+  },
+  {
+    "reference": "ACI0106608",
+    "raw_summary": "4D has no way to distinguish 2 different external volume if path and file name is identical",
+    "versions": [
+      "21"
+    ],
+    "jp_notes": [],
+    "matched_commands": []
   },
   {
     "reference": "ACI0106610",
@@ -37004,7 +37043,8 @@
     "reference": "ACI0106636",
     "raw_summary": "[4DWP] Transparent cell backgrounds are lost when table cells are vertically merged",
     "versions": [
-      "21_r5"
+      "21_r5",
+      "21.2_hf2"
     ],
     "jp_notes": [
       "背景色が透明に設定されたWrite Proドキュメントの表のセルを垂直に結合した場合，セルの背景色が透明ではなくなりました。"
@@ -37034,6 +37074,15 @@
     "jp_notes": [
       "フランス語版のみ。検索＆置換ダイアログにローカライズされていない箇所がありました。"
     ],
+    "matched_commands": []
+  },
+  {
+    "reference": "ACI0106650",
+    "raw_summary": "Picture attribute is copied into the cache for every new entity instead of being shared",
+    "versions": [
+      "21_r4"
+    ],
+    "jp_notes": [],
     "matched_commands": []
   },
   {
@@ -37067,7 +37116,7 @@
   },
   {
     "reference": "ACI0106654",
-    "raw_summary": "OB Copy with ck shared does not preserve 4D.CryptoKey instances in nested objects",
+    "raw_summary": "The command 'OB Copy' with 'ck shared' option doesn't preserve 4D.CryptoKey instances in nested objects",
     "versions": [
       "21",
       "21_r5"
@@ -37123,7 +37172,7 @@
   },
   {
     "reference": "ACI0106664",
-    "raw_summary": "Compiling a project for the first time with a big class may fail if many of function in the class (depends of the cache). The second compilation works; macOS only",
+    "raw_summary": "Compiling a project for the first time with a big class may fail if many functions in the class (depends of the cache). The second compilation works; macOS only",
     "versions": [
       "21",
       "21_r4",
@@ -37169,6 +37218,28 @@
     "matched_commands": []
   },
   {
+    "reference": "ACI0106685",
+    "raw_summary": "Wrong constant name for database parameter #135",
+    "versions": [
+      "21_r4",
+      "21_r5"
+    ],
+    "jp_notes": [
+      "データベースパラメーター`QUIC session timeout(135)`の定数名が間違っていました。"
+    ],
+    "matched_commands": []
+  },
+  {
+    "reference": "ACI0106686",
+    "raw_summary": "since 4D Volume Desktop.4DE file is signed , building failed with SignTool in error \"0x800700C1\"",
+    "versions": [
+      "21",
+      "21_r5"
+    ],
+    "jp_notes": [],
+    "matched_commands": []
+  },
+  {
     "reference": "ACI0106688",
     "raw_summary": "Rectangle not displaying in each row of output form in 4D 21 R5",
     "versions": [
@@ -37192,8 +37263,58 @@
     "matched_commands": []
   },
   {
+    "reference": "ACI0106690",
+    "raw_summary": "NO_LICENSE_OEMMAKER if 4D has been running for more than an hour without a restart",
+    "versions": [
+      "21_r4",
+      "21_r5"
+    ],
+    "jp_notes": [],
+    "matched_commands": []
+  },
+  {
+    "reference": "ACI0106692",
+    "raw_summary": "The image data of 4D Write Pro documents stored in an Object field stays allocated after a sequential QUERY or a record loop and is not released by FLUSH CACHE(*)",
+    "versions": [
+      "21_r4",
+      "21_r5"
+    ],
+    "jp_notes": [],
+    "matched_commands": [
+      {
+        "title": "FLUSH CACHE",
+        "url": "https://developer.4d.com/docs/commands/flush-cache"
+      },
+      {
+        "title": "QUERY",
+        "url": "https://developer.4d.com/docs/commands/query"
+      }
+    ]
+  },
+  {
+    "reference": "ACI0106693",
+    "raw_summary": "Possible crash when opening a project with the 4D Server by using shortcuts (Cmd+O) in macOS GoldenGate.",
+    "versions": [
+      "21",
+      "21_r5"
+    ],
+    "jp_notes": [],
+    "matched_commands": []
+  },
+  {
     "reference": "ACI0106695",
     "raw_summary": "Silicon compiler confuses some string literals. For instance, \" &\" considered as \"…\".",
+    "versions": [
+      "21",
+      "21_r4",
+      "21_r5"
+    ],
+    "jp_notes": [],
+    "matched_commands": []
+  },
+  {
+    "reference": "ACI0106706",
+    "raw_summary": "[Windows][Web Area] 4D crashes in CEF when a Web Area's window is closed before its embedded browser is created",
     "versions": [
       "21",
       "21_r4",
