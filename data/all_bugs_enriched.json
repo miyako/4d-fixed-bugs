@@ -14031,6 +14031,11 @@
     "commands": []
   },
   {
+    "reference": "ACI0106501",
+    "summary": "4D Server could crash when running on macOS Sequoia.",
+    "commands": []
+  },
+  {
     "reference": "ACI0106502",
     "summary": "Pictures were no longer drawn in classic output (list) forms: picture fields and variables simply rendered as empty areas in the list.",
     "commands": []
@@ -14201,6 +14206,14 @@
     "commands": []
   },
   {
+    "reference": "ACI0106599",
+    "summary": "When a merged server ran as a Windows Service, automatic updates did not work after setting the update folder with [SET UPDATE FOLDER](https://developer.4d.com/docs/commands/set-update-folder) and restarting with [RESTART 4D](https://developer.4d.com/docs/commands/restart-4d).",
+    "commands": [
+      "SET UPDATE FOLDER",
+      "RESTART 4D"
+    ]
+  },
+  {
     "reference": "ACI0106604",
     "summary": "The code editor could show a false \"Missing end of block comment (`*/`)\" warning that stayed on screen after editing or saving. It only went away once the method editor was closed or the syntax check was run again.",
     "commands": []
@@ -14218,6 +14231,11 @@
       "WP Table range",
       "WP Insert break"
     ]
+  },
+  {
+    "reference": "ACI0106608",
+    "summary": "4D could not distinguish two external volumes when both had the same path and file name.",
+    "commands": []
   },
   {
     "reference": "ACI0106610",
@@ -14275,6 +14293,11 @@
     "commands": []
   },
   {
+    "reference": "ACI0106650",
+    "summary": "The picture attribute was copied into the cache for each newly created entity instead of being shared between entities.",
+    "commands": []
+  },
+  {
     "reference": "ACI0106651",
     "summary": "Passing an instance of a component class to a `server` member function of an ORDA class converted it into a plain object, so it lost its class identity. A `local` member function kept the class intact. This was a regression in 21 R4.",
     "commands": []
@@ -14286,7 +14309,7 @@
   },
   {
     "reference": "ACI0106654",
-    "summary": "Calling [OB Copy](https://developer.4d.com/docs/commands/ob-copy) with the `ck shared` option did not preserve `4D.CryptoKey` instances stored in nested objects, so those properties were lost in the shared copy.",
+    "summary": "Calling [OB Copy](https://developer.4d.com/docs/commands/ob-copy) with the `ck shared` option did not preserve `4D.CryptoKey` instances in nested objects, so those instances were lost in the shared copy.",
     "commands": [
       "OB Copy"
     ]
@@ -14308,7 +14331,7 @@
   },
   {
     "reference": "ACI0106664",
-    "summary": "On macOS, compiling a project for the first time could fail when it contained a large class; the failure depended on the class file size. Compiling the project again succeeded.",
+    "summary": "On macOS, the first compilation of a project could fail when a class file was large; the failure depended on the file size. Compiling the project again succeeded.",
     "commands": []
   },
   {
@@ -14329,6 +14352,16 @@
     "commands": []
   },
   {
+    "reference": "ACI0106685",
+    "summary": "The constant name for database parameter 135 was incorrect; the parameter is the QUIC session timeout setting.",
+    "commands": []
+  },
+  {
+    "reference": "ACI0106686",
+    "summary": "Building failed with SignTool error `0x800700C1` when the `4D Volume Desktop.4DE` file was already signed.",
+    "commands": []
+  },
+  {
     "reference": "ACI0106688",
     "summary": "On macOS with the Liquid Glass theme enabled, a rectangle object placed in a list form was not drawn in each row of the output.",
     "commands": []
@@ -14339,8 +14372,31 @@
     "commands": []
   },
   {
+    "reference": "ACI0106690",
+    "summary": "After 4D had been running for more than an hour without a restart, it could report `NO_LICENSE_OEMMAKER`.",
+    "commands": []
+  },
+  {
+    "reference": "ACI0106692",
+    "summary": "Image data from 4D Write Pro documents stored in an Object field remained allocated after a sequential [QUERY](https://developer.4d.com/docs/commands/query) or a record loop. Calling [FLUSH CACHE](https://developer.4d.com/docs/commands/flush-cache) did not release it.",
+    "commands": [
+      "QUERY",
+      "FLUSH CACHE"
+    ]
+  },
+  {
+    "reference": "ACI0106693",
+    "summary": "On macOS GoldenGate, opening a project with 4D Server using the Cmd+O shortcut could crash 4D.",
+    "commands": []
+  },
+  {
     "reference": "ACI0106695",
     "summary": "The Silicon compiler misinterpreted some string literals; for example, it treated `\" &\"` as `\"…\"`.",
+    "commands": []
+  },
+  {
+    "reference": "ACI0106706",
+    "summary": "On Windows, 4D could crash in CEF if a Web Area's window was closed before its embedded browser had been created.",
     "commands": []
   }
 ]

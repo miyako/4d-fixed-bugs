@@ -12310,6 +12310,11 @@
     "source_fingerprint": "68ecb6244d94b4a11e7618e8649347ae4a369465c979c12762f240c6010afbef"
   },
   {
+    "reference": "ACI0106501",
+    "summary": "4D Server pouvait planter lorsqu’il fonctionnait sous macOS Sequoia.",
+    "source_fingerprint": "f2b01308c2531b3457af3d277976204a4fef4ead5a081ccd90df1da56e0288e2"
+  },
+  {
     "reference": "ACI0106502",
     "summary": "Les images n’étaient plus dessinées dans les formulaires de sortie (liste) classiques : les champs et variables image apparaissaient simplement comme des zones vides dans la liste.",
     "source_fingerprint": "2ea054e24fd5266944e1ba29c06104cbc3fef9b2e56a24465e7b9f8e43034152"
@@ -12470,6 +12475,11 @@
     "source_fingerprint": "33f8a4caeecac9d1e29bec55c0ee0ad034afe6ddf0c087a3a7b1b46f7779e3bd"
   },
   {
+    "reference": "ACI0106599",
+    "summary": "Lorsqu’un serveur fusionné fonctionnait en tant que service Windows, les mises à jour automatiques ne fonctionnaient pas après la définition du dossier de mise à jour avec [SET UPDATE FOLDER](https://developer.4d.com/docs/commands/set-update-folder) et le redémarrage avec [RESTART 4D](https://developer.4d.com/docs/commands/restart-4d).",
+    "source_fingerprint": "3cfa57343b8c4f9ac02c83429cbf984a0fa0481da1b46b5a2de1e3ed8d22f8e4"
+  },
+  {
     "reference": "ACI0106604",
     "summary": "L'éditeur de code pouvait afficher un faux avertissement « Missing end of block comment (`*/`) » qui restait à l'écran après une modification ou un enregistrement. Il ne disparaissait qu'une fois l'éditeur de méthodes fermé ou la vérification de syntaxe relancée.",
     "source_fingerprint": "1429854f71f1d807994dc823946dabcaeba3c2256547ce6b19d66e1853850264"
@@ -12483,6 +12493,11 @@
     "reference": "ACI0106606",
     "summary": "Dans un document 4D Write Pro, lorsqu'un saut de colonne ou de page était inséré juste après un tableau, [WP Get breaks](https://developer.4d.com/docs/WritePro/commands/wp-get-breaks) renvoyait une plage de caractères située à l'intérieur du tableau (telle que fournie par [WP Table range](https://developer.4d.com/docs/WritePro/commands/wp-table-range)) au lieu du saut situé à l'extérieur. Les sauts placés après un tableau peuvent désormais aussi être supprimés avec [WP Insert break](https://developer.4d.com/docs/WritePro/commands/wp-insert-break) et `wk replace`, bien qu'un saut ne puisse pas être ajouté sous forme de paragraphe vide à la toute fin d'un tableau.",
     "source_fingerprint": "2a0fbed7487ad598430375ddb7bbb36989e37ccd1ab25d9023f28f164d81f6ea"
+  },
+  {
+    "reference": "ACI0106608",
+    "summary": "4D ne pouvait pas distinguer deux volumes externes lorsque leur chemin et leur nom de fichier étaient identiques.",
+    "source_fingerprint": "23a1aba25f13f1b745f3afba575241cbab544f47c727746a4a7c40d49b8d776d"
   },
   {
     "reference": "ACI0106610",
@@ -12535,6 +12550,11 @@
     "source_fingerprint": "c88d96cf1f99d1b95b5749e94948e0f948260d2bf9666559aa0e40ecb6b2f572"
   },
   {
+    "reference": "ACI0106650",
+    "summary": "L’attribut image était copié dans le cache pour chaque entité nouvellement créée au lieu d’être partagé entre les entités.",
+    "source_fingerprint": "92a804a828a1ca0f8ac5f63138c4a9be8f31e584ed00df1ff9f74ef2216f3525"
+  },
+  {
     "reference": "ACI0106651",
     "summary": "Passer une instance d'une classe de composant à une fonction membre `server` d'une classe ORDA la convertissait en objet simple, de sorte qu'elle perdait son identité de classe. Une fonction membre `local` conservait la classe intacte. Il s'agissait d'une régression dans 21 R4.",
     "source_fingerprint": "761dc82be3f3a31d647af4ecb8854ae97f9ac059d3328ba4294750565db29aab"
@@ -12546,8 +12566,8 @@
   },
   {
     "reference": "ACI0106654",
-    "summary": "L'appel de [OB Copy](https://developer.4d.com/docs/commands/ob-copy) avec l'option `ck shared` ne préservait pas les instances de `4D.CryptoKey` stockées dans des objets imbriqués, si bien que ces propriétés étaient perdues dans la copie partagée.",
-    "source_fingerprint": "1c76f74027c271d0668c81d18a9c6b2cff7cf76ddc9c2761c8ad127e973add9f"
+    "summary": "L’appel de [OB Copy](https://developer.4d.com/docs/commands/ob-copy) avec l’option `ck shared` ne préservait pas les instances de `4D.CryptoKey` dans les objets imbriqués, si bien que ces instances étaient perdues dans la copie partagée.",
+    "source_fingerprint": "4fbf6c0de3412d8708ab5e942181f614e491aee925636f823e661cca767ff216"
   },
   {
     "reference": "ACI0106657",
@@ -12566,8 +12586,8 @@
   },
   {
     "reference": "ACI0106664",
-    "summary": "Sous macOS, la compilation d’un projet pour la première fois pouvait échouer s’il contenait une classe volumineuse ; cet échec dépendait de la taille du fichier de la classe. Une nouvelle compilation du projet réussissait.",
-    "source_fingerprint": "5680a9556f86ba95c20a4eaf180f9cde4e36fbd4fe40d4fd7059e9b875a15632"
+    "summary": "Sous macOS, la première compilation d’un projet pouvait échouer lorsqu’un fichier de classe était volumineux ; l’échec dépendait de la taille du fichier. Une nouvelle compilation du projet réussissait.",
+    "source_fingerprint": "1d62ee9932cb7321e74c1fa521b32b56d136622978e85f19c938eff87860a369"
   },
   {
     "reference": "ACI0106670",
@@ -12585,6 +12605,16 @@
     "source_fingerprint": "bb2107e47b833b0c49b33674768c4b658a8662c6de53023fd09c5c2116b47cb5"
   },
   {
+    "reference": "ACI0106685",
+    "summary": "Le nom de la constante du paramètre de base de données 135 était incorrect ; ce paramètre correspond au réglage du délai d’expiration de la session QUIC.",
+    "source_fingerprint": "8e3004134ea52897fc2755aed1726e9ecb03904bf2ea8982b3d1f02589246525"
+  },
+  {
+    "reference": "ACI0106686",
+    "summary": "La génération échouait avec l’erreur SignTool `0x800700C1` lorsque le fichier `4D Volume Desktop.4DE` était déjà signé.",
+    "source_fingerprint": "4ca3914879b585b6884134c3be06f571588199e0cd498bc13d0672013e9c54b8"
+  },
+  {
     "reference": "ACI0106688",
     "summary": "Sous macOS avec le thème Liquid Glass activé, un objet rectangle placé dans un formulaire liste n'était pas dessiné dans chaque ligne de la sortie.",
     "source_fingerprint": "22684d3fbcd512857dcc93803bca0ae14fe3d48950c0ae5f821f56f47ac456d7"
@@ -12595,8 +12625,28 @@
     "source_fingerprint": "0ee9c8f87b8af0457444e84c9c5cf7be1762ed36a2f4fe5089034f45c55f4084"
   },
   {
+    "reference": "ACI0106690",
+    "summary": "Après avoir fonctionné pendant plus d’une heure sans redémarrage, 4D pouvait signaler `NO_LICENSE_OEMMAKER`.",
+    "source_fingerprint": "159fead282b606bc916e19448660876fa1d16929d713a181e48b21b276f93ee1"
+  },
+  {
+    "reference": "ACI0106692",
+    "summary": "Les données d’image des documents 4D Write Pro stockés dans un champ Object restaient allouées après une [QUERY](https://developer.4d.com/docs/commands/query) séquentielle ou une boucle sur les enregistrements. L’appel de [FLUSH CACHE](https://developer.4d.com/docs/commands/flush-cache) ne les libérait pas.",
+    "source_fingerprint": "0ed9dd320996cb9596fdb5af9d8c79c716609c5a0a60c9c2628dcc5ff3426370"
+  },
+  {
+    "reference": "ACI0106693",
+    "summary": "Sur macOS GoldenGate, l’ouverture d’un projet avec 4D Server à l’aide du raccourci Cmd+O pouvait faire planter 4D.",
+    "source_fingerprint": "94491492737f94608c2a06fa82d95cb3516fff8becc82bc41bcd9ea7fcfde94a"
+  },
+  {
     "reference": "ACI0106695",
     "summary": "Le compilateur Silicon interprétait mal certaines chaînes littérales ; par exemple, il traitait `\" &\"` comme `\"…\"`.",
     "source_fingerprint": "376d7a29625b903a9a188403c18514995baec551c504e012348c10776ee979ab"
+  },
+  {
+    "reference": "ACI0106706",
+    "summary": "Sous Windows, 4D pouvait planter dans CEF si la fenêtre d’une zone Web était fermée avant la création de son navigateur intégré.",
+    "source_fingerprint": "f5e753297ee739174e25f3eafe4716a5a452440daec7e7a11dbcf5eb49985ed3"
   }
 ]

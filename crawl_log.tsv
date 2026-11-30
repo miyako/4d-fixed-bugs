@@ -309,7 +309,7 @@ branch	19_r9_hf3	not_found	404	9379	0
 branch	19_r9_hf4	not_found	404	9379	0
 branch	19_r9_hf5	not_found	404	9379	0
 branch	19_r9_hf6	not_found	404	9379	0
-branch	20	found	200	2245	4
+branch	20	found	200	1935	3
 branch	20.1	not_found	404	9379	0
 branch	20.1_hf1	not_found	404	9379	0
 branch	20.1_hf2	not_found	404	9379	0
@@ -464,7 +464,7 @@ branch	20_r9_hf3	not_found	404	9379	0
 branch	20_r9_hf4	not_found	404	9379	0
 branch	20_r9_hf5	not_found	404	9379	0
 branch	20_r9_hf6	not_found	404	9379	0
-branch	21	found	200	6687	20
+branch	21	found	200	8470	26
 branch	21.1	not_found	404	9379	0
 branch	21.1_hf1	not_found	404	9379	0
 branch	21.1_hf2	not_found	404	9379	0
@@ -577,14 +577,14 @@ branch	21_r3_hf3	not_found	404	9379	0
 branch	21_r3_hf4	not_found	404	9379	0
 branch	21_r3_hf5	not_found	404	9379	0
 branch	21_r3_hf6	not_found	404	9379	0
-branch	21_r4	found	200	3676	9
+branch	21_r4	found	200	5841	16
 branch	21_r4_hf1	not_found	404	9379	0
 branch	21_r4_hf2	not_found	404	9379	0
 branch	21_r4_hf3	not_found	404	9379	0
 branch	21_r4_hf4	not_found	404	9379	0
 branch	21_r4_hf5	not_found	404	9379	0
 branch	21_r4_hf6	not_found	404	9379	0
-branch	21_r5	found	200	13750	43
+branch	21_r5	found	200	15234	48
 branch	21_r5_hf1	not_found	404	9379	0
 branch	21_r5_hf2	not_found	404	9379	0
 branch	21_r5_hf3	not_found	404	9379	0
@@ -1249,7 +1249,7 @@ version	21.1_hf5	not_found	404	9379	0
 version	21.1_hf6	not_found	404	9379	0
 version	21.2	found	200	19077	59
 version	21.2_hf1	found	200	3880	12
-version	21.2_hf2	found	200	4569	17
+version	21.2_hf2	found	200	5004	19
 version	21.2_hf3	not_found	404	9379	0
 version	21.2_hf4	not_found	404	9379	0
 version	21.2_hf5	not_found	404	9379	0
@@ -1353,7 +1353,7 @@ version	21_r3_hf4	not_found	404	9379	0
 version	21_r3_hf5	not_found	404	9379	0
 version	21_r3_hf6	not_found	404	9379	0
 version	21_r4	found	200	18953	65
-version	21_r4_hf1	found	200	3523	12
+version	21_r4_hf1	found	200	3551	12
 version	21_r4_hf2	not_found	404	9379	0
 version	21_r4_hf3	not_found	404	9379	0
 version	21_r4_hf4	not_found	404	9379	0
