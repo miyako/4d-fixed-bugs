@@ -28406,6 +28406,7 @@
       "[DUMP] Hang observed instead of crash – Related to ACI0106457"
     ],
     "versions": [
+      "20",
       "21",
       "21_r5"
     ]
@@ -28907,7 +28908,9 @@
       "Picture attribute is copied into the cache for every new entity instead of being shared"
     ],
     "versions": [
-      "21_r4"
+      "21",
+      "21_r4",
+      "21_r5"
     ]
   },
   {
@@ -28975,6 +28978,17 @@
     ]
   },
   {
+    "reference": "ACI0106663",
+    "raw_summary": "The 4D Remote Client does not disconnect after a QUIC network loss timeout",
+    "raw_summary_variants": [
+      "The 4D Remote Client does not disconnect after a QUIC network loss timeout"
+    ],
+    "versions": [
+      "21_r4",
+      "21_r5"
+    ]
+  },
+  {
     "reference": "ACI0106664",
     "raw_summary": "Compiling a project for the first time with a big class may fail if many functions in the class (depends of the cache). The second compilation works; macOS only",
     "raw_summary_variants": [
@@ -28982,6 +28996,17 @@
     ],
     "versions": [
       "21",
+      "21_r4",
+      "21_r5"
+    ]
+  },
+  {
+    "reference": "ACI0106665",
+    "raw_summary": "Drag-and-Drop of Methods and Forms Between Binary Databases No Longer Works",
+    "raw_summary_variants": [
+      "Drag-and-Drop of Methods and Forms Between Binary Databases No Longer Works"
+    ],
+    "versions": [
       "21_r4",
       "21_r5"
     ]
@@ -29102,6 +29127,17 @@
     ],
     "versions": [
       "21",
+      "21_r4",
+      "21_r5"
+    ]
+  },
+  {
+    "reference": "ACI0106704",
+    "raw_summary": "4D.OutgoingMessage objects are never released - memory leak on every HTTP request handler response",
+    "raw_summary_variants": [
+      "4D.OutgoingMessage objects are never released - memory leak on every HTTP request handler response"
+    ],
+    "versions": [
       "21_r4",
       "21_r5"
     ]

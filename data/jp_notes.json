@@ -70496,6 +70496,126 @@
     "path": "4D-JP/4D-jp.github.io/_posts/2026-08-26-release-note-version-20.md"
   },
   {
+    "reference": "ACI0106505",
+    "source": "blog",
+    "version_raw": "\"21r5\"",
+    "version_norm": "21_r5",
+    "text": "クライアント/サーバー版のみ。スレッドセーフではない「新規レコード保存時」トリガが連鎖的に設定されたテーブルに対し、クラシック言語の`SAVE RECORD`を実行した場合、アプリケーションがクラッシュする恐れがありました。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-09-11-release-note-version-21r5.md"
+  },
+  {
+    "reference": "ACI0106678",
+    "source": "blog",
+    "version_raw": "\"21r5\"",
+    "version_norm": "21_r5",
+    "text": "ストラクチャーをHTML形式でエクスポートした場合、フィールド番号が出力されませんでした。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-09-11-release-note-version-21r5.md"
+  },
+  {
+    "reference": "ACI0106670",
+    "source": "blog",
+    "version_raw": "\"21r5\"",
+    "version_norm": "21_r5",
+    "text": "`ARRAY TO SELECTION`の速度が過去バージョンよりも遅くなりました。処理するフィールド数が多ければ多い程、速度の問題が顕著です。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-09-11-release-note-version-21r5.md"
+  },
+  {
+    "reference": "ACI0106686",
+    "source": "blog",
+    "version_raw": "\"21r5\"",
+    "version_norm": "21_r5",
+    "text": "アプリケーションビルド時に`SignTool`でアプリケーションを署名しようとすると、`0x800700C1`エラーが返されました。4D SASが`4D Volume Desktop.4DE`を署名するようになりましたが、`File.setAppInfo`がその署名を残したまま実行ファイルのリソースを更新していることが原因です。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-09-11-release-note-version-21r5.md"
+  },
+  {
+    "reference": "ACI0106693",
+    "source": "blog",
+    "version_raw": "\"21r5\"",
+    "version_norm": "21_r5",
+    "text": "Mac版のみ。macOS Golden Gateでキーボードショートカットの`command`+`O`を使用し、`.4DProject`ファイルを選択してプロジェクトを開いた場合、アプリケーションがクラッシュする恐れがありました。メニューバーの管理が関係しているようです。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-09-11-release-note-version-21r5.md"
+  },
+  {
+    "reference": "ACI0106681",
+    "source": "blog",
+    "version_raw": "\"21r5\"",
+    "version_norm": "21_r5",
+    "text": "`System time short`を表示フォーマットに設定した場合、`-05:00:00 `のようなマイナスの時間が正しく表示されませんでした。`HH:MM:SS`フォーマットであれば問題ありません。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-09-11-release-note-version-21r5.md"
+  },
+  {
+    "reference": "ACI0106704",
+    "source": "blog",
+    "version_raw": "\"21r5\"",
+    "version_norm": "21_r5",
+    "text": "`4D.OutgoingMessage`オブジェクトがメモリから解放されませんでした。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-09-11-release-note-version-21r5.md"
+  },
+  {
+    "reference": "ACI0106663",
+    "source": "blog",
+    "version_raw": "\"21r5\"",
+    "version_norm": "21_r5",
+    "text": "QUICネットワーク接続が失われた後、タイムアウトに到達した場合、クライアントがサーバーとの接続を解除しませんでした。ServerNetでは問題ありません。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-09-11-release-note-version-21r5.md"
+  },
+  {
+    "reference": "ACI0106650",
+    "source": "blog",
+    "version_raw": "\"21r5\"",
+    "version_norm": "21_r5",
+    "text": "新規エンティティの属性にピクチャーを代入した場合、保存前にピクチャーがキャッシュにコピーされました。エンティティと一緒にピクチャーも解放されるので、メモリーリークではありませんが、一時的に占有メモリが増えている点で改良の余地があります。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-09-11-release-note-version-21r5.md"
+  },
+  {
+    "reference": "ACI0106690",
+    "source": "blog",
+    "version_raw": "\"21r5\"",
+    "version_norm": "21_r5",
+    "text": "セッション開始から１時間以上が経過した場合、OEMライセンスが認識されなくなり、`NO_LICENSE_OEMMAKER`ビルドエラーが返されました。ライセンス情報のリフレッシュに伴い、OEMキーがリセットされているようです。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-09-11-release-note-version-21r5.md"
+  },
+  {
+    "reference": "ACI0106706",
+    "source": "blog",
+    "version_raw": "\"21r5\"",
+    "version_norm": "21_r5",
+    "text": "Windows版のみ。CEF版Webエリアが完全に初期化される前にフォームを閉じた場合、アプリケーションがクラッシュしました。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-09-11-release-note-version-21r5.md"
+  },
+  {
+    "reference": "ACI0106692",
+    "source": "blog",
+    "version_raw": "\"21r5\"",
+    "version_norm": "21_r5",
+    "text": "Write Proドキュメントをオブジェクト型フィールドに保存した場合、シーケンシャルクエリを実行したり、別のカレントレコードに移動したりしても、ドキュメントのピクチャがキャッシュに残されたままになり、`UNLOAD RECORD` `REDUCE SELECTION` `FLUSH CACHE(*)`いずれのコマンドでも解放されず、インタープリターモード再起動でも解放されず、アプリケーションを再起動するまで、占有メモリから解放することができませんでした。\n\n**注記**: 修正により、オブジェクトがロードしたピクチャは、オブジェクトと一緒に解放されるようになりました。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-09-11-release-note-version-21r5.md"
+  },
+  {
+    "reference": "ACI0106695",
+    "source": "blog",
+    "version_raw": "\"21r5\"",
+    "version_norm": "21_r5",
+    "text": "Mac版のみ。Apple Siliconターゲットのコンパイルを実行した場合、一部の文字列リテラルが一緒のテキストになりました。\n\n**注記**: Apple Siliconターゲットのコンパイルでは、C++では識別子に使用できない文字がコードポイント毎に`_XX`エスケープされていました。デリミターがなく、固定長でもないため、文字の区切りが曖昧になり、たとえば`U+2022`と`U+0020` `U+0022`は同じ`_20_22`というC++シンボルになりました。修正により、コードポイントに応じた桁数が使われるようになりました。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-09-11-release-note-version-21r5.md"
+  },
+  {
+    "reference": "ACI0106573",
+    "source": "blog",
+    "version_raw": "\"21r5\"",
+    "version_norm": "21_r5",
+    "text": "`Storage`に接続したことのある共有オブジェクトを再帰的なオブジェクト参照に含めた場合、そのオブジェクトに対する最後の参照がなくなった後もオブジェクトが解放されませんでした。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-09-11-release-note-version-21r5.md"
+  },
+  {
+    "reference": "ACI0106532",
+    "source": "blog",
+    "version_raw": "\"21r5\"",
+    "version_norm": "21_r5",
+    "text": "HTTP変数にパーセントエンコードされるべき`&`とされるべきでない`%26`を含めた場合、`IncomingMessage`オブジェクトの`urlQuery`プロパティがどちらもデコードしてしまうため、区別ができなくなりました。`WEB GET VARIABLES`を使用すれば問題ありません。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-09-11-release-note-version-21r5.md"
+  },
+  {
     "reference": "ACI0106668",
     "source": "blog",
     "version_raw": "\"21r5\"",
@@ -71104,38 +71224,6 @@
     "path": "4D-JP/4D-jp.github.io/_posts/2026-09-13-release-note-version-21.md"
   },
   {
-    "reference": "ACI0106659",
-    "source": "blog",
-    "version_raw": "\"21.2\"",
-    "version_norm": "21.2",
-    "text": "スケーラブルセッション管理モードでHTTPリクエストの`X-Forwarded-For`または`Forwarded`ヘッダーに複数のIPアドレスを含めた場合，HTTPステータスコード`500`が返されました。",
-    "path": "4D-JP/4D-jp.github.io/_posts/2026-10-13-release-note-version-21.md"
-  },
-  {
-    "reference": "ACI0106653",
-    "source": "blog",
-    "version_raw": "\"21.2\"",
-    "version_norm": "21.2",
-    "text": "HTTPリクエストに`API-TOKEN`ヘッダーを含めた場合，`On Web Authentication`や`On Web Connection`が実行されず，HTTPステータスコード`403`が返されました。",
-    "path": "4D-JP/4D-jp.github.io/_posts/2026-10-13-release-note-version-21.md"
-  },
-  {
-    "reference": "ACI0106518",
-    "source": "blog",
-    "version_raw": "\"21.2\"",
-    "version_norm": "21.2",
-    "text": "データベースメソッド・トリガ・フォームメソッド・オブジェクトメソッドを作成した場合，`on_create`マクロイベントが実行されませんでした。",
-    "path": "4D-JP/4D-jp.github.io/_posts/2026-10-13-release-note-version-21.md"
-  },
-  {
-    "reference": "ACI0106454",
-    "source": "blog",
-    "version_raw": "\"21.2\"",
-    "version_norm": "21.2",
-    "text": "スケーラブルセッション管理を有効にした場合，`WEB Get current session ID`が`Session.id`から返されるカレントのセッション識別子ではなく，ひとつ前のセッション識別子を返しました。",
-    "path": "4D-JP/4D-jp.github.io/_posts/2026-10-13-release-note-version-21.md"
-  },
-  {
     "reference": "ACI0106575",
     "source": "blog",
     "version_raw": "\"21.2\"",
@@ -71144,67 +71232,11 @@
     "path": "4D-JP/4D-jp.github.io/_posts/2026-10-13-release-note-version-21.md"
   },
   {
-    "reference": "ACI0106664",
-    "source": "blog",
-    "version_raw": "\"21.2\"",
-    "version_norm": "21.2",
-    "text": "Mac版のみ。クラスのコンパイルが初回だけ失敗することがありました。ファイルサイズに依存する現象です。",
-    "path": "4D-JP/4D-jp.github.io/_posts/2026-10-13-release-note-version-21.md"
-  },
-  {
-    "reference": "ACI0106654",
-    "source": "blog",
-    "version_raw": "\"21.2\"",
-    "version_norm": "21.2",
-    "text": "`ck shared`を指定して`OB Copy`を実行した場合，入れ子にされたオブジェクトの`4D.CryptoKey`型プロパティのインスタンスが失われました。",
-    "path": "4D-JP/4D-jp.github.io/_posts/2026-10-13-release-note-version-21.md"
-  },
-  {
-    "reference": "ACI0106523",
-    "source": "blog",
-    "version_raw": "\"21.2\"",
-    "version_norm": "21.2",
-    "text": "QUICネットワークレイヤーのみ。終了時にクライアントアプリケーションがクラッシュする恐れがありました。データベースストラチャーに依存する現象です。",
-    "path": "4D-JP/4D-jp.github.io/_posts/2026-10-13-release-note-version-21.md"
-  },
-  {
-    "reference": "ACI0106612",
-    "source": "blog",
-    "version_raw": "\"21.2\"",
-    "version_norm": "21.2",
-    "text": "コンパイルモードのみ。`FORM GET NAMES`に`Table`の逆参照を渡した場合，空の配列が返されました。間にローカル変数を介せば問題ありません。",
-    "path": "4D-JP/4D-jp.github.io/_posts/2026-10-13-release-note-version-21.md"
-  },
-  {
     "reference": "ACI0106536",
     "source": "blog",
     "version_raw": "\"21.2\"",
     "version_norm": "21.2",
     "text": "ネットワークが利用できない場合，リモート依存関係の追加や編集ができませんでした。",
-    "path": "4D-JP/4D-jp.github.io/_posts/2026-10-13-release-note-version-21.md"
-  },
-  {
-    "reference": "ACI0106662",
-    "source": "blog",
-    "version_raw": "\"21.2\"",
-    "version_norm": "21.2",
-    "text": "Web管理のヘルプボタンをクリックした場合，ドキュメンテーションが表示されませんでした。`/en/`を含む旧URLが設定されているためです。",
-    "path": "4D-JP/4D-jp.github.io/_posts/2026-10-13-release-note-version-21.md"
-  },
-  {
-    "reference": "ACI0106514",
-    "source": "blog",
-    "version_raw": "\"21.2\"",
-    "version_norm": "21.2",
-    "text": "インタープリターモードのみ。`For each`ループ条件に` While (True) & (False)`または`Until (True) & (False)`と記述した場合，外側の式がループ条件とは別の式として評価されました。\n\n**注記**: どちらのモードでもブール式全体がループ条件として評価されるようになりました。",
-    "path": "4D-JP/4D-jp.github.io/_posts/2026-10-13-release-note-version-21.md"
-  },
-  {
-    "reference": "ACI0106521",
-    "source": "blog",
-    "version_raw": "\"21.2\"",
-    "version_norm": "21.2",
-    "text": "`var`宣言にインラインコメントを記述することができませんでした。",
     "path": "4D-JP/4D-jp.github.io/_posts/2026-10-13-release-note-version-21.md"
   },
   {
@@ -71520,6 +71552,110 @@
     "path": "4D-JP/4D-jp.github.io/_posts/2026-10-15-release-note-version-21r4.md"
   },
   {
+    "reference": "ACI0106706",
+    "source": "blog",
+    "version_raw": "\"21r4\"",
+    "version_norm": "21_r4",
+    "text": "Windows版のみ。CEF版Webエリアが完全に初期化される前にフォームを閉じた場合、アプリケーションがクラッシュしました。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-11-07-release-note-version-21r4.md"
+  },
+  {
+    "reference": "ACI0106650",
+    "source": "blog",
+    "version_raw": "\"21r4\"",
+    "version_norm": "21_r4",
+    "text": "新規エンティティの属性にピクチャーを代入した場合、保存前にピクチャーがキャッシュにコピーされました。エンティティと一緒にピクチャーも解放されるので、メモリーリークではありませんが、一時的に占有メモリが増えている点で改良の余地があります。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-11-07-release-note-version-21r4.md"
+  },
+  {
+    "reference": "ACI0106690",
+    "source": "blog",
+    "version_raw": "\"21r4\"",
+    "version_norm": "21_r4",
+    "text": "セッション開始から１時間以上が経過した場合、OEMライセンスが認識されなくなり、`NO_LICENSE_OEMMAKER`ビルドエラーが返されました。ライセンス情報のリフレッシュに伴い、OEMキーがリセットされているようです。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-11-07-release-note-version-21r4.md"
+  },
+  {
+    "reference": "ACI0106695",
+    "source": "blog",
+    "version_raw": "\"21r4\"",
+    "version_norm": "21_r4",
+    "text": "Mac版のみ。Apple Siliconターゲットのコンパイルを実行した場合、一部の文字列リテラルが一緒のテキストになりました。\n\n**注記**: Apple Siliconターゲットのコンパイルでは、C++では識別子に使用できない文字がコードポイント毎に`_XX`エスケープされていました。デリミターがなく、固定長でもないため、文字の区切りが曖昧になり、たとえば`U+2022`と`U+0020` `U+0022`は同じ`_20_22`というC++シンボルになりました。修正により、コードポイントに応じた桁数が使われるようになりました。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-11-07-release-note-version-21r4.md"
+  },
+  {
+    "reference": "ACI0106573",
+    "source": "blog",
+    "version_raw": "\"21r4\"",
+    "version_norm": "21_r4",
+    "text": "`Storage`に接続したことのある共有オブジェクトを再帰的なオブジェクト参照に含めた場合、そのオブジェクトに対する最後の参照がなくなった後もオブジェクトが解放されませんでした。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-11-07-release-note-version-21r4.md"
+  },
+  {
+    "reference": "ACI0106532",
+    "source": "blog",
+    "version_raw": "\"21r4\"",
+    "version_norm": "21_r4",
+    "text": "HTTP変数にパーセントエンコードされるべき`&`とされるべきでない`%26`を含めた場合、`IncomingMessage`オブジェクトの`urlQuery`プロパティがどちらもデコードしてしまうため、区別ができなくなりました。`WEB GET VARIABLES`を使用すれば問題ありません。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-11-07-release-note-version-21r4.md"
+  },
+  {
+    "reference": "ACI0105945",
+    "source": "blog",
+    "version_raw": "\"21r4\"",
+    "version_norm": "21_r4",
+    "text": "システムWebエリアでは、フォームイベントの`On Begin URL Loading`が発生しませんでした。CEF版Webエリアでは問題ありません。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-11-07-release-note-version-21r4.md"
+  },
+  {
+    "reference": "ACI0106685",
+    "source": "blog",
+    "version_raw": "\"21r4\"",
+    "version_norm": "21_r4",
+    "text": "データベースパラメーター`QUIC session timeout(135)`の定数名が間違っていました。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-11-07-release-note-version-21r4.md"
+  },
+  {
+    "reference": "ACI0106689",
+    "source": "blog",
+    "version_raw": "\"21r4\"",
+    "version_norm": "21_r4",
+    "text": "フォームオブジェクトのタイトルにローカライズ文字列と改行コードが併用されている場合（例：`22010,62\\r`），コードがローカライズ文字列に置換されず，そのまま表示されました。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-11-07-release-note-version-21r4.md"
+  },
+  {
+    "reference": "ACI0106554",
+    "source": "blog",
+    "version_raw": "\"21r4\"",
+    "version_norm": "21_r4",
+    "text": "QUICレイヤーのみ。長時間にわたってサーバーを運用した場合，ネットワークマネージャーのアサーションにより，アプリケーションがアボートすることがありました。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-11-07-release-note-version-21r4.md"
+  },
+  {
+    "reference": "ACI0106443",
+    "source": "blog",
+    "version_raw": "\"21r4\"",
+    "version_norm": "21_r4",
+    "text": "QUICネットワークレイヤーのみ。多数のクライアントが同時に接続した場合，ネットワークマネージャープロセスがCPUを占有し，サーバーが無反応になることがありました。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-11-07-release-note-version-21r4.md"
+  },
+  {
+    "reference": "ACI0106663",
+    "source": "blog",
+    "version_raw": "\"21r4\"",
+    "version_norm": "21_r4",
+    "text": "QUICネットワーク接続が失われた後、タイムアウトに到達した場合、クライアントがサーバーとの接続を解除しませんでした。ServerNetでは問題ありません。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-11-07-release-note-version-21r4.md"
+  },
+  {
+    "reference": "ACI0106692",
+    "source": "blog",
+    "version_raw": "\"21r4\"",
+    "version_norm": "21_r4",
+    "text": "Write Proドキュメントをオブジェクト型フィールドに保存した場合、シーケンシャルクエリを実行したり、別のカレントレコードに移動したりしても、ドキュメントのピクチャがキャッシュに残されたままになり、`UNLOAD RECORD` `REDUCE SELECTION` `FLUSH CACHE(*)`いずれのコマンドでも解放されず、インタープリターモード再起動でも解放されず、アプリケーションを再起動するまで、占有メモリから解放することができませんでした。\n\n**注記**: 修正により、オブジェクトがロードしたピクチャは、オブジェクトと一緒に解放されるようになりました。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-11-07-release-note-version-21r4.md"
+  },
+  {
     "reference": "ACI0106651",
     "source": "blog",
     "version_raw": "\"21r4\"",
@@ -71550,6 +71686,230 @@
     "version_norm": "21_r4",
     "text": "Mac版のみ。モーダルダイアログを表示してから閉じた場合，以後，Webエリアがマウスイベントやキーボードイベントを受け付けなくなりました。",
     "path": "4D-JP/4D-jp.github.io/_posts/2026-11-07-release-note-version-21r4.md"
+  },
+  {
+    "reference": "ACI0106599",
+    "source": "blog",
+    "version_raw": "\"21.2\"",
+    "version_norm": "21.2",
+    "text": "Windows版QUICレイヤーのみ。サーバーをサービス起動した場合、`SET UPDATE FOLDER`と`RESTART 4D`による自動アップデートが失敗しました。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-11-16-release-note-version-21.md"
+  },
+  {
+    "reference": "ACI0106399",
+    "source": "blog",
+    "version_raw": "\"21.2\"",
+    "version_norm": "21.2",
+    "text": "クライアント側のサーバー管理画面に表示されるプロセスのCPU時間が`Get process activity`から返されるサーバー側の起動時間や実際のシステム起動時間を超えていることがありました。\n\n**注記**: プロセスのCPU時間は、サーバー側で計算されたものがクライアント側に表示される仕組みですが、クライアント側のサーバー管理画面が値を再計算していたことが原因でした。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-11-16-release-note-version-21.md"
+  },
+  {
+    "reference": "ACI0106608",
+    "source": "blog",
+    "version_raw": "\"21.2\"",
+    "version_norm": "21.2",
+    "text": "Mac版のみ。同名の外部ボリュームがマウントされている場合、パスが同一になり、ランゲージで区別することができませんでした。\n\n**注記**: macOSの仕様では、HFSが同名のパスを区別することができません。AppleScriptは、たとえばHFSパスが同じであっても、内部的に区別できるような仕組みを持っています。修正により、同名のボリュームが存在する場合、ボリューム名ではなく、マウントフォルダー名が識別子として返されるようになりました。マウントフォルダー名の連番は、一時的なものであり、先にマウントされたほうのディスクをエジェクトすれば、後からマウントしたほうのディスクがの連番なしのマウントフォルダー名を譲り受けることに留意してください。その場合、マウントフォルダー名に基づく連番付きのパスは無効なものとなります。そのことを考えると、やはり、ボリューム名は重複しないようにするのが無難でしょう。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-11-16-release-note-version-21.md"
+  },
+  {
+    "reference": "ACI0106650",
+    "source": "blog",
+    "version_raw": "\"21.2\"",
+    "version_norm": "21.2",
+    "text": "新規エンティティの属性にピクチャーを代入した場合、保存前にピクチャーがキャッシュにコピーされました。エンティティと一緒にピクチャーも解放されるので、メモリーリークではありませんが、一時的に占有メモリが増えている点で改良の余地があります。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-11-16-release-note-version-21.md"
+  },
+  {
+    "reference": "ACI0106706",
+    "source": "blog",
+    "version_raw": "\"21.2\"",
+    "version_norm": "21.2",
+    "text": "Windows版のみ。CEF版Webエリアが完全に初期化される前にフォームを閉じた場合、アプリケーションがクラッシュしました。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-11-16-release-note-version-21.md"
+  },
+  {
+    "reference": "ACI0106695",
+    "source": "blog",
+    "version_raw": "\"21.2\"",
+    "version_norm": "21.2",
+    "text": "Mac版のみ。Apple Siliconターゲットのコンパイルを実行した場合、一部の文字列リテラルが一緒のテキストになりました。\n\n**注記**: Apple Siliconターゲットのコンパイルでは、C++では識別子に使用できない文字がコードポイント毎に`_XX`エスケープされていました。デリミターがなく、固定長でもないため、文字の区切りが曖昧になり、たとえば`U+2022`と`U+0020` `U+0022`は同じ`_20_22`というC++シンボルになりました。修正により、コードポイントに応じた桁数が使われるようになりました。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-11-16-release-note-version-21.md"
+  },
+  {
+    "reference": "ACI0106693",
+    "source": "blog",
+    "version_raw": "\"21.2\"",
+    "version_norm": "21.2",
+    "text": "Mac版のみ。macOS Golden Gateでキーボードショートカットの`command`+`O`を使用し、`.4DProject`ファイルを選択してプロジェクトを開いた場合、アプリケーションがクラッシュする恐れがありました。メニューバーの管理が関係しているようです。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-11-16-release-note-version-21.md"
+  },
+  {
+    "reference": "ACI0106686",
+    "source": "blog",
+    "version_raw": "\"21.2\"",
+    "version_norm": "21.2",
+    "text": "アプリケーションビルド時に`SignTool`でアプリケーションを署名しようとすると、`0x800700C1`エラーが返されました。4D SASが`4D Volume Desktop.4DE`を署名するようになりましたが、`File.setAppInfo`がその署名を残したまま実行ファイルのリソースを更新していることが原因です。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-11-16-release-note-version-21.md"
+  },
+  {
+    "reference": "ACI0106695",
+    "source": "blog",
+    "version_raw": "\"21.2\"",
+    "version_norm": "21.2",
+    "text": "Mac版のみ。Apple Siliconターゲットのコンパイルを実行した場合、一部の文字列リテラルが一緒のテキストになりました。\n\n**注記**: Apple Siliconターゲットのコンパイルでは、C++では識別子に使用できない文字がコードポイント毎に`_XX`エスケープされていました。デリミターがなく、固定長でもないため、文字の区切りが曖昧になり、たとえば`U+2022`と`U+0020` `U+0022`は同じ`_20_22`というC++シンボルになりました。修正により、コードポイントに応じた桁数が使われるようになりました。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-11-16-release-note-version-21.md"
+  },
+  {
+    "reference": "ACI0106681",
+    "source": "blog",
+    "version_raw": "\"21.2\"",
+    "version_norm": "21.2",
+    "text": "`System time short`を表示フォーマットに設定した場合、`-05:00:00 `のようなマイナスの時間が正しく表示されませんでした。`HH:MM:SS`フォーマットであれば問題ありません。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-11-16-release-note-version-21.md"
+  },
+  {
+    "reference": "ACI0106573",
+    "source": "blog",
+    "version_raw": "\"21.2\"",
+    "version_norm": "21.2",
+    "text": "`Storage`に接続したことのある共有オブジェクトを再帰的なオブジェクト参照に含めた場合、そのオブジェクトに対する最後の参照がなくなった後もオブジェクトが解放されませんでした。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-11-16-release-note-version-21.md"
+  },
+  {
+    "reference": "ACI0106573",
+    "source": "blog",
+    "version_raw": "\"21.2\"",
+    "version_norm": "21.2",
+    "text": "`Storage`に接続したことのある共有オブジェクトを再帰的なオブジェクト参照に含めた場合、そのオブジェクトに対する最後の参照がなくなった後もオブジェクトが解放されませんでした。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-11-16-release-note-version-21.md"
+  },
+  {
+    "reference": "ACI0106505",
+    "source": "blog",
+    "version_raw": "\"21.2\"",
+    "version_norm": "21.2",
+    "text": "クライアント/サーバー版のみ。スレッドセーフではない「新規レコード保存時」トリガが連鎖的に設定されたテーブルに対し、クラシック言語の`SAVE RECORD`を実行した場合、アプリケーションがクラッシュする恐れがありました。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-11-16-release-note-version-21.md"
+  },
+  {
+    "reference": "ACI0106646",
+    "source": "blog",
+    "version_raw": "\"21.2\"",
+    "version_norm": "21.2",
+    "text": "フランス語版のみ。検索＆置換ダイアログにローカライズされていない箇所がありました。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-11-16-release-note-version-21.md"
+  },
+  {
+    "reference": "ACI0106532",
+    "source": "blog",
+    "version_raw": "\"21.2\"",
+    "version_norm": "21.2",
+    "text": "HTTP変数にパーセントエンコードされるべき`&`とされるべきでない`%26`を含めた場合、`IncomingMessage`オブジェクトの`urlQuery`プロパティがどちらもデコードしてしまうため、区別ができなくなりました。`WEB GET VARIABLES`を使用すれば問題ありません。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-11-16-release-note-version-21.md"
+  },
+  {
+    "reference": "ACI0106678",
+    "source": "blog",
+    "version_raw": "\"21.2\"",
+    "version_norm": "21.2",
+    "text": "ストラクチャーをHTML形式でエクスポートした場合、フィールド番号が出力されませんでした。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-11-16-release-note-version-21.md"
+  },
+  {
+    "reference": "ACI0105945",
+    "source": "blog",
+    "version_raw": "\"21.2\"",
+    "version_norm": "21.2",
+    "text": "システムWebエリアでは、フォームイベントの`On Begin URL Loading`が発生しませんでした。CEF版Webエリアでは問題ありません。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-11-16-release-note-version-21.md"
+  },
+  {
+    "reference": "ACI0106521",
+    "source": "blog",
+    "version_raw": "\"21.2\"",
+    "version_norm": "21.2",
+    "text": "`var`宣言にインラインコメントを記述することができませんでした。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-11-16-release-note-version-21.md"
+  },
+  {
+    "reference": "ACI0106664",
+    "source": "blog",
+    "version_raw": "\"21.2\"",
+    "version_norm": "21.2",
+    "text": "Mac版のみ。クラスのコンパイルが初回だけ失敗することがありました。ファイルサイズに依存する現象です。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-11-16-release-note-version-21.md"
+  },
+  {
+    "reference": "ACI0106659",
+    "source": "blog",
+    "version_raw": "\"21.2\"",
+    "version_norm": "21.2",
+    "text": "スケーラブルセッション管理モードでHTTPリクエストの`X-Forwarded-For`または`Forwarded`ヘッダーに複数のIPアドレスを含めた場合，HTTPステータスコード`500`が返されました。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-11-16-release-note-version-21.md"
+  },
+  {
+    "reference": "ACI0106612",
+    "source": "blog",
+    "version_raw": "\"21.2\"",
+    "version_norm": "21.2",
+    "text": "コンパイルモードのみ。`FORM GET NAMES`に`Table`の逆参照を渡した場合，空の配列が返されました。間にローカル変数を介せば問題ありません。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-11-16-release-note-version-21.md"
+  },
+  {
+    "reference": "ACI0106662",
+    "source": "blog",
+    "version_raw": "\"21.2\"",
+    "version_norm": "21.2",
+    "text": "Web管理のヘルプボタンをクリックした場合，ドキュメンテーションが表示されませんでした。`/en/`を含む旧URLが設定されているためです。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-11-16-release-note-version-21.md"
+  },
+  {
+    "reference": "ACI0106653",
+    "source": "blog",
+    "version_raw": "\"21.2\"",
+    "version_norm": "21.2",
+    "text": "HTTPリクエストに`API-TOKEN`ヘッダーを含めた場合，`On Web Authentication`や`On Web Connection`が実行されず，HTTPステータスコード`403`が返されました。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-11-16-release-note-version-21.md"
+  },
+  {
+    "reference": "ACI0106518",
+    "source": "blog",
+    "version_raw": "\"21.2\"",
+    "version_norm": "21.2",
+    "text": "データベースメソッド・トリガ・フォームメソッド・オブジェクトメソッドを作成した場合，`on_create`マクロイベントが実行されませんでした。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-11-16-release-note-version-21.md"
+  },
+  {
+    "reference": "ACI0106454",
+    "source": "blog",
+    "version_raw": "\"21.2\"",
+    "version_norm": "21.2",
+    "text": "スケーラブルセッション管理を有効にした場合，`WEB Get current session ID`が`Session.id`から返されるカレントのセッション識別子ではなく，ひとつ前のセッション識別子を返しました。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-11-16-release-note-version-21.md"
+  },
+  {
+    "reference": "ACI0106654",
+    "source": "blog",
+    "version_raw": "\"21.2\"",
+    "version_norm": "21.2",
+    "text": "`ck shared`を指定して`OB Copy`を実行した場合，入れ子にされたオブジェクトの`4D.CryptoKey`型プロパティのインスタンスが失われました。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-11-16-release-note-version-21.md"
+  },
+  {
+    "reference": "ACI0106523",
+    "source": "blog",
+    "version_raw": "\"21.2\"",
+    "version_norm": "21.2",
+    "text": "QUICネットワークレイヤーのみ。終了時にクライアントアプリケーションがクラッシュする恐れがありました。データベースストラチャーに依存する現象です。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-11-16-release-note-version-21.md"
+  },
+  {
+    "reference": "ACI0106514",
+    "source": "blog",
+    "version_raw": "\"21.2\"",
+    "version_norm": "21.2",
+    "text": "インタープリターモードのみ。`For each`ループ条件に` While (True) & (False)`または`Until (True) & (False)`と記述した場合，外側の式がループ条件とは別の式として評価されました。\n\n**注記**: どちらのモードでもブール式全体がループ条件として評価されるようになりました。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-11-16-release-note-version-21.md"
   },
   {
     "reference": "ACI0094602",

@@ -12894,7 +12894,7 @@
   },
   {
     "reference": "ACI0105945",
-    "summary": "The `On Begin URL Loading` form event did not behave correctly in the internal (system) web area, so code relying on it to detect the start of a page load could not work as expected.",
+    "summary": "The `On Begin URL Loading` form event did not fire in the system web area, so code depending on it could not detect when a page load began. The event worked as expected in the CEF web area.",
     "commands": []
   },
   {
@@ -13827,7 +13827,7 @@
   },
   {
     "reference": "ACI0106399",
-    "summary": "The telemetry figures for process CPU time were inconsistent: the value shown in the Remote Administration window could exceed the server's uptime, and the process activity metrics reported by the server showed the same wrong totals.",
+    "summary": "The Remote Administration window on a client recalculated process CPU time instead of displaying the value calculated by the server. This could make the displayed time exceed both the server's uptime and the system's actual uptime.",
     "commands": []
   },
   {
@@ -14047,8 +14047,10 @@
   },
   {
     "reference": "ACI0106505",
-    "summary": "In a scenario related to another crash report, the application hung instead of crashing, leaving 4D unresponsive with no crash being triggered.",
-    "commands": []
+    "summary": "In client/server applications, using [SAVE RECORD](https://developer.4d.com/docs/commands/save-record) on a table involved in a chain of non-thread-safe `On Saving New Record` triggers could cause the application to crash; in the reported case, it hung instead of crashing.",
+    "commands": [
+      "SAVE RECORD"
+    ]
   },
   {
     "reference": "ACI0106506",
@@ -14122,8 +14124,10 @@
   },
   {
     "reference": "ACI0106532",
-    "summary": "In `IncomingMessage.urlQuery`, an encoded `&` inside a parameter value was not kept distinct from a real parameter separator, so two different requests could produce identical query objects and could not be told apart.",
-    "commands": []
+    "summary": "`IncomingMessage.urlQuery` decoded both an encoded `&` in a parameter value and a real query separator, making requests that should have been distinguishable appear identical. [WEB GET VARIABLES](https://developer.4d.com/docs/commands/web-get-variables) provided a workaround.",
+    "commands": [
+      "WEB GET VARIABLES"
+    ]
   },
   {
     "reference": "ACI0106539",
@@ -14178,7 +14182,7 @@
   },
   {
     "reference": "ACI0106573",
-    "summary": "Memory leak: object cycles that referenced a shared object attached to `Storage` were never freed, so the memory they used was retained for the lifetime of the process.",
+    "summary": "A recursive object cycle containing a shared object that had been attached to `Storage` was not released when its last reference disappeared. This retained the object in memory even though nothing still referenced it.",
     "commands": []
   },
   {
@@ -14207,7 +14211,7 @@
   },
   {
     "reference": "ACI0106599",
-    "summary": "When a merged server ran as a Windows Service, automatic updates did not work after setting the update folder with [SET UPDATE FOLDER](https://developer.4d.com/docs/commands/set-update-folder) and restarting with [RESTART 4D](https://developer.4d.com/docs/commands/restart-4d).",
+    "summary": "On Windows, automatic updates failed when the server ran as a service. Setting the update folder with [SET UPDATE FOLDER](https://developer.4d.com/docs/commands/set-update-folder) and restarting with [RESTART 4D](https://developer.4d.com/docs/commands/restart-4d) did not apply the update.",
     "commands": [
       "SET UPDATE FOLDER",
       "RESTART 4D"
@@ -14234,7 +14238,7 @@
   },
   {
     "reference": "ACI0106608",
-    "summary": "4D could not distinguish two external volumes when both had the same path and file name.",
+    "summary": "On macOS, two mounted external volumes with the same name could have identical paths, so 4D could not distinguish them. When names conflicted, 4D instead returned the mount folder name as the identifier; its numeric suffix could change if another volume was ejected.",
     "commands": []
   },
   {
@@ -14294,7 +14298,7 @@
   },
   {
     "reference": "ACI0106650",
-    "summary": "The picture attribute was copied into the cache for each newly created entity instead of being shared between entities.",
+    "summary": "Assigning a picture to an attribute of a new entity copied it into the cache rather than sharing it. The copy was released with the entity, so this was not a memory leak, but it temporarily increased memory use before the entity was saved.",
     "commands": []
   },
   {
@@ -14330,25 +14334,35 @@
     "commands": []
   },
   {
+    "reference": "ACI0106663",
+    "summary": "After a QUIC network connection was lost and its timeout expired, the 4D Remote client did not disconnect from the server. The issue did not occur with ServerNet.",
+    "commands": []
+  },
+  {
     "reference": "ACI0106664",
     "summary": "On macOS, the first compilation of a project could fail when a class file was large; the failure depended on the file size. Compiling the project again succeeded.",
     "commands": []
   },
   {
+    "reference": "ACI0106665",
+    "summary": "Dragging methods or forms between binary databases stopped working.",
+    "commands": []
+  },
+  {
     "reference": "ACI0106670",
-    "summary": "A performance regression in 21 R5 made [ARRAY TO SELECTION](https://developer.4d.com/docs/commands/array-to-selection) about 40 times slower than before, with the time growing as more fields were filled. Version 21.2 was not affected.",
+    "summary": "In 4D 21 R5, [ARRAY TO SELECTION](https://developer.4d.com/docs/commands/array-to-selection) ran about 40 times slower than in earlier versions, and the slowdown became more pronounced as more fields were filled. The regression was not present in 4D 21.2.",
     "commands": [
       "ARRAY TO SELECTION"
     ]
   },
   {
     "reference": "ACI0106678",
-    "summary": "The HTML export of the structure definition no longer displayed field IDs.",
+    "summary": "Exporting a structure definition as HTML omitted the field numbers from the output.",
     "commands": []
   },
   {
     "reference": "ACI0106681",
-    "summary": "Negative time durations were displayed incorrectly, with the result depending on which input format was used to enter the value.",
+    "summary": "Negative time durations such as `-05:00:00` were displayed incorrectly when the `System time short` format was used. The same values displayed correctly with the `HH:MM:SS` format.",
     "commands": []
   },
   {
@@ -14358,7 +14372,7 @@
   },
   {
     "reference": "ACI0106686",
-    "summary": "Building failed with SignTool error `0x800700C1` when the `4D Volume Desktop.4DE` file was already signed.",
+    "summary": "Application builds could fail with SignTool error `0x800700C1` when signing the executable. 4D had begun signing `4D Volume Desktop.4DE`, but `File.setAppInfo` updated the executable's resources without removing its existing signature, causing the signing failure.",
     "commands": []
   },
   {
@@ -14373,30 +14387,37 @@
   },
   {
     "reference": "ACI0106690",
-    "summary": "After 4D had been running for more than an hour without a restart, it could report `NO_LICENSE_OEMMAKER`.",
+    "summary": "After a session had run for more than an hour without a restart, 4D could stop recognizing the OEM license and return the `NO_LICENSE_OEMMAKER` build error. Refreshing the license information appeared to reset the OEM key.",
     "commands": []
   },
   {
     "reference": "ACI0106692",
-    "summary": "Image data from 4D Write Pro documents stored in an Object field remained allocated after a sequential [QUERY](https://developer.4d.com/docs/commands/query) or a record loop. Calling [FLUSH CACHE](https://developer.4d.com/docs/commands/flush-cache) did not release it.",
+    "summary": "Pictures loaded by 4D Write Pro documents stored in an Object field remained cached after a sequential [QUERY](https://developer.4d.com/docs/commands/query) or a move to another current record. They were not released by [UNLOAD RECORD](https://developer.4d.com/docs/commands/unload-record), [REDUCE SELECTION](https://developer.4d.com/docs/commands/reduce-selection), [FLUSH CACHE](https://developer.4d.com/docs/commands/flush-cache), or restarting the interpreter; the memory remained occupied until the application was restarted. The fix made pictures loaded by an object release along with that object.",
     "commands": [
       "QUERY",
+      "UNLOAD RECORD",
+      "REDUCE SELECTION",
       "FLUSH CACHE"
     ]
   },
   {
     "reference": "ACI0106693",
-    "summary": "On macOS GoldenGate, opening a project with 4D Server using the Cmd+O shortcut could crash 4D.",
+    "summary": "On macOS GoldenGate, opening a `.4DProject` file in 4D Server with the Cmd+O shortcut could crash the application. The crash could occur before the project opened and appeared to involve menu-bar handling.",
     "commands": []
   },
   {
     "reference": "ACI0106695",
-    "summary": "The Silicon compiler misinterpreted some string literals; for example, it treated `\" &\"` as `\"…\"`.",
+    "summary": "On macOS, compiling for Apple Silicon could cause some string literals to be confused because escaped characters in generated C++ identifiers lacked a clear boundary. For example, the code points U+2022 and U+0020 U+0022 could both produce the identifier `_20_22`; the fix used an appropriate number of digits for each code point.",
+    "commands": []
+  },
+  {
+    "reference": "ACI0106704",
+    "summary": "Each HTTP request handler response left its `4D.OutgoingMessage` object allocated, causing memory use to grow as requests were handled.",
     "commands": []
   },
   {
     "reference": "ACI0106706",
-    "summary": "On Windows, 4D could crash in CEF if a Web Area's window was closed before its embedded browser had been created.",
+    "summary": "On Windows, closing a form before its CEF-based Web Area had finished initializing could crash 4D.",
     "commands": []
   }
 ]
