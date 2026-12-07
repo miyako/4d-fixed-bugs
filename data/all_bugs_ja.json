@@ -11281,8 +11281,8 @@
   },
   {
     "reference": "ACI0105945",
-    "summary": "内部（システム）Web エリアでは`On Begin URL Loading`フォームイベントが正しく動作していなかったため、このイベントを使ってページ読み込みの開始を検知するコードは期待どおりに動作しませんでした。",
-    "source_fingerprint": "2abff0a1ddf289fef8aeed55dca694848f14c4e9769fc7f694db468e6cbfb20f"
+    "summary": "システム Web エリアでは、フォームイベントの`On Begin URL Loading`が発生せず、ページの読み込み開始を検知するためにこのイベントに依存するコードが検知できませんでした。CEF Web エリアでは、イベントは期待どおりに動作していました。",
+    "source_fingerprint": "1857d9536d5cdf9f9e93a8e55e1cec5dbde79d35c31e6bfaa5f8b9916bcf316c"
   },
   {
     "reference": "ACI0105952",
@@ -12131,8 +12131,8 @@
   },
   {
     "reference": "ACI0106399",
-    "summary": "プロセスの CPU 時間に関するテレメトリの値に矛盾がありました。リモート管理ウィンドウに表示される値がサーバーの稼働時間を超えることがあり、サーバーが報告するプロセスアクティビティのメトリクスでも同じ誤った合計値が示されていました。",
-    "source_fingerprint": "d44a2d877f3f0a7ada6a0dafa8cd67be28b41c9acb308ea3779c94f1d11cc243"
+    "summary": "クライアント側のサーバー管理画面では、サーバー側で計算された値を表示する代わりにプロセスの CPU 時間を再計算していました。そのため、表示される時間がサーバーの稼働時間とシステムの実際の稼働時間の両方を超えることがありました。",
+    "source_fingerprint": "7bbe0d4fe0d7de5763845463d9102acbc9b383de672dede8f9ad9a5c98fb8470"
   },
   {
     "reference": "ACI0106403",
@@ -12326,8 +12326,8 @@
   },
   {
     "reference": "ACI0106505",
-    "summary": "別のクラッシュレポートに関連するシナリオで、アプリケーションがクラッシュする代わりにハングし、クラッシュが発生しないまま 4D が無反応になっていました。",
-    "source_fingerprint": "67e2abf6abb930d0d39094eacacf5433e40a5cfb6a21e98de21abe7c3f709e7e"
+    "summary": "クライアント/サーバーアプリケーションで、スレッドセーフではない`On Saving New Record`トリガーが連鎖的に設定されたテーブルに対して[SAVE RECORD](https://developer.4d.com/docs/ja/commands/save-record)を実行すると、アプリケーションがクラッシュすることがありました。報告されたケースでは、クラッシュする代わりにハングしていました。",
+    "source_fingerprint": "e258278e03da5e184a33e73e6f4855e40ad31ef68c385767933f72e331c5845a"
   },
   {
     "reference": "ACI0106506",
@@ -12401,8 +12401,8 @@
   },
   {
     "reference": "ACI0106532",
-    "summary": "`IncomingMessage.urlQuery` で、パラメーター値の中にエンコードされた `&` が含まれている場合に、実際のパラメーター区切りと区別されていなかったため、異なる2つのリクエストから同一のクエリオブジェクトが生成され、見分けることができないことがありました。",
-    "source_fingerprint": "1038c3fd76ae1d0e2a3db41d6f1060de7fce2c7e6edf15775e17dad60e2042a8"
+    "summary": "`IncomingMessage.urlQuery`は、パラメーター値内でエンコードされた`&`と実際のクエリ区切り文字の両方をデコードしていたため、本来は区別できるリクエストが同一に見えることがありました。回避策として、[WEB GET VARIABLES](https://developer.4d.com/docs/ja/commands/web-get-variables)を使用できました。",
+    "source_fingerprint": "c2b7271449ee5e20e0d2ab0a64f03d214cf81b239fa51dae1f604f531b6dd683"
   },
   {
     "reference": "ACI0106539",
@@ -12451,8 +12451,8 @@
   },
   {
     "reference": "ACI0106573",
-    "summary": "メモリーリークがあり、`Storage` に追加された共有オブジェクトを参照するオブジェクトの循環参照が解放されず、それらが使用していたメモリーがプロセスの終了まで保持されていました。",
-    "source_fingerprint": "af69f1e18c7013c096c5d37b5f40e0ac2e0b8c24f6d37d5b4f66e08d10e2b89f"
+    "summary": "`Storage`に接続したことのある共有オブジェクトを含む再帰的なオブジェクト参照は、最後の参照がなくなった後も解放されていませんでした。そのため、参照されていないオブジェクトがメモリーに保持されていました。",
+    "source_fingerprint": "f83d462c8cc04cd28c8e57ecac088d76b20be4131dc5f046c9d6abbbfaf90671"
   },
   {
     "reference": "ACI0106576",
@@ -12476,8 +12476,8 @@
   },
   {
     "reference": "ACI0106599",
-    "summary": "マージしたサーバーを Windows サービスとして実行している場合、[SET UPDATE FOLDER](https://developer.4d.com/docs/ja/commands/set-update-folder)でアップデートフォルダーを設定し、[RESTART 4D](https://developer.4d.com/docs/ja/commands/restart-4d)で再起動すると、その後の自動アップデートが機能していませんでした。",
-    "source_fingerprint": "a2d9cb22be6ba06a15143a712ad36ce867d83cb3f0d1177b39ba65d3f348b6e0"
+    "summary": "Windows 版で、サーバーをサービスとして起動した場合、自動アップデートが失敗していました。[SET UPDATE FOLDER](https://developer.4d.com/docs/ja/commands/set-update-folder)でアップデートフォルダーを設定し、[RESTART 4D](https://developer.4d.com/docs/ja/commands/restart-4d)で再起動しても、アップデートが適用されませんでした。",
+    "source_fingerprint": "5b11b4a9ef0e84818d99daf725992435ecfaf8245deecce1960126386a02c85b"
   },
   {
     "reference": "ACI0106604",
@@ -12496,8 +12496,8 @@
   },
   {
     "reference": "ACI0106608",
-    "summary": "2つの外部ボリュームのパスとファイル名が同じ場合、4D はそれらを区別できませんでした。",
-    "source_fingerprint": "02bc1df55eb7eaa2530bed06bedbdbc790d63c2ffb16a6f81d7c4435ade1a8c5"
+    "summary": "macOS で、同じ名前の外部ボリュームが2つマウントされていると、パスが同一になり、4D はそれらを区別できませんでした。名前が競合する場合、4D は識別子としてボリューム名の代わりにマウントフォルダー名を返していましたが、別のボリュームを取り出すと、その末尾の番号が変わることがありました。",
+    "source_fingerprint": "37b43c5ee22f887206ec41c87abbeea03a4d72a2a7761adfe47a6315605dc075"
   },
   {
     "reference": "ACI0106610",
@@ -12551,8 +12551,8 @@
   },
   {
     "reference": "ACI0106650",
-    "summary": "画像属性がエンティティ間で共有されず、新しく作成されたエンティティごとにキャッシュへコピーされていました。",
-    "source_fingerprint": "d10bea7bad0d5dc160147afe713fae88985dbd7f28b07b183f8e0ad06a8f919e"
+    "summary": "新しいエンティティの属性にピクチャーを代入すると、共有されずにキャッシュへコピーされていました。このコピーはエンティティとともに解放されるためメモリーリークではありませんでしたが、エンティティを保存する前に一時的にメモリー使用量が増えていました。",
+    "source_fingerprint": "99f91b4307cd7ba4e1d1439a7be9cb211f55602e7cd046f9b160c29afb0a783a"
   },
   {
     "reference": "ACI0106651",
@@ -12585,24 +12585,34 @@
     "source_fingerprint": "e2e71d74bcf80cddd1737b343fa4a1b5949bc7c1b73a2becedfb202c802407c2"
   },
   {
+    "reference": "ACI0106663",
+    "summary": "QUIC ネットワーク接続が失われ、タイムアウトに達した後も、4D Remote クライアントはサーバーとの接続を解除していませんでした。ServerNet ではこの問題は発生していませんでした。",
+    "source_fingerprint": "9d3e500c2a12b43a66d545e4c4ca8f860b2fa1ec329d238b66b632bab1f9214b"
+  },
+  {
     "reference": "ACI0106664",
     "summary": "macOS で、クラスファイルのサイズに依存して、プロジェクトの初回コンパイルが失敗することがありました。再度コンパイルすると成功していました。",
     "source_fingerprint": "9feae53d44fb2c0d4801e93b9a95d9a3ebbfba3fc38a45d4215f81e4ac3a309f"
   },
   {
+    "reference": "ACI0106665",
+    "summary": "バイナリーデータベース間でメソッドやフォームをドラッグして移動できなくなっていました。",
+    "source_fingerprint": "d8945523c3487d0e4fa78538683ae752a38dca4866c70470606e256b800121a9"
+  },
+  {
     "reference": "ACI0106670",
-    "summary": "21 R5 でのパフォーマンスのリグレッションにより、[ARRAY TO SELECTION](https://developer.4d.com/docs/ja/commands/array-to-selection) の実行速度が以前の約40倍遅くなり、設定するフィールドが増えるほど時間が長くなっていました。バージョン 21.2 は影響を受けませんでした。",
-    "source_fingerprint": "9be69726b375b449191b3248f3c370e755ebfecffcc45fff65f81fa91da93003"
+    "summary": "4D 21 R5 では、[ARRAY TO SELECTION](https://developer.4d.com/docs/ja/commands/array-to-selection)の実行速度が以前のバージョンより約40倍遅くなり、フィールド数が増えるほど速度低下が顕著になっていました。このリグレッションは4D 21.2では発生していませんでした。",
+    "source_fingerprint": "5ea27c4c3ee3038b4e42c6488a6c4162e028d4b46dc548a205e4495281395bef"
   },
   {
     "reference": "ACI0106678",
-    "summary": "ストラクチャー定義のHTMLエクスポートで、フィールドIDが表示されなくなっていました。",
-    "source_fingerprint": "2efe690b7c2eed850b8c6fb811a61bf787b311858814463ea0033d24fca7766d"
+    "summary": "ストラクチャー定義をHTML形式でエクスポートすると、フィールド番号が出力されませんでした。",
+    "source_fingerprint": "78b58791f48ff1d6268469851d2971898f10c2881a065d5d4acd9bbed20d1623"
   },
   {
     "reference": "ACI0106681",
-    "summary": "負の時間の値が正しく表示されず、値の入力に使用した入力フォーマットによって結果が異なっていました。",
-    "source_fingerprint": "fc6dbf334f909a06ed5276ec78d11bc4eb342bedd43ae5d1d6f21bb0161ce876"
+    "summary": "`System time short`フォーマットを使用すると、`-05:00:00`のような負の時間が正しく表示されませんでした。同じ値は`HH:MM:SS`フォーマットでは正しく表示されていました。",
+    "source_fingerprint": "3ce188bf4896d1181955bb96b7985457af84c2e8eb019060b08958db5997f5ec"
   },
   {
     "reference": "ACI0106685",
@@ -12611,8 +12621,8 @@
   },
   {
     "reference": "ACI0106686",
-    "summary": "`4D Volume Desktop.4DE`ファイルがすでに署名されている場合、SignTool エラー`0x800700C1`が発生してビルドに失敗していました。",
-    "source_fingerprint": "80110a5f54ae820cfeea6a1eb3a4aa42209b933fb887c473eb9740a07c7ab21c"
+    "summary": "アプリケーションビルドで実行ファイルに署名する際、SignToolエラー`0x800700C1`が発生してビルドに失敗することがありました。4Dが`4D Volume Desktop.4DE`に署名するようになりましたが、`File.setAppInfo`が既存の署名を削除せずに実行ファイルのリソースを更新していたため、署名に失敗していました。",
+    "source_fingerprint": "61d0ce51940b94bba1a20af866e80bdf891b9d9eef041cff150683e1df8331ca"
   },
   {
     "reference": "ACI0106688",
@@ -12626,27 +12636,32 @@
   },
   {
     "reference": "ACI0106690",
-    "summary": "4D を再起動せずに1時間以上実行し続けると、`NO_LICENSE_OEMMAKER`が報告されることがありました。",
-    "source_fingerprint": "3d1f8aa7c47c749fd55f6866938bddca578f1be95451f5baf765e8d98fd5219d"
+    "summary": "再起動せずにセッションを1時間以上実行すると、4DがOEMライセンスを認識できなくなり、`NO_LICENSE_OEMMAKER`ビルドエラーが返されることがありました。ライセンス情報の更新によってOEMキーがリセットされていたようでした。",
+    "source_fingerprint": "8163f6656959e42588028336da528099a23b0cd58810cb7261001112181c9d2b"
   },
   {
     "reference": "ACI0106692",
-    "summary": "オブジェクトフィールドに保存された4D Write Pro ドキュメントの画像データが、逐次処理の[QUERY](https://developer.4d.com/docs/ja/commands/query)またはレコードループの後も割り当てられたままになっていました。[FLUSH CACHE](https://developer.4d.com/docs/ja/commands/flush-cache)を呼び出しても解放されませんでした。",
-    "source_fingerprint": "7853245b94073bfe152fcf68bd6cc2ba9371dcdb619d2ef1a2bce2efa8ad6bd9"
+    "summary": "オブジェクトフィールドに保存された4D Write Proドキュメントのピクチャは、シーケンシャルな[QUERY](https://developer.4d.com/docs/ja/commands/query)の実行後や、別のカレントレコードに移動した後もキャッシュに残っていました。[UNLOAD RECORD](https://developer.4d.com/docs/ja/commands/unload-record)、[REDUCE SELECTION](https://developer.4d.com/docs/ja/commands/reduce-selection)、[FLUSH CACHE](https://developer.4d.com/docs/ja/commands/flush-cache)を実行しても、またインタープリターモードを再起動しても解放されず、アプリケーションを再起動するまでメモリが占有されていました。修正により、オブジェクトがロードしたピクチャは、そのオブジェクトと一緒に解放されるようになりました。",
+    "source_fingerprint": "2a531d0153d84e8b30a2bba35f3306f67a98d2a3a9fc7d90c2abbc10e520f65e"
   },
   {
     "reference": "ACI0106693",
-    "summary": "macOS GoldenGateで、4D Serverを使用してプロジェクトを開く際に、Cmd+Oショートカットを使うと4Dがクラッシュすることがありました。",
-    "source_fingerprint": "84d7a7c17622021482a643f88ff78e6674373317b19d9f184ebac4f96549c651"
+    "summary": "macOS GoldenGateで、4D Server上の`.4DProject`ファイルをCmd+Oショートカットで開くと、アプリケーションがクラッシュすることがありました。プロジェクトが開く前にクラッシュすることがあり、メニューバーの処理が関係しているようでした。",
+    "source_fingerprint": "65ff4981755ce072cf2df2d3f0d70aa7317d7aa1e03540ba80fdfcb2601fd2c5"
   },
   {
     "reference": "ACI0106695",
-    "summary": "Silicon コンパイラーが一部の文字列リテラルを誤って解釈しており、たとえば `\" &\"` を `\"…\"` として扱っていました。",
-    "source_fingerprint": "ad903a5adaf7c939fa7800924443fdb08e8c6082b41ac5bed350d226a07e647e"
+    "summary": "macOS で Apple Silicon 向けにコンパイルすると、生成された C++ 識別子内でエスケープされた文字の境界が明確でなかったため、一部の文字列リテラルが混同されることがありました。たとえば、コードポイント U+2022 と U+0020 U+0022 は、どちらも `_20_22` という識別子になることがありました。修正により、各コードポイントに応じた桁数が使われるようになりました。",
+    "source_fingerprint": "895585881153716c3c7f81367c4fc80f3b8bbcbaad3b3ae7ecd56d0c72caf16c"
+  },
+  {
+    "reference": "ACI0106704",
+    "summary": "HTTPリクエストハンドラーの応答ごとに`4D.OutgoingMessage`オブジェクトがメモリに割り当てられたままになり、リクエストを処理するにつれてメモリ使用量が増加していました。",
+    "source_fingerprint": "50d533dc14b7f93534e922316e1ca9d6500ae7a59f91aec0442710c9534f8f8d"
   },
   {
     "reference": "ACI0106706",
-    "summary": "Windows 版で、埋め込みブラウザーが作成される前に Web エリアのウィンドウを閉じると、CEFで4Dがクラッシュすることがありました。",
-    "source_fingerprint": "360bafa2217aa703f80211ffdf98011c5fe101656ad78afaad05e81f60cb839c"
+    "summary": "Windows 版で、CEFベースのWebエリアの初期化が完了する前にフォームを閉じると、4Dがクラッシュすることがありました。",
+    "source_fingerprint": "585f4f61cb7a93cd8bab64f341b0fd08740e5b72805303efc03efc5205041525"
   }
 ]

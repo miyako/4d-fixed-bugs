@@ -11281,8 +11281,8 @@
   },
   {
     "reference": "ACI0105945",
-    "summary": "L’événement formulaire `On Begin URL Loading` ne se comportait pas correctement dans la zone web interne (système) ; le code qui s’appuyait sur cet événement pour détecter le début du chargement d’une page ne pouvait donc pas fonctionner comme prévu.",
-    "source_fingerprint": "19ac6064c3729f7a5607f5324f7a7a87737d2c6b946c3e7c145c4bb1e2c40d91"
+    "summary": "L’événement formulaire `On Begin URL Loading` ne se déclenchait pas dans la zone web système ; le code qui en dépendait ne pouvait donc pas détecter le début du chargement d’une page. L’événement fonctionnait comme prévu dans la zone web CEF.",
+    "source_fingerprint": "1a96e1401ee4da1df9a51314a4a4fab8714ad9eb9a73b09db85588f4e4089ab4"
   },
   {
     "reference": "ACI0105952",
@@ -12131,8 +12131,8 @@
   },
   {
     "reference": "ACI0106399",
-    "summary": "Les chiffres de télémétrie du temps CPU des process étaient incohérents : la valeur affichée dans la fenêtre d’administration à distance pouvait dépasser la durée de fonctionnement du serveur, et les métriques d’activité des process rapportées par le serveur affichaient les mêmes totaux erronés.",
-    "source_fingerprint": "a743d7a95b0de9a511a6c3a7659b03d0435b5646214c1d9129dcbee1b8a415a4"
+    "summary": "Dans la fenêtre Remote Administration d’un client, le temps CPU des processus était recalculé au lieu d’afficher la valeur calculée par le serveur. Le temps affiché pouvait ainsi dépasser à la fois la durée de fonctionnement du serveur et la durée de fonctionnement réelle du système.",
+    "source_fingerprint": "523520c60ef957d5639f7707cd588b63db4feeb21723f16eab3b980bf84a0dfd"
   },
   {
     "reference": "ACI0106403",
@@ -12326,8 +12326,8 @@
   },
   {
     "reference": "ACI0106505",
-    "summary": "Dans un scénario lié à un autre rapport de plantage, l’application se bloquait au lieu de planter, laissant 4D sans réponse sans qu’aucun plantage ne soit déclenché.",
-    "source_fingerprint": "a19822be17ecd4a9d02f0fd30a57abba22cdda655e2247d2809c0e71c59bab2a"
+    "summary": "Dans les applications client/serveur, l’utilisation de [SAVE RECORD](https://developer.4d.com/docs/commands/save-record) sur une table impliquée dans une chaîne de triggers `On Saving New Record` non thread-safe pouvait faire planter l’application ; dans le cas signalé, elle se bloquait au lieu de planter.",
+    "source_fingerprint": "af84a468e93542cd4666c5e43615ec3de84bb9009b7dd3b4e27f8ae71ae9aeaa"
   },
   {
     "reference": "ACI0106506",
@@ -12401,8 +12401,8 @@
   },
   {
     "reference": "ACI0106532",
-    "summary": "Dans `IncomingMessage.urlQuery`, un `&` encodé à l'intérieur de la valeur d'un paramètre n'était pas distingué d'un véritable séparateur de paramètres, de sorte que deux requêtes différentes pouvaient produire des objets de requête identiques et ne pouvaient pas être différenciées.",
-    "source_fingerprint": "098afd8a5fd64ebbbda8fcaf4b2400550f14e46ecc806a1a1b4735e9e3e900d0"
+    "summary": "`IncomingMessage.urlQuery` décodait à la fois un `&` encodé dans la valeur d’un paramètre et un véritable séparateur de requête, donnant l’impression que des requêtes qui auraient dû être différenciables étaient identiques. [WEB GET VARIABLES](https://developer.4d.com/docs/commands/web-get-variables) constituait une solution de contournement.",
+    "source_fingerprint": "3e95776066fbc782683dbc12d2bf4b42436473a651f487896c90495cd8457942"
   },
   {
     "reference": "ACI0106539",
@@ -12451,8 +12451,8 @@
   },
   {
     "reference": "ACI0106573",
-    "summary": "Fuite de mémoire : les cycles d'objets qui référençaient un objet partagé attaché à `Storage` n'étaient jamais libérés, de sorte que la mémoire qu'ils utilisaient était conservée pendant toute la durée de vie du processus.",
-    "source_fingerprint": "213e76e9cb42577af89e8103b232a9af783b13143d645783f8e772307807df63"
+    "summary": "Un cycle d’objets récursif contenant un objet partagé attaché à `Storage` n’était pas libéré lorsque sa dernière référence disparaissait. L’objet restait donc en mémoire alors que plus rien ne le référençait.",
+    "source_fingerprint": "af5a051f60d8cd441e42e2bdeea8af4e2ce68cc659e0bb99cab572dfc66643bf"
   },
   {
     "reference": "ACI0106576",
@@ -12476,8 +12476,8 @@
   },
   {
     "reference": "ACI0106599",
-    "summary": "Lorsqu’un serveur fusionné fonctionnait en tant que service Windows, les mises à jour automatiques ne fonctionnaient pas après la définition du dossier de mise à jour avec [SET UPDATE FOLDER](https://developer.4d.com/docs/commands/set-update-folder) et le redémarrage avec [RESTART 4D](https://developer.4d.com/docs/commands/restart-4d).",
-    "source_fingerprint": "3cfa57343b8c4f9ac02c83429cbf984a0fa0481da1b46b5a2de1e3ed8d22f8e4"
+    "summary": "Sous Windows, les mises à jour automatiques échouaient lorsque le serveur s’exécutait en tant que service. La définition du dossier de mise à jour avec [SET UPDATE FOLDER](https://developer.4d.com/docs/commands/set-update-folder), puis le redémarrage avec [RESTART 4D](https://developer.4d.com/docs/commands/restart-4d), ne permettaient pas d’appliquer la mise à jour.",
+    "source_fingerprint": "31c80c7558609c0d76be73f5d5d71d126a90d32a276af4a8654ea4289f23ddee"
   },
   {
     "reference": "ACI0106604",
@@ -12496,8 +12496,8 @@
   },
   {
     "reference": "ACI0106608",
-    "summary": "4D ne pouvait pas distinguer deux volumes externes lorsque leur chemin et leur nom de fichier étaient identiques.",
-    "source_fingerprint": "23a1aba25f13f1b745f3afba575241cbab544f47c727746a4a7c40d49b8d776d"
+    "summary": "Sous macOS, deux volumes externes montés portant le même nom pouvaient avoir des chemins identiques, de sorte que 4D ne pouvait pas les distinguer. En cas de conflit de noms, 4D renvoyait plutôt le nom du dossier de montage comme identifiant ; son suffixe numérique pouvait changer si un autre volume était éjecté.",
+    "source_fingerprint": "57e8af53f614ea67c85e397a091027c915e319953e3b314f55b1a1a4e86fbff9"
   },
   {
     "reference": "ACI0106610",
@@ -12551,8 +12551,8 @@
   },
   {
     "reference": "ACI0106650",
-    "summary": "L’attribut image était copié dans le cache pour chaque entité nouvellement créée au lieu d’être partagé entre les entités.",
-    "source_fingerprint": "92a804a828a1ca0f8ac5f63138c4a9be8f31e584ed00df1ff9f74ef2216f3525"
+    "summary": "L’affectation d’une image à un attribut d’une nouvelle entité la copiait dans le cache au lieu de la partager. La copie était libérée avec l’entité : il ne s’agissait donc pas d’une fuite de mémoire, mais cela augmentait temporairement l’utilisation de la mémoire avant l’enregistrement de l’entité.",
+    "source_fingerprint": "981c28d35f21a92815b7b8b60413699312807f94ffd4ea2c5083581694adc744"
   },
   {
     "reference": "ACI0106651",
@@ -12585,24 +12585,34 @@
     "source_fingerprint": "d151790288a8ab4ce7d52e883ebe660c8fc6f93a6bf1ccfdb3dbad741ad28acd"
   },
   {
+    "reference": "ACI0106663",
+    "summary": "Après la perte d’une connexion réseau QUIC et l’expiration de son délai d’attente, le client 4D Remote ne se déconnectait pas du serveur. Le problème ne se produisait pas avec ServerNet.",
+    "source_fingerprint": "20bd0f7d1bb83ac9ee8d7d4ddc68d87c809cd288de2ed964bc46cf164a5b015b"
+  },
+  {
     "reference": "ACI0106664",
     "summary": "Sous macOS, la première compilation d’un projet pouvait échouer lorsqu’un fichier de classe était volumineux ; l’échec dépendait de la taille du fichier. Une nouvelle compilation du projet réussissait.",
     "source_fingerprint": "1d62ee9932cb7321e74c1fa521b32b56d136622978e85f19c938eff87860a369"
   },
   {
+    "reference": "ACI0106665",
+    "summary": "Le glisser-déposer de méthodes ou de formulaires entre des bases de données binaires ne fonctionnait plus.",
+    "source_fingerprint": "7dd037decc66ef95c6a0e090dc1701e1887b7b23edfa1cf01fcac74418f64f4c"
+  },
+  {
     "reference": "ACI0106670",
-    "summary": "Une régression de performance dans 21 R5 rendait [ARRAY TO SELECTION](https://developer.4d.com/docs/commands/array-to-selection) environ 40 fois plus lente qu'auparavant, le temps augmentant avec le nombre de champs renseignés. La version 21.2 n'était pas concernée.",
-    "source_fingerprint": "7bb9208325f8ee8df6815319a992091c444fb6ed34452d4368e655c21d95c4fb"
+    "summary": "Dans 4D 21 R5, [ARRAY TO SELECTION](https://developer.4d.com/docs/commands/array-to-selection) était environ 40 fois plus lente que dans les versions précédentes, et le ralentissement s’accentuait à mesure que davantage de champs étaient renseignés. Cette régression n’était pas présente dans 4D 21.2.",
+    "source_fingerprint": "82a6fdd544145970344f20ae6e18bfce315e172aa2eb54c5c81b976edbd6b249"
   },
   {
     "reference": "ACI0106678",
-    "summary": "L'export HTML de la définition de la structure n'affichait plus les identifiants des champs.",
-    "source_fingerprint": "7d1e1022b92631427b99c1d78c86512bbc1d98a7d66188b71a48c8639d6483b1"
+    "summary": "L’exportation d’une définition de structure au format HTML omettait les numéros des champs dans le résultat.",
+    "source_fingerprint": "da681df62e7d41f268e82b8868b71f6bd33427ea96220234f107159cbcb5c58b"
   },
   {
     "reference": "ACI0106681",
-    "summary": "Les durées négatives s'affichaient de manière incorrecte, le résultat dépendant du format de saisie utilisé pour entrer la valeur.",
-    "source_fingerprint": "bb2107e47b833b0c49b33674768c4b658a8662c6de53023fd09c5c2116b47cb5"
+    "summary": "Les durées négatives, telles que `-05:00:00`, s’affichaient incorrectement avec le format `System time short`. Les mêmes valeurs s’affichaient correctement avec le format `HH:MM:SS`.",
+    "source_fingerprint": "da084629f5547de7620736023e991cc9c9482c794a12e5861fff038658d9a7c8"
   },
   {
     "reference": "ACI0106685",
@@ -12611,8 +12621,8 @@
   },
   {
     "reference": "ACI0106686",
-    "summary": "La génération échouait avec l’erreur SignTool `0x800700C1` lorsque le fichier `4D Volume Desktop.4DE` était déjà signé.",
-    "source_fingerprint": "4ca3914879b585b6884134c3be06f571588199e0cd498bc13d0672013e9c54b8"
+    "summary": "La génération d’applications pouvait échouer avec l’erreur SignTool `0x800700C1` lors de la signature de l’exécutable. 4D avait commencé à signer `4D Volume Desktop.4DE`, mais `File.setAppInfo` mettait à jour les ressources de l’exécutable sans supprimer sa signature existante, ce qui provoquait l’échec de la signature.",
+    "source_fingerprint": "dd48c068668c1a78805ee3b41c9ce295e4e13083b3353f4ff370a2aaa0df2d9a"
   },
   {
     "reference": "ACI0106688",
@@ -12626,27 +12636,32 @@
   },
   {
     "reference": "ACI0106690",
-    "summary": "Après avoir fonctionné pendant plus d’une heure sans redémarrage, 4D pouvait signaler `NO_LICENSE_OEMMAKER`.",
-    "source_fingerprint": "159fead282b606bc916e19448660876fa1d16929d713a181e48b21b276f93ee1"
+    "summary": "Après plus d’une heure d’exécution sans redémarrage, 4D pouvait ne plus reconnaître la licence OEM et renvoyer l’erreur de génération `NO_LICENSE_OEMMAKER`. L’actualisation des informations de licence semblait réinitialiser la clé OEM.",
+    "source_fingerprint": "bdcef72044eb1fdfd16916fb10b278ce4c92f0a659b6055dae4b5c364b1cc333"
   },
   {
     "reference": "ACI0106692",
-    "summary": "Les données d’image des documents 4D Write Pro stockés dans un champ Object restaient allouées après une [QUERY](https://developer.4d.com/docs/commands/query) séquentielle ou une boucle sur les enregistrements. L’appel de [FLUSH CACHE](https://developer.4d.com/docs/commands/flush-cache) ne les libérait pas.",
-    "source_fingerprint": "0ed9dd320996cb9596fdb5af9d8c79c716609c5a0a60c9c2628dcc5ff3426370"
+    "summary": "Les images chargées par des documents 4D Write Pro stockés dans un champ Object restaient en cache après une [QUERY](https://developer.4d.com/docs/commands/query) séquentielle ou après le passage à un autre enregistrement courant. Elles n’étaient libérées ni par [UNLOAD RECORD](https://developer.4d.com/docs/commands/unload-record), [REDUCE SELECTION](https://developer.4d.com/docs/commands/reduce-selection), [FLUSH CACHE](https://developer.4d.com/docs/commands/flush-cache), ni par le redémarrage de l’interpréteur ; la mémoire restait occupée jusqu’au redémarrage de l’application. Le correctif a permis aux images chargées par un objet d’être libérées en même temps que celui-ci.",
+    "source_fingerprint": "65ae0629275333791004b6a15b6a82728b620a8854088cca6a57d7dd764eb76d"
   },
   {
     "reference": "ACI0106693",
-    "summary": "Sur macOS GoldenGate, l’ouverture d’un projet avec 4D Server à l’aide du raccourci Cmd+O pouvait faire planter 4D.",
-    "source_fingerprint": "94491492737f94608c2a06fa82d95cb3516fff8becc82bc41bcd9ea7fcfde94a"
+    "summary": "Sous macOS GoldenGate, l’ouverture d’un fichier `.4DProject` dans 4D Server à l’aide du raccourci Cmd+O pouvait faire planter l’application. Le plantage pouvait survenir avant l’ouverture du projet et semblait lié à la gestion de la barre de menus.",
+    "source_fingerprint": "73c9eb00ec168b48217c8764f25d612cc5057254051d51b76c69d53b50b709c6"
   },
   {
     "reference": "ACI0106695",
-    "summary": "Le compilateur Silicon interprétait mal certaines chaînes littérales ; par exemple, il traitait `\" &\"` comme `\"…\"`.",
-    "source_fingerprint": "376d7a29625b903a9a188403c18514995baec551c504e012348c10776ee979ab"
+    "summary": "Sous macOS, la compilation pour Apple Silicon pouvait entraîner une confusion entre certaines chaînes littérales, car les caractères échappés dans les identifiants C++ générés n’étaient pas clairement délimités. Par exemple, les points de code U+2022 et U+0020 U+0022 pouvaient tous deux produire l’identifiant `_20_22` ; le correctif utilisait un nombre de chiffres adapté à chaque point de code.",
+    "source_fingerprint": "9e2d7344b73c84a1cc91c584da48569e4215140273c3cbd314fdcad4f6286c39"
+  },
+  {
+    "reference": "ACI0106704",
+    "summary": "La réponse de chaque gestionnaire de requête HTTP laissait son objet `4D.OutgoingMessage` alloué, ce qui entraînait une augmentation de l’utilisation de la mémoire au fil du traitement des requêtes.",
+    "source_fingerprint": "2df5eb63688e88373c1d2af18488134b81ad7003f01378a6ccfe90c4773ceb60"
   },
   {
     "reference": "ACI0106706",
-    "summary": "Sous Windows, 4D pouvait planter dans CEF si la fenêtre d’une zone Web était fermée avant la création de son navigateur intégré.",
-    "source_fingerprint": "f5e753297ee739174e25f3eafe4716a5a452440daec7e7a11dbcf5eb49985ed3"
+    "summary": "Sous Windows, la fermeture d’un formulaire avant la fin de l’initialisation de sa zone Web basée sur CEF pouvait faire planter 4D.",
+    "source_fingerprint": "30d8c91ccdef9d650047f1554179e5251b32fd555e0b7e65e95f50871218d98b"
   }
 ]

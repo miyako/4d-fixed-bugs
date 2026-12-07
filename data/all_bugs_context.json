@@ -33436,7 +33436,9 @@
       "21",
       "21_r4"
     ],
-    "jp_notes": [],
+    "jp_notes": [
+      "システムWebエリアでは、フォームイベントの`On Begin URL Loading`が発生しませんでした。CEF版Webエリアでは問題ありません。"
+    ],
     "matched_commands": []
   },
   {
@@ -35882,7 +35884,9 @@
     "versions": [
       "21"
     ],
-    "jp_notes": [],
+    "jp_notes": [
+      "クライアント側のサーバー管理画面に表示されるプロセスのCPU時間が`Get process activity`から返されるサーバー側の起動時間や実際のシステム起動時間を超えていることがありました。\n\n**注記**: プロセスのCPU時間は、サーバー側で計算されたものがクライアント側に表示される仕組みですが、クライアント側のサーバー管理画面が値を再計算していたことが原因でした。"
+    ],
     "matched_commands": [
       {
         "title": "Process activity",
@@ -36452,11 +36456,19 @@
     "reference": "ACI0106505",
     "raw_summary": "[DUMP] Hang observed instead of crash – Related to ACI0106457",
     "versions": [
+      "20",
       "21",
       "21_r5"
     ],
-    "jp_notes": [],
-    "matched_commands": []
+    "jp_notes": [
+      "クライアント/サーバー版のみ。スレッドセーフではない「新規レコード保存時」トリガが連鎖的に設定されたテーブルに対し、クラシック言語の`SAVE RECORD`を実行した場合、アプリケーションがクラッシュする恐れがありました。"
+    ],
+    "matched_commands": [
+      {
+        "title": "SAVE RECORD",
+        "url": "https://developer.4d.com/docs/commands/save-record"
+      }
+    ]
   },
   {
     "reference": "ACI0106506",
@@ -36639,8 +36651,15 @@
       "21_r4",
       "21_r5"
     ],
-    "jp_notes": [],
-    "matched_commands": []
+    "jp_notes": [
+      "HTTP変数にパーセントエンコードされるべき`&`とされるべきでない`%26`を含めた場合、`IncomingMessage`オブジェクトの`urlQuery`プロパティがどちらもデコードしてしまうため、区別ができなくなりました。`WEB GET VARIABLES`を使用すれば問題ありません。"
+    ],
+    "matched_commands": [
+      {
+        "title": "WEB GET VARIABLES",
+        "url": "https://developer.4d.com/docs/commands/web-get-variables"
+      }
+    ]
   },
   {
     "reference": "ACI0106539",
@@ -36796,8 +36815,15 @@
       "21_r4",
       "21_r5"
     ],
-    "jp_notes": [],
-    "matched_commands": []
+    "jp_notes": [
+      "`Storage`に接続したことのある共有オブジェクトを再帰的なオブジェクト参照に含めた場合、そのオブジェクトに対する最後の参照がなくなった後もオブジェクトが解放されませんでした。"
+    ],
+    "matched_commands": [
+      {
+        "title": "Storage",
+        "url": "https://developer.4d.com/docs/commands/storage"
+      }
+    ]
   },
   {
     "reference": "ACI0106576",
@@ -36876,7 +36902,9 @@
     "versions": [
       "21"
     ],
-    "jp_notes": [],
+    "jp_notes": [
+      "Windows版QUICレイヤーのみ。サーバーをサービス起動した場合、`SET UPDATE FOLDER`と`RESTART 4D`による自動アップデートが失敗しました。"
+    ],
     "matched_commands": [
       {
         "title": "RESTART 4D",
@@ -36942,7 +36970,9 @@
     "versions": [
       "21"
     ],
-    "jp_notes": [],
+    "jp_notes": [
+      "Mac版のみ。同名の外部ボリュームがマウントされている場合、パスが同一になり、ランゲージで区別することができませんでした。\n\n**注記**: macOSの仕様では、HFSが同名のパスを区別することができません。AppleScriptは、たとえばHFSパスが同じであっても、内部的に区別できるような仕組みを持っています。修正により、同名のボリュームが存在する場合、ボリューム名ではなく、マウントフォルダー名が識別子として返されるようになりました。マウントフォルダー名の連番は、一時的なものであり、先にマウントされたほうのディスクをエジェクトすれば、後からマウントしたほうのディスクがの連番なしのマウントフォルダー名を譲り受けることに留意してください。その場合、マウントフォルダー名に基づく連番付きのパスは無効なものとなります。そのことを考えると、やはり、ボリューム名は重複しないようにするのが無難でしょう。"
+    ],
     "matched_commands": []
   },
   {
@@ -37080,9 +37110,13 @@
     "reference": "ACI0106650",
     "raw_summary": "Picture attribute is copied into the cache for every new entity instead of being shared",
     "versions": [
-      "21_r4"
+      "21",
+      "21_r4",
+      "21_r5"
     ],
-    "jp_notes": [],
+    "jp_notes": [
+      "新規エンティティの属性にピクチャーを代入した場合、保存前にピクチャーがキャッシュにコピーされました。エンティティと一緒にピクチャーも解放されるので、メモリーリークではありませんが、一時的に占有メモリが増えている点で改良の余地があります。"
+    ],
     "matched_commands": []
   },
   {
@@ -37171,6 +37205,18 @@
     "matched_commands": []
   },
   {
+    "reference": "ACI0106663",
+    "raw_summary": "The 4D Remote Client does not disconnect after a QUIC network loss timeout",
+    "versions": [
+      "21_r4",
+      "21_r5"
+    ],
+    "jp_notes": [
+      "QUICネットワーク接続が失われた後、タイムアウトに到達した場合、クライアントがサーバーとの接続を解除しませんでした。ServerNetでは問題ありません。"
+    ],
+    "matched_commands": []
+  },
+  {
     "reference": "ACI0106664",
     "raw_summary": "Compiling a project for the first time with a big class may fail if many functions in the class (depends of the cache). The second compilation works; macOS only",
     "versions": [
@@ -37184,12 +37230,24 @@
     "matched_commands": []
   },
   {
+    "reference": "ACI0106665",
+    "raw_summary": "Drag-and-Drop of Methods and Forms Between Binary Databases No Longer Works",
+    "versions": [
+      "21_r4",
+      "21_r5"
+    ],
+    "jp_notes": [],
+    "matched_commands": []
+  },
+  {
     "reference": "ACI0106670",
     "raw_summary": "[Regression] ARRAY TO SELECTION ~40× slower in 4D 21 R5, time grows with the number of fields filled. No Problem with 4D 21.2",
     "versions": [
       "21_r5"
     ],
-    "jp_notes": [],
+    "jp_notes": [
+      "`ARRAY TO SELECTION`の速度が過去バージョンよりも遅くなりました。処理するフィールド数が多ければ多い程、速度の問題が顕著です。"
+    ],
     "matched_commands": [
       {
         "title": "ARRAY TO SELECTION",
@@ -37204,7 +37262,9 @@
       "21",
       "21_r5"
     ],
-    "jp_notes": [],
+    "jp_notes": [
+      "ストラクチャーをHTML形式でエクスポートした場合、フィールド番号が出力されませんでした。"
+    ],
     "matched_commands": []
   },
   {
@@ -37214,7 +37274,9 @@
       "21",
       "21_r5"
     ],
-    "jp_notes": [],
+    "jp_notes": [
+      "`System time short`を表示フォーマットに設定した場合、`-05:00:00 `のようなマイナスの時間が正しく表示されませんでした。`HH:MM:SS`フォーマットであれば問題ありません。"
+    ],
     "matched_commands": []
   },
   {
@@ -37236,7 +37298,9 @@
       "21",
       "21_r5"
     ],
-    "jp_notes": [],
+    "jp_notes": [
+      "アプリケーションビルド時に`SignTool`でアプリケーションを署名しようとすると、`0x800700C1`エラーが返されました。4D SASが`4D Volume Desktop.4DE`を署名するようになりましたが、`File.setAppInfo`がその署名を残したまま実行ファイルのリソースを更新していることが原因です。"
+    ],
     "matched_commands": []
   },
   {
@@ -37269,7 +37333,9 @@
       "21_r4",
       "21_r5"
     ],
-    "jp_notes": [],
+    "jp_notes": [
+      "セッション開始から１時間以上が経過した場合、OEMライセンスが認識されなくなり、`NO_LICENSE_OEMMAKER`ビルドエラーが返されました。ライセンス情報のリフレッシュに伴い、OEMキーがリセットされているようです。"
+    ],
     "matched_commands": []
   },
   {
@@ -37279,7 +37345,9 @@
       "21_r4",
       "21_r5"
     ],
-    "jp_notes": [],
+    "jp_notes": [
+      "Write Proドキュメントをオブジェクト型フィールドに保存した場合、シーケンシャルクエリを実行したり、別のカレントレコードに移動したりしても、ドキュメントのピクチャがキャッシュに残されたままになり、`UNLOAD RECORD` `REDUCE SELECTION` `FLUSH CACHE(*)`いずれのコマンドでも解放されず、インタープリターモード再起動でも解放されず、アプリケーションを再起動するまで、占有メモリから解放することができませんでした。\n\n**注記**: 修正により、オブジェクトがロードしたピクチャは、オブジェクトと一緒に解放されるようになりました。"
+    ],
     "matched_commands": [
       {
         "title": "FLUSH CACHE",
@@ -37288,6 +37356,14 @@
       {
         "title": "QUERY",
         "url": "https://developer.4d.com/docs/commands/query"
+      },
+      {
+        "title": "REDUCE SELECTION",
+        "url": "https://developer.4d.com/docs/commands/reduce-selection"
+      },
+      {
+        "title": "UNLOAD RECORD",
+        "url": "https://developer.4d.com/docs/commands/unload-record"
       }
     ]
   },
@@ -37298,7 +37374,9 @@
       "21",
       "21_r5"
     ],
-    "jp_notes": [],
+    "jp_notes": [
+      "Mac版のみ。macOS Golden Gateでキーボードショートカットの`command`+`O`を使用し、`.4DProject`ファイルを選択してプロジェクトを開いた場合、アプリケーションがクラッシュする恐れがありました。メニューバーの管理が関係しているようです。"
+    ],
     "matched_commands": []
   },
   {
@@ -37309,8 +37387,27 @@
       "21_r4",
       "21_r5"
     ],
-    "jp_notes": [],
+    "jp_notes": [
+      "Mac版のみ。Apple Siliconターゲットのコンパイルを実行した場合、一部の文字列リテラルが一緒のテキストになりました。\n\n**注記**: Apple Siliconターゲットのコンパイルでは、C++では識別子に使用できない文字がコードポイント毎に`_XX`エスケープされていました。デリミターがなく、固定長でもないため、文字の区切りが曖昧になり、たとえば`U+2022`と`U+0020` `U+0022`は同じ`_20_22`というC++シンボルになりました。修正により、コードポイントに応じた桁数が使われるようになりました。"
+    ],
     "matched_commands": []
+  },
+  {
+    "reference": "ACI0106704",
+    "raw_summary": "4D.OutgoingMessage objects are never released - memory leak on every HTTP request handler response",
+    "versions": [
+      "21_r4",
+      "21_r5"
+    ],
+    "jp_notes": [
+      "`4D.OutgoingMessage`オブジェクトがメモリから解放されませんでした。"
+    ],
+    "matched_commands": [
+      {
+        "title": "HTTP Request",
+        "url": "https://developer.4d.com/docs/commands/http-request"
+      }
+    ]
   },
   {
     "reference": "ACI0106706",
@@ -37320,7 +37417,9 @@
       "21_r4",
       "21_r5"
     ],
-    "jp_notes": [],
+    "jp_notes": [
+      "Windows版のみ。CEF版Webエリアが完全に初期化される前にフォームを閉じた場合、アプリケーションがクラッシュしました。"
+    ],
     "matched_commands": []
   }
 ]
