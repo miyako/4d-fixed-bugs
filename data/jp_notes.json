@@ -71552,6 +71552,14 @@
     "path": "4D-JP/4D-jp.github.io/_posts/2026-10-15-release-note-version-21r4.md"
   },
   {
+    "reference": "ACI0106665",
+    "source": "blog",
+    "version_raw": "\"21r4\"",
+    "version_norm": "21_r4",
+    "text": "Mac版バイナリモードのみ。プロジェクト間でフォームやメソッドをドラッグ＆ドロップすることができませんでした。コピー＆ペーストは問題ありません。",
+    "path": "4D-JP/4D-jp.github.io/_posts/2026-11-07-release-note-version-21r4.md"
+  },
+  {
     "reference": "ACI0106706",
     "source": "blog",
     "version_raw": "\"21r4\"",

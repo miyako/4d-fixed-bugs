@@ -331,6 +331,9 @@
   "21_r4_hf1": [
     "version"
   ],
+  "21_r4_hf2": [
+    "version"
+  ],
   "21_r5": [
     "branch"
   ],
@@ -350,6 +353,9 @@
     "version"
   ],
   "21.2_hf2": [
+    "version"
+  ],
+  "21.3": [
     "version"
   ]
 }

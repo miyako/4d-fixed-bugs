@@ -10156,6 +10156,11 @@
     "commands": []
   },
   {
+    "reference": "ACI0104547",
+    "summary": "Images sent from a WebSocket server as `blob` data were not displayed in the browser.",
+    "commands": []
+  },
+  {
     "reference": "ACI0104548",
     "summary": "Connecting via Qodly Studio no longer created a REST session, so the connection did not appear in the Administration window's \"User\" tab; this appears to be a side effect of the fix for ACI0104503.",
     "commands": []
@@ -12893,6 +12898,13 @@
     "commands": []
   },
   {
+    "reference": "ACI0105939",
+    "summary": "In the CEF-based web area, [WA SET EXTERNAL LINKS FILTERS](https://developer.4d.com/docs/commands/wa-set-external-links-filters) did not apply the external-link filters, so links intended to open externally opened inside the web area instead.",
+    "commands": [
+      "WA SET EXTERNAL LINKS FILTERS"
+    ]
+  },
+  {
     "reference": "ACI0105945",
     "summary": "The `On Begin URL Loading` form event did not fire in the system web area, so code depending on it could not detect when a page load began. The event worked as expected in the CEF web area.",
     "commands": []
@@ -13478,6 +13490,11 @@
   {
     "reference": "ACI0106238",
     "summary": "In the English edition, the User Mode entry form's window title was missing a space between \"Entry For\" and the table name.",
+    "commands": []
+  },
+  {
+    "reference": "ACI0106239",
+    "summary": "In client/server mode when 4D was launched in development mode, GitHub dependencies were not loaded on the client, even when added through the Project dependencies dialog.",
     "commands": []
   },
   {
@@ -14089,7 +14106,7 @@
   },
   {
     "reference": "ACI0106518",
-    "summary": "Creating a database method, trigger, form method or object method did not fire the `on_create` macro event, so macros relying on it never ran for those method types.",
+    "summary": "Creating a database method, trigger, form method, or object method did not fire the `on_create` macro event, so macros relying on it never ran for those method types.",
     "commands": []
   },
   {
@@ -14099,7 +14116,7 @@
   },
   {
     "reference": "ACI0106521",
-    "summary": "A `var` declaration could not be followed by an inline comment; typing one in the method editor was rejected and disrupted editing.",
+    "summary": "The method editor incorrectly rejected a `var` declaration preceded by an inline comment, even though that syntax was allowed. As a result, entering a declaration such as `/* comment */var $T : Text` disrupted editing.",
     "commands": []
   },
   {
@@ -14128,6 +14145,11 @@
     "commands": [
       "WEB GET VARIABLES"
     ]
+  },
+  {
+    "reference": "ACI0106536",
+    "summary": "When no network was available, adding or editing a remote dependency in the Project dependencies dialog failed and displayed an unexpected error.",
+    "commands": []
   },
   {
     "reference": "ACI0106539",
@@ -14186,6 +14208,11 @@
     "commands": []
   },
   {
+    "reference": "ACI0106575",
+    "summary": "The Toolbox did not remove leading or trailing spaces from usernames when they were registered. This could make a username appear duplicated and allowed names consisting only of spaces.",
+    "commands": []
+  },
+  {
     "reference": "ACI0106576",
     "summary": "Converting a legacy 4D Write document (`.4W7`) containing formulas to 4D Write Pro with [WP New](https://developer.4d.com/docs/WritePro/commands/wp-new) leaked memory on each conversion.",
     "commands": [
@@ -14195,6 +14222,11 @@
   {
     "reference": "ACI0106581",
     "summary": "After session privileges were set through the host's web server, handling a REST request on a component's web server reset those privileges, so the session lost its access rights.",
+    "commands": []
+  },
+  {
+    "reference": "ACI0106586",
+    "summary": "A GDI object leak caused the application to consume graphics resources and eventually crash.",
     "commands": []
   },
   {
@@ -14283,12 +14315,12 @@
   },
   {
     "reference": "ACI0106636",
-    "summary": "In a Write Pro document, table cells whose background was set to transparent lost that transparency when they were merged vertically, and ended up with an opaque background color.",
+    "summary": "In a Write Pro document, vertically merging table cells with transparent backgrounds made them opaque, and the transparency could not be restored.",
     "commands": []
   },
   {
     "reference": "ACI0106639",
-    "summary": "On macOS only, a web area stopped responding to mouse and keyboard events once a modal dialog had been displayed and then closed. This was a regression introduced in 21 R4.",
+    "summary": "On macOS, a web area stopped responding to mouse and keyboard events after a modal dialog was displayed and closed. This regression was introduced in 21 R4.",
     "commands": []
   },
   {
@@ -14303,7 +14335,7 @@
   },
   {
     "reference": "ACI0106651",
-    "summary": "Passing an instance of a component class to a `server` member function of an ORDA class converted it into a plain object, so it lost its class identity. A `local` member function kept the class intact. This was a regression in 21 R4.",
+    "summary": "In Client/Server mode, passing an instance of a component class to a `server` member function of an ORDA class converted it to a standard object and lost its class identity. Passing it to a `local` member function did not cause the problem. This regression was introduced in 21 R4.",
     "commands": []
   },
   {
@@ -14330,12 +14362,12 @@
   },
   {
     "reference": "ACI0106662",
-    "summary": "The help button in the web administration interface opened a \"page not found\" result instead of the documentation, because it was still configured with an old URL containing `/en/`.",
+    "summary": "The help button in the web administration interface opened no documentation because its URL still contained the obsolete `/en/` path, resulting in a page-not-found error.",
     "commands": []
   },
   {
     "reference": "ACI0106663",
-    "summary": "After a QUIC network connection was lost and its timeout expired, the 4D Remote client did not disconnect from the server. The issue did not occur with ServerNet.",
+    "summary": "After a QUIC network connection was lost and its timeout expired, the remote 4D Client did not disconnect from the server. The issue did not occur with ServerNet.",
     "commands": []
   },
   {
@@ -14345,7 +14377,7 @@
   },
   {
     "reference": "ACI0106665",
-    "summary": "Dragging methods or forms between binary databases stopped working.",
+    "summary": "On macOS in binary databases, dragging forms or methods between projects did not work, although copying and pasting them did.",
     "commands": []
   },
   {
@@ -14362,7 +14394,7 @@
   },
   {
     "reference": "ACI0106681",
-    "summary": "Negative time durations such as `-05:00:00` were displayed incorrectly when the `System time short` format was used. The same values displayed correctly with the `HH:MM:SS` format.",
+    "summary": "Negative time durations such as `-05:00:00` were displayed incorrectly with the `System time short` format. They displayed correctly with the `HH:MM:SS` format.",
     "commands": []
   },
   {
@@ -14372,7 +14404,7 @@
   },
   {
     "reference": "ACI0106686",
-    "summary": "Application builds could fail with SignTool error `0x800700C1` when signing the executable. 4D had begun signing `4D Volume Desktop.4DE`, but `File.setAppInfo` updated the executable's resources without removing its existing signature, causing the signing failure.",
+    "summary": "Application builds could fail with SignTool error `0x800700C1` when signing the executable. After 4D began signing `4D Volume Desktop.4DE`, `File.setAppInfo` updated its resources without removing the existing signature, causing the signing failure.",
     "commands": []
   },
   {
@@ -14382,17 +14414,17 @@
   },
   {
     "reference": "ACI0106689",
-    "summary": "When a form object's title combined a localization string reference (such as `22010,62`) with a trailing carriage return, the reference was not replaced by the localized text and was displayed literally. This was a regression introduced in 21 R4.",
+    "summary": "When a form object's title combined a localization string reference, such as `22010,62`, with a trailing carriage return, the reference was displayed literally instead of being replaced by the localized text. This regression was introduced in 21 R4.",
     "commands": []
   },
   {
     "reference": "ACI0106690",
-    "summary": "After a session had run for more than an hour without a restart, 4D could stop recognizing the OEM license and return the `NO_LICENSE_OEMMAKER` build error. Refreshing the license information appeared to reset the OEM key.",
+    "summary": "After a session had run for more than an hour, 4D could stop recognizing the OEM license and return the `NO_LICENSE_OEMMAKER` build error. Refreshing the license information appeared to reset the OEM key.",
     "commands": []
   },
   {
     "reference": "ACI0106692",
-    "summary": "Pictures loaded by 4D Write Pro documents stored in an Object field remained cached after a sequential [QUERY](https://developer.4d.com/docs/commands/query) or a move to another current record. They were not released by [UNLOAD RECORD](https://developer.4d.com/docs/commands/unload-record), [REDUCE SELECTION](https://developer.4d.com/docs/commands/reduce-selection), [FLUSH CACHE](https://developer.4d.com/docs/commands/flush-cache), or restarting the interpreter; the memory remained occupied until the application was restarted. The fix made pictures loaded by an object release along with that object.",
+    "summary": "Pictures loaded by 4D Write Pro documents stored in an object field remained cached after a sequential [QUERY](https://developer.4d.com/docs/commands/query) or a move to another current record. They were not released by [UNLOAD RECORD](https://developer.4d.com/docs/commands/unload-record), [REDUCE SELECTION](https://developer.4d.com/docs/commands/reduce-selection), [FLUSH CACHE](https://developer.4d.com/docs/commands/flush-cache), or restarting the interpreter, so the memory remained occupied until the application was restarted. The fix made pictures loaded by an object release along with that object.",
     "commands": [
       "QUERY",
       "UNLOAD RECORD",
@@ -14419,5 +14451,32 @@
     "reference": "ACI0106706",
     "summary": "On Windows, closing a form before its CEF-based Web Area had finished initializing could crash 4D.",
     "commands": []
+  },
+  {
+    "reference": "ACI0106707",
+    "summary": "After a window was resized and then restored to its original size using the window controls, a list box column could remain at an incorrect width instead of resizing properly.",
+    "commands": []
+  },
+  {
+    "reference": "ACI0106712",
+    "summary": "4D Server could crash in the HTTP connection handler when the web server stopped while HTTPS connections were still pending.",
+    "commands": []
+  },
+  {
+    "reference": "ACI0106718",
+    "summary": "When typing generation was requested from the compiler window, the progress indicator failed to appear while the operation was underway.",
+    "commands": []
+  },
+  {
+    "reference": "ACI0106724",
+    "summary": "On 4D Remote, cancelling the login dialog could produce error -10509.",
+    "commands": []
+  },
+  {
+    "reference": "ACI0106727",
+    "summary": "Scrolling a classic output form used by [MODIFY SELECTION](https://developer.4d.com/docs/commands/modify-selection) could leak GDI objects.",
+    "commands": [
+      "MODIFY SELECTION"
+    ]
   }
 ]
