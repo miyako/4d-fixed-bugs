@@ -22,8 +22,8 @@
       "onnx/model_q4.onnx_data": "c3975f2d1ab7a1878ae31a7d7a9b7804a827aff3800b60dfceafce21cac3df49"
     }
   },
-  "count": 2533,
-  "bytes": 7781376,
-  "metadata_sha256": "709e4dd72026d320a0638564e4729857ddc7435281a4561fbe8bc6436982650b",
-  "vectors_sha256": "d8a3cd56c5d66259a045f5430a7ef02352dc8e25ad1f873c02eb157e9d028a01"
+  "count": 2544,
+  "bytes": 7815168,
+  "metadata_sha256": "952a6f1bfcdbbcd03b78fb8c50d37e5081133ca3859cb3b2651261eb360f28a3",
+  "vectors_sha256": "21a923441f6465e7ead41b787da7aba62e537825915328937d5ddc460e93b0d6"
 }

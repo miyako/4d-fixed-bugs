@@ -8855,6 +8855,11 @@
     "source_fingerprint": "3d3ab72d9d7c051bb7f229b9d950e98ea80de7d528f9a43f47b9a5818259b1f9"
   },
   {
+    "reference": "ACI0104547",
+    "summary": "WebSocket サーバーから`blob`データタイプで送信された画像が、ブラウザーに表示されませんでした。",
+    "source_fingerprint": "21d6f7238c3349db9f7c24a517dd32b023ee70cba8130edf2031c0188a80cfb2"
+  },
+  {
     "reference": "ACI0104548",
     "summary": "Qodly Studio から接続しても REST セッションが作成されなくなっていたため、その接続が管理ウィンドウの「ユーザー」タブに表示されませんでした。ACI0104503 の修正による副作用と見られます。",
     "source_fingerprint": "e3c4f509f5a709955638757caa56b15dc4f9422c35d96fd4c8529a47db420259"
@@ -11280,6 +11285,11 @@
     "source_fingerprint": "67c6908c6a39fa00461a743a17bf178c180c58c0b7c5cc7df9d5852448ff438b"
   },
   {
+    "reference": "ACI0105939",
+    "summary": "CEF 版 Web エリアでは、[WA SET EXTERNAL LINKS FILTERS](https://developer.4d.com/docs/ja/commands/wa-set-external-links-filters)で外部リンクのフィルターが適用されず、外部で開くように設定されたリンクが Web エリア内で開いていました。",
+    "source_fingerprint": "a6ed786c2aeeafdfa886e74b627ae3a0f411b71cd7d588b795f801eadd4abf40"
+  },
+  {
     "reference": "ACI0105945",
     "summary": "システム Web エリアでは、フォームイベントの`On Begin URL Loading`が発生せず、ページの読み込み開始を検知するためにこのイベントに依存するコードが検知できませんでした。CEF Web エリアでは、イベントは期待どおりに動作していました。",
     "source_fingerprint": "1857d9536d5cdf9f9e93a8e55e1cec5dbde79d35c31e6bfaa5f8b9916bcf316c"
@@ -11813,6 +11823,11 @@
     "reference": "ACI0106238",
     "summary": "英語版で、ユーザーモードの入力フォームのウィンドウタイトルに表示される「Entry For」とテーブル名の間にスペースがありませんでした。",
     "source_fingerprint": "afe4260a0cfd93f34c37f81e2769fe31fc2fbb563b86111f70795cd0d9e721a4"
+  },
+  {
+    "reference": "ACI0106239",
+    "summary": "クライアント/サーバー版で4Dを開発モードで起動した場合、プロジェクト依存関係ダイアログから追加していても、GitHubの依存関係がクライアント側でロードされませんでした。",
+    "source_fingerprint": "3f001cae3c7a4b399db999cf76b4537783856975fbb041b972c6d9719d22792c"
   },
   {
     "reference": "ACI0106245",
@@ -12366,8 +12381,8 @@
   },
   {
     "reference": "ACI0106518",
-    "summary": "データベースメソッド、トリガー、フォームメソッド、オブジェクトメソッドを作成しても `on_create` マクロイベントが実行されなかったため、これらのメソッドタイプではそのイベントに依存するマクロが一切実行されませんでした。",
-    "source_fingerprint": "337614cf7b06307b70ab07be59d16cac695eb15c7f8d12787a408402234909c6"
+    "summary": "データベースメソッド、トリガー、フォームメソッド、オブジェクトメソッドを作成しても、`on_create`マクロイベントが実行されず、これらのメソッドタイプではそのイベントに依存するマクロが実行されませんでした。",
+    "source_fingerprint": "d664b0c0571f6b579f8eff2837f03372395a615476fa17d45c1b278ca185b4f9"
   },
   {
     "reference": "ACI0106519",
@@ -12376,8 +12391,8 @@
   },
   {
     "reference": "ACI0106521",
-    "summary": "`var` 宣言の後にインラインコメントを記述することができず、メソッドエディターで入力しても受け付けられず、編集の妨げになっていました。",
-    "source_fingerprint": "bb0dca903db55ddb1d4fa5dea427195de67cdb240a62c102bad4c392e457e7b8"
+    "summary": "インラインコメントの後に記述された`var`宣言は、その構文が許可されていたにもかかわらず、メソッドエディターで誤って拒否されていました。そのため、`/* comment */var $T : Text`のような宣言を入力すると、編集に支障が出ていました。",
+    "source_fingerprint": "acb46018e54a6b31b6bd9ce73adef6e98ba9fbb9c560fdfc6e428dfde6bbf420"
   },
   {
     "reference": "ACI0106523",
@@ -12403,6 +12418,11 @@
     "reference": "ACI0106532",
     "summary": "`IncomingMessage.urlQuery`は、パラメーター値内でエンコードされた`&`と実際のクエリ区切り文字の両方をデコードしていたため、本来は区別できるリクエストが同一に見えることがありました。回避策として、[WEB GET VARIABLES](https://developer.4d.com/docs/ja/commands/web-get-variables)を使用できました。",
     "source_fingerprint": "c2b7271449ee5e20e0d2ab0a64f03d214cf81b239fa51dae1f604f531b6dd683"
+  },
+  {
+    "reference": "ACI0106536",
+    "summary": "ネットワークが利用できない場合、プロジェクト依存関係ダイアログでリモート依存関係を追加または編集しようとすると失敗し、予期しないエラーが表示されていました。",
+    "source_fingerprint": "234b33cdec90319641485af527ff10aff89f9fb55668f95e1ac8f217dc53b685"
   },
   {
     "reference": "ACI0106539",
@@ -12455,6 +12475,11 @@
     "source_fingerprint": "f83d462c8cc04cd28c8e57ecac088d76b20be4131dc5f046c9d6abbbfaf90671"
   },
   {
+    "reference": "ACI0106575",
+    "summary": "ツールボックスでユーザー名を登録した場合、前後のスペースが取り除かれませんでした。そのため、ユーザー名が重複しているように見えることがあり、スペースだけの名前も登録できていました。",
+    "source_fingerprint": "470e3a61755543072c6f9019abc2c5518ea33a8d3f421b928d471952732120ea"
+  },
+  {
     "reference": "ACI0106576",
     "summary": "フォーミュラを含む旧式の 4D Write ドキュメント（`.4W7`）を [WP New](https://developer.4d.com/docs/ja/WritePro/commands/wp-new) で 4D Write Pro に変換すると、変換のたびにメモリーリークが発生していました。",
     "source_fingerprint": "a0c7a243443ab1887cc792d089ff82753f8245f2852b083b9b68d96bee1c9267"
@@ -12463,6 +12488,11 @@
     "reference": "ACI0106581",
     "summary": "ホストの Web サーバーでセッションの権限を設定した後、コンポーネントの Web サーバーで REST リクエストを処理すると、その権限がリセットされ、セッションがアクセス権を失っていました。",
     "source_fingerprint": "516c5f33459544f4b6ad850f3cfd9a02bd7cebce1b5396b69a2919e767fc25a8"
+  },
+  {
+    "reference": "ACI0106586",
+    "summary": "GDIオブジェクトのリークにより、アプリケーションがグラフィックリソースを消費し続け、最終的にクラッシュしていました。",
+    "source_fingerprint": "8b29356014f173ee732a20114941cb6916d0ef39b894590c29ae9908335a9509"
   },
   {
     "reference": "ACI0106590",
@@ -12536,13 +12566,13 @@
   },
   {
     "reference": "ACI0106636",
-    "summary": "背景色が透明に設定された Write Pro ドキュメントの表のセルを垂直に結合すると、セルの透明設定が失われ、不透明な背景色になっていました。",
-    "source_fingerprint": "a1f7908c95e59439192240c49ebe5961cfefa914d7092055201718d9dc9db607"
+    "summary": "背景が透明に設定されたWrite Proドキュメントの表のセルを垂直方向に結合すると、背景が不透明になり、透明に戻せなくなっていました。",
+    "source_fingerprint": "a8f9f90bb1fe41f0887ec0695e9881835a7716fccb129d97f9c2a3f152f7d4b9"
   },
   {
     "reference": "ACI0106639",
-    "summary": "Mac 版でのみ、モーダルダイアログを表示してから閉じると、以後 Web エリアがマウスイベントやキーボードイベントを受け付けなくなっていました。これは 21 R4 で発生したリグレッションでした。",
-    "source_fingerprint": "9d9d530a74d3e2ce843be008a9ce517a5b09eaeee5645488de7ccedd0c44e378"
+    "summary": "macOSでモーダルダイアログを表示してから閉じると、以後 Web エリアがマウスイベントやキーボードイベントを受け付けなくなっていました。これは21 R4で発生したリグレッションでした。",
+    "source_fingerprint": "3206414cdc75fc48696b61adee47fd9e596e40eb898716d80bf2d7c34bc7fa71"
   },
   {
     "reference": "ACI0106646",
@@ -12556,8 +12586,8 @@
   },
   {
     "reference": "ACI0106651",
-    "summary": "コンポーネントクラスのインスタンスを ORDA クラスの `server` メンバー関数に渡すと、標準オブジェクトに変換され、クラスのアイデンティティが失われていました。`local` メンバー関数であればクラスはそのまま保持されていました。これは 21 R4 で発生したリグレッションでした。",
-    "source_fingerprint": "e4f9a38599a711c84a7bcee4e9dd76e81567ddabe2dab6bd1dcdd89287db9ae5"
+    "summary": "クライアント/サーバーモードで、コンポーネントクラスのインスタンスをORDA クラスの`server`メンバー関数に渡すと、標準オブジェクトに変換され、クラスのアイデンティティが失われていました。`local`メンバー関数ではこの問題は発生しませんでした。このリグレッションは21 R4で導入されました。",
+    "source_fingerprint": "3fe5e5109dc5986b80a403aa57c82a76606ddf5228e406f5347a71ad677fcb2d"
   },
   {
     "reference": "ACI0106653",
@@ -12581,13 +12611,13 @@
   },
   {
     "reference": "ACI0106662",
-    "summary": "Web管理インターフェースのヘルプボタンをクリックしても、ドキュメンテーションが表示されず「ページが見つかりません」という結果が開いていました。これは、`/en/` を含む旧URLが設定されたままになっていたためです。",
-    "source_fingerprint": "e2e71d74bcf80cddd1737b343fa4a1b5949bc7c1b73a2becedfb202c802407c2"
+    "summary": "Web管理インターフェースのヘルプボタンをクリックしても、URLに旧式の`/en/`パスが含まれていたため、ページが見つからないエラーとなり、ドキュメントが開きませんでした。",
+    "source_fingerprint": "2e43b85f6ff624859c4549dde4374b41f6af0b72d5b88f8c4332261e04f4d34d"
   },
   {
     "reference": "ACI0106663",
-    "summary": "QUIC ネットワーク接続が失われ、タイムアウトに達した後も、4D Remote クライアントはサーバーとの接続を解除していませんでした。ServerNet ではこの問題は発生していませんでした。",
-    "source_fingerprint": "9d3e500c2a12b43a66d545e4c4ca8f860b2fa1ec329d238b66b632bab1f9214b"
+    "summary": "QUICネットワーク接続が失われ、タイムアウトが経過した後も、リモートの4D Clientはサーバーから切断されませんでした。ServerNetではこの問題は発生しませんでした。",
+    "source_fingerprint": "05530b71074aefbe352df2ba1315a8f154158c724977673d31926bf403cf502d"
   },
   {
     "reference": "ACI0106664",
@@ -12596,8 +12626,8 @@
   },
   {
     "reference": "ACI0106665",
-    "summary": "バイナリーデータベース間でメソッドやフォームをドラッグして移動できなくなっていました。",
-    "source_fingerprint": "d8945523c3487d0e4fa78538683ae752a38dca4866c70470606e256b800121a9"
+    "summary": "macOSのバイナリーデータベースでは、プロジェクト間でフォームやメソッドをドラッグしても機能しませんでしたが、コピー＆ペーストはできました。",
+    "source_fingerprint": "5229de57dabe871f5c4aee97f3a3c76525a11629a294dd590d86c9f364dd00c3"
   },
   {
     "reference": "ACI0106670",
@@ -12611,8 +12641,8 @@
   },
   {
     "reference": "ACI0106681",
-    "summary": "`System time short`フォーマットを使用すると、`-05:00:00`のような負の時間が正しく表示されませんでした。同じ値は`HH:MM:SS`フォーマットでは正しく表示されていました。",
-    "source_fingerprint": "3ce188bf4896d1181955bb96b7985457af84c2e8eb019060b08958db5997f5ec"
+    "summary": "`System time short`フォーマットでは、`-05:00:00`のような負の時間が正しく表示されませんでした。`HH:MM:SS`フォーマットでは正しく表示されていました。",
+    "source_fingerprint": "ccbd14cd73e88cc7e5679fa0a027678571178cc1f8ad5b362a9c375c7103be6e"
   },
   {
     "reference": "ACI0106685",
@@ -12621,8 +12651,8 @@
   },
   {
     "reference": "ACI0106686",
-    "summary": "アプリケーションビルドで実行ファイルに署名する際、SignToolエラー`0x800700C1`が発生してビルドに失敗することがありました。4Dが`4D Volume Desktop.4DE`に署名するようになりましたが、`File.setAppInfo`が既存の署名を削除せずに実行ファイルのリソースを更新していたため、署名に失敗していました。",
-    "source_fingerprint": "61d0ce51940b94bba1a20af866e80bdf891b9d9eef041cff150683e1df8331ca"
+    "summary": "アプリケーションビルド時に実行ファイルへ署名すると、SignToolエラー`0x800700C1`によってビルドに失敗することがありました。4Dが`4D Volume Desktop.4DE`に署名するようになった後、`File.setAppInfo`が既存の署名を削除せずにリソースを更新していたため、署名に失敗していました。",
+    "source_fingerprint": "6af289f885ebcb377d7883c5800b96c4b4294922bf945bd1e418206f92be51fe"
   },
   {
     "reference": "ACI0106688",
@@ -12631,18 +12661,18 @@
   },
   {
     "reference": "ACI0106689",
-    "summary": "フォームオブジェクトのタイトルに、ローカライズ文字列の参照（例：`22010,62`）と末尾の改行コードが併用されている場合、その参照がローカライズされたテキストに置換されず、そのまま表示されていました。これは 21 R4 で発生したリグレッションでした。",
-    "source_fingerprint": "c4c5f7f98ac1999f0eb733f1d4d5c911e30b4b18c5c103d4edbd9e86445a5103"
+    "summary": "フォームオブジェクトのタイトルにローカライズ文字列の参照（例：`22010,62`）と末尾のキャリッジリターンが含まれていると、その参照がローカライズされたテキストに置き換わらず、そのまま表示されていました。このリグレッションは21 R4で導入されました。",
+    "source_fingerprint": "eafae505e1d0d7456d847f6228e378b027b0d150f6ff7b1e5b183c714d745958"
   },
   {
     "reference": "ACI0106690",
-    "summary": "再起動せずにセッションを1時間以上実行すると、4DがOEMライセンスを認識できなくなり、`NO_LICENSE_OEMMAKER`ビルドエラーが返されることがありました。ライセンス情報の更新によってOEMキーがリセットされていたようでした。",
-    "source_fingerprint": "8163f6656959e42588028336da528099a23b0cd58810cb7261001112181c9d2b"
+    "summary": "セッションの実行開始から1時間を超えると、4DがOEMライセンスを認識できなくなり、`NO_LICENSE_OEMMAKER`ビルドエラーを返すことがありました。ライセンス情報を更新するとOEMキーがリセットされるようでした。",
+    "source_fingerprint": "127c936a598f7f2872e890aea488f3061f00549bca334b0cea44b761164416ba"
   },
   {
     "reference": "ACI0106692",
-    "summary": "オブジェクトフィールドに保存された4D Write Proドキュメントのピクチャは、シーケンシャルな[QUERY](https://developer.4d.com/docs/ja/commands/query)の実行後や、別のカレントレコードに移動した後もキャッシュに残っていました。[UNLOAD RECORD](https://developer.4d.com/docs/ja/commands/unload-record)、[REDUCE SELECTION](https://developer.4d.com/docs/ja/commands/reduce-selection)、[FLUSH CACHE](https://developer.4d.com/docs/ja/commands/flush-cache)を実行しても、またインタープリターモードを再起動しても解放されず、アプリケーションを再起動するまでメモリが占有されていました。修正により、オブジェクトがロードしたピクチャは、そのオブジェクトと一緒に解放されるようになりました。",
-    "source_fingerprint": "2a531d0153d84e8b30a2bba35f3306f67a98d2a3a9fc7d90c2abbc10e520f65e"
+    "summary": "オブジェクトフィールドに保存された4D Write Proドキュメントが読み込んだピクチャは、シーケンシャルな[QUERY](https://developer.4d.com/docs/ja/commands/query)の実行後や別のカレントレコードに移動した後も、キャッシュに残っていました。[UNLOAD RECORD](https://developer.4d.com/docs/ja/commands/unload-record)、[REDUCE SELECTION](https://developer.4d.com/docs/ja/commands/reduce-selection)、[FLUSH CACHE](https://developer.4d.com/docs/ja/commands/flush-cache)を実行しても、またインタープリターを再起動しても解放されず、アプリケーションを再起動するまでメモリが占有されていました。修正により、オブジェクトが読み込んだピクチャは、そのオブジェクトと一緒に解放されるようになりました。",
+    "source_fingerprint": "7e92edb3ea000fd97c5ecccdd8b674a0e187f95e3c9a409596a22d452870d9a0"
   },
   {
     "reference": "ACI0106693",
@@ -12663,5 +12693,30 @@
     "reference": "ACI0106706",
     "summary": "Windows 版で、CEFベースのWebエリアの初期化が完了する前にフォームを閉じると、4Dがクラッシュすることがありました。",
     "source_fingerprint": "585f4f61cb7a93cd8bab64f341b0fd08740e5b72805303efc03efc5205041525"
+  },
+  {
+    "reference": "ACI0106707",
+    "summary": "ウィンドウのサイズを変更した後、ウィンドウコントロールを使って元のサイズに戻すと、リストボックスの列が適切にサイズ変更されず、誤った幅のままになることがありました。",
+    "source_fingerprint": "bc789553f586c0a75dac37d801c861d544099c30e4e2bce6a2c2f6640324583e"
+  },
+  {
+    "reference": "ACI0106712",
+    "summary": "HTTPS 接続がまだ保留中の状態で Web サーバーを停止すると、HTTP 接続ハンドラーで 4D Server がクラッシュすることがありました。",
+    "source_fingerprint": "2fa5b2839c7ce5a4d5799d8eb4295fb51e4445a3cb8fcee52d8aada7cbeb882f"
+  },
+  {
+    "reference": "ACI0106718",
+    "summary": "コンパイラーウィンドウから型生成を要求したとき、処理中に進捗インジケーターが表示されませんでした。",
+    "source_fingerprint": "b69833407114ab28394e54834991d9558f18e93821b19fd82cf74c3d0254937f"
+  },
+  {
+    "reference": "ACI0106724",
+    "summary": "4D Remote でログインダイアログをキャンセルすると、エラー -10509 が発生することがありました。",
+    "source_fingerprint": "1ea6a549cdf77dff5786f9ff45acaf93ac863e8258bd3cda9bbf81b5cd0f0eef"
+  },
+  {
+    "reference": "ACI0106727",
+    "summary": "[MODIFY SELECTION](https://developer.4d.com/docs/ja/commands/modify-selection)で使用するクラシック出力フォームをスクロールすると、GDI オブジェクトがリークすることがありました。",
+    "source_fingerprint": "0b54b13bafbbdcadad21ad48543e28c70e86722d08cb4828a30e1500749e47c2"
   }
 ]

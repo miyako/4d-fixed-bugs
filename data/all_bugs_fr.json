@@ -8855,6 +8855,11 @@
     "source_fingerprint": "4d6f723c864ed6fc5fe56f92ec58b025306a23d5f539dc9e09404c51af02bb91"
   },
   {
+    "reference": "ACI0104547",
+    "summary": "Les images envoyées depuis un serveur WebSocket sous forme de données `blob` ne s’affichaient pas dans le navigateur.",
+    "source_fingerprint": "f1b849c5b732a9435ee2ba46ab2924f18aae3be812b2d0eadd3bb94a0ef64d9e"
+  },
+  {
     "reference": "ACI0104548",
     "summary": "Une connexion via Qodly Studio ne créait plus de session REST ; elle n'apparaissait donc pas dans l'onglet « Utilisateurs » de la fenêtre d'administration. Cela semble être un effet secondaire de la correction d'ACI0104503.",
     "source_fingerprint": "48a35abba4f99edc5cb2a15c88b62255b1ffee6b3dd6db6afec2e8c50b43472d"
@@ -11280,6 +11285,11 @@
     "source_fingerprint": "65ad9755cea12ec4347631e2de6411cc2f62c93dc69fa33b3553b1e2ae142286"
   },
   {
+    "reference": "ACI0105939",
+    "summary": "Dans la zone Web basée sur CEF, [WA SET EXTERNAL LINKS FILTERS](https://developer.4d.com/docs/commands/wa-set-external-links-filters) n’appliquait pas les filtres de liens externes, si bien que les liens destinés à s’ouvrir à l’extérieur s’ouvraient plutôt dans la zone Web.",
+    "source_fingerprint": "ea42f25699d858102c2720f14dea3e56d7d399eca726fe81acf638a18b3dda5c"
+  },
+  {
     "reference": "ACI0105945",
     "summary": "L’événement formulaire `On Begin URL Loading` ne se déclenchait pas dans la zone web système ; le code qui en dépendait ne pouvait donc pas détecter le début du chargement d’une page. L’événement fonctionnait comme prévu dans la zone web CEF.",
     "source_fingerprint": "1a96e1401ee4da1df9a51314a4a4fab8714ad9eb9a73b09db85588f4e4089ab4"
@@ -11813,6 +11823,11 @@
     "reference": "ACI0106238",
     "summary": "Dans l’édition anglaise, le titre de la fenêtre du formulaire de saisie en mode Utilisation ne comportait pas d’espace entre « Entry For » et le nom de la table.",
     "source_fingerprint": "e759d99c905d091ab3d602a693abc90d1403a31f663ef0da0bd8ee8768f0f485"
+  },
+  {
+    "reference": "ACI0106239",
+    "summary": "En mode client/serveur, lorsque 4D était lancé en mode développement, les dépendances GitHub n’étaient pas chargées sur le client, même lorsqu’elles étaient ajoutées via la boîte de dialogue des dépendances du projet.",
+    "source_fingerprint": "a7cad39d6b3c7a654835e63b5ba94a3d522ff67eeb1902999acdb71b98d46d19"
   },
   {
     "reference": "ACI0106245",
@@ -12366,8 +12381,8 @@
   },
   {
     "reference": "ACI0106518",
-    "summary": "La création d'une méthode base, d'un trigger, d'une méthode formulaire ou d'une méthode objet ne déclenchait pas l'événement de macro `on_create`, de sorte que les macros qui en dépendaient ne s'exécutaient jamais pour ces types de méthodes.",
-    "source_fingerprint": "d363cf12b0c8f9fac3d5674a4b9473d5cf1a971bc1754191cef2e7029dc5a28f"
+    "summary": "La création d’une méthode de base de données, d’un trigger, d’une méthode de formulaire ou d’une méthode objet ne déclenchait pas l’événement de macro `on_create`, de sorte que les macros qui en dépendaient ne s’exécutaient jamais pour ces types de méthodes.",
+    "source_fingerprint": "a115cd8186cc402e6e99aaa39eb5997a999d22129ca3cc07a4deadb25dea3aa5"
   },
   {
     "reference": "ACI0106519",
@@ -12376,8 +12391,8 @@
   },
   {
     "reference": "ACI0106521",
-    "summary": "Une déclaration `var` ne pouvait pas être suivie d'un commentaire en ligne : en saisir un dans l'éditeur de méthodes était refusé et perturbait la saisie.",
-    "source_fingerprint": "9e826e18ef8834340ff8a6a2546a326d2391ef174247a10ea95dfa45618c695f"
+    "summary": "L’éditeur de méthodes rejetait à tort une déclaration `var` précédée d’un commentaire en ligne, alors que cette syntaxe était autorisée. Ainsi, la saisie d’une déclaration telle que `/* comment */var $T : Text` perturbait l’édition.",
+    "source_fingerprint": "12ce188d2670d3928fa1b6f8e97dee56f4c4f07ca232b2ea6e6ece484f9e382c"
   },
   {
     "reference": "ACI0106523",
@@ -12403,6 +12418,11 @@
     "reference": "ACI0106532",
     "summary": "`IncomingMessage.urlQuery` décodait à la fois un `&` encodé dans la valeur d’un paramètre et un véritable séparateur de requête, donnant l’impression que des requêtes qui auraient dû être différenciables étaient identiques. [WEB GET VARIABLES](https://developer.4d.com/docs/commands/web-get-variables) constituait une solution de contournement.",
     "source_fingerprint": "3e95776066fbc782683dbc12d2bf4b42436473a651f487896c90495cd8457942"
+  },
+  {
+    "reference": "ACI0106536",
+    "summary": "En l’absence de réseau, l’ajout ou la modification d’une dépendance distante dans la boîte de dialogue des dépendances du projet échouait et affichait une erreur inattendue.",
+    "source_fingerprint": "264f01c950dc991f132331e098d924ea7f92beb7a10367b027f4bed65d38e5a8"
   },
   {
     "reference": "ACI0106539",
@@ -12455,6 +12475,11 @@
     "source_fingerprint": "af5a051f60d8cd441e42e2bdeea8af4e2ce68cc659e0bb99cab572dfc66643bf"
   },
   {
+    "reference": "ACI0106575",
+    "summary": "La Toolbox ne supprimait pas les espaces en début ou en fin de nom d’utilisateur lors de son enregistrement. Cela pouvait donner l’impression qu’un nom d’utilisateur était en double et permettait d’enregistrer des noms composés uniquement d’espaces.",
+    "source_fingerprint": "cadeb364e70132ff308fc243b2adefd1fe42a1c64a137f669d5fb0c5efb5846e"
+  },
+  {
     "reference": "ACI0106576",
     "summary": "La conversion d'un ancien document 4D Write (`.4W7`) contenant des formules vers 4D Write Pro avec [WP New](https://developer.4d.com/docs/WritePro/commands/wp-new) provoquait une fuite de mémoire à chaque conversion.",
     "source_fingerprint": "eb7f1ae144697a3d5731dcc9b9fd830370ed7f403d7578ae43bb56cf46103728"
@@ -12463,6 +12488,11 @@
     "reference": "ACI0106581",
     "summary": "Après la définition des privilèges de session via le serveur web de l'hôte, le traitement d'une requête REST sur le serveur web d'un composant réinitialisait ces privilèges, de sorte que la session perdait ses droits d'accès.",
     "source_fingerprint": "b886104b91564c147edeca005c70e8bd3fb37a395582ece508c8f7a70da4ee91"
+  },
+  {
+    "reference": "ACI0106586",
+    "summary": "Une fuite d’objets GDI entraînait la consommation de ressources graphiques par l’application, qui finissait par planter.",
+    "source_fingerprint": "0c59d4bae1996952cc0d13b8f95738209683464b78b141fd568b7f9ee7e75593"
   },
   {
     "reference": "ACI0106590",
@@ -12536,13 +12566,13 @@
   },
   {
     "reference": "ACI0106636",
-    "summary": "Dans un document Write Pro, les cellules de tableau dont l'arrière-plan était défini comme transparent perdaient cette transparence lorsqu'elles étaient fusionnées verticalement, et se retrouvaient avec une couleur d'arrière-plan opaque.",
-    "source_fingerprint": "d4e20980947069894db56b7092df90c38a1e27af40474dd27e32d1e05b0bbc8b"
+    "summary": "Dans un document Write Pro, la fusion verticale de cellules de tableau dont l’arrière-plan était transparent les rendait opaques, et il était impossible de rétablir la transparence.",
+    "source_fingerprint": "6ece352b816e8a504c0c9ca452c3d459160d6c1354ee525b81bd37ca3e1d8e3c"
   },
   {
     "reference": "ACI0106639",
-    "summary": "Sous macOS uniquement, une zone web cessait de répondre aux événements de la souris et du clavier une fois qu'une boîte de dialogue modale avait été affichée puis fermée. Il s'agissait d'une régression introduite dans 21 R4.",
-    "source_fingerprint": "22f11a4eb6f381fdf993ce1b25d8e63235f94619dd24baa2d2e96292da02c74d"
+    "summary": "Sous macOS, une zone Web cessait de répondre aux événements de la souris et du clavier après l’affichage puis la fermeture d’une boîte de dialogue modale. Cette régression a été introduite dans 21 R4.",
+    "source_fingerprint": "4162143921dd3725dc3f9e4d8154b180057434692ba8bbabdabce13b2063c58f"
   },
   {
     "reference": "ACI0106646",
@@ -12556,8 +12586,8 @@
   },
   {
     "reference": "ACI0106651",
-    "summary": "Passer une instance d'une classe de composant à une fonction membre `server` d'une classe ORDA la convertissait en objet simple, de sorte qu'elle perdait son identité de classe. Une fonction membre `local` conservait la classe intacte. Il s'agissait d'une régression dans 21 R4.",
-    "source_fingerprint": "761dc82be3f3a31d647af4ecb8854ae97f9ac059d3328ba4294750565db29aab"
+    "summary": "En mode Client/Serveur, le passage d'une instance d'une classe de composant à une fonction membre `server` d'une classe ORDA la convertissait en objet standard et lui faisait perdre son identité de classe. Le passage à une fonction membre `local` ne provoquait pas le problème. Cette régression a été introduite dans 21 R4.",
+    "source_fingerprint": "d676458ea1af67ddbcb0c73d1b41bb3483a689886e855e89aedeb660ee9c53fa"
   },
   {
     "reference": "ACI0106653",
@@ -12581,13 +12611,13 @@
   },
   {
     "reference": "ACI0106662",
-    "summary": "Le bouton d'aide de l'interface d'administration web ouvrait un résultat « page introuvable » au lieu de la documentation, car il était encore configuré avec une ancienne URL contenant `/en/`.",
-    "source_fingerprint": "d151790288a8ab4ce7d52e883ebe660c8fc6f93a6bf1ccfdb3dbad741ad28acd"
+    "summary": "Le bouton d'aide de l'interface d'administration web n'ouvrait aucune documentation, car son URL contenait encore le chemin obsolète `/en/`, ce qui entraînait une erreur de page introuvable.",
+    "source_fingerprint": "9f5e16d992e2d2b88759930cd82ef390dddca5f12e2fcdf41f90ce0c85782e9a"
   },
   {
     "reference": "ACI0106663",
-    "summary": "Après la perte d’une connexion réseau QUIC et l’expiration de son délai d’attente, le client 4D Remote ne se déconnectait pas du serveur. Le problème ne se produisait pas avec ServerNet.",
-    "source_fingerprint": "20bd0f7d1bb83ac9ee8d7d4ddc68d87c809cd288de2ed964bc46cf164a5b015b"
+    "summary": "Après la perte d'une connexion réseau QUIC et l'expiration de son délai d'attente, le client 4D distant ne se déconnectait pas du serveur. Le problème ne se produisait pas avec ServerNet.",
+    "source_fingerprint": "cc35f8ccd4e61a38fb17428e3512de1a81369225567354fcf30231b01e9d954a"
   },
   {
     "reference": "ACI0106664",
@@ -12596,8 +12626,8 @@
   },
   {
     "reference": "ACI0106665",
-    "summary": "Le glisser-déposer de méthodes ou de formulaires entre des bases de données binaires ne fonctionnait plus.",
-    "source_fingerprint": "7dd037decc66ef95c6a0e090dc1701e1887b7b23edfa1cf01fcac74418f64f4c"
+    "summary": "Sous macOS, dans les bases de données binaires, le glisser-déposer de formulaires ou de méthodes entre des projets ne fonctionnait pas, alors que le copier-coller fonctionnait.",
+    "source_fingerprint": "9e8ddcd7604e9d5667b98ce37c54f48b757d178c8d895ab2c458faf7b43f5965"
   },
   {
     "reference": "ACI0106670",
@@ -12611,8 +12641,8 @@
   },
   {
     "reference": "ACI0106681",
-    "summary": "Les durées négatives, telles que `-05:00:00`, s’affichaient incorrectement avec le format `System time short`. Les mêmes valeurs s’affichaient correctement avec le format `HH:MM:SS`.",
-    "source_fingerprint": "da084629f5547de7620736023e991cc9c9482c794a12e5861fff038658d9a7c8"
+    "summary": "Les durées négatives, telles que `-05:00:00`, s'affichaient incorrectement avec le format `System time short`. Elles s'affichaient correctement avec le format `HH:MM:SS`.",
+    "source_fingerprint": "3f643e959460459ee4340da70310c69f7e87f8d809d41562bfaf3a31e916ad9b"
   },
   {
     "reference": "ACI0106685",
@@ -12621,8 +12651,8 @@
   },
   {
     "reference": "ACI0106686",
-    "summary": "La génération d’applications pouvait échouer avec l’erreur SignTool `0x800700C1` lors de la signature de l’exécutable. 4D avait commencé à signer `4D Volume Desktop.4DE`, mais `File.setAppInfo` mettait à jour les ressources de l’exécutable sans supprimer sa signature existante, ce qui provoquait l’échec de la signature.",
-    "source_fingerprint": "dd48c068668c1a78805ee3b41c9ce295e4e13083b3353f4ff370a2aaa0df2d9a"
+    "summary": "La génération d'applications pouvait échouer avec l'erreur SignTool `0x800700C1` lors de la signature de l'exécutable. Après que 4D a commencé à signer `4D Volume Desktop.4DE`, `File.setAppInfo` mettait à jour ses ressources sans supprimer la signature existante, ce qui provoquait l'échec de la signature.",
+    "source_fingerprint": "4171e6a573c83b77abf6605334ae4d0d5cd78b55e9bcad19ce0c1d464c58f16a"
   },
   {
     "reference": "ACI0106688",
@@ -12631,18 +12661,18 @@
   },
   {
     "reference": "ACI0106689",
-    "summary": "Lorsque le titre d'un objet de formulaire combinait une référence de chaîne de localisation (comme `22010,62`) avec un retour chariot final, la référence n'était pas remplacée par le texte localisé et s'affichait telle quelle. Il s'agissait d'une régression introduite dans 21 R4.",
-    "source_fingerprint": "0ee9c8f87b8af0457444e84c9c5cf7be1762ed36a2f4fe5089034f45c55f4084"
+    "summary": "Lorsque le titre d'un objet de formulaire combinait une référence de chaîne de localisation, telle que `22010,62`, avec un retour chariot final, la référence s'affichait telle quelle au lieu d'être remplacée par le texte localisé. Cette régression a été introduite dans 21 R4.",
+    "source_fingerprint": "d4316201338e0a052fddfaca05891f316b5aa58e55ba8bdaaaaf01a19f9b1570"
   },
   {
     "reference": "ACI0106690",
-    "summary": "Après plus d’une heure d’exécution sans redémarrage, 4D pouvait ne plus reconnaître la licence OEM et renvoyer l’erreur de génération `NO_LICENSE_OEMMAKER`. L’actualisation des informations de licence semblait réinitialiser la clé OEM.",
-    "source_fingerprint": "bdcef72044eb1fdfd16916fb10b278ce4c92f0a659b6055dae4b5c364b1cc333"
+    "summary": "Après plus d'une heure d'exécution d'une session, 4D pouvait cesser de reconnaître la licence OEM et renvoyer l'erreur de génération `NO_LICENSE_OEMMAKER`. L'actualisation des informations de licence semblait réinitialiser la clé OEM.",
+    "source_fingerprint": "20d9f91b8115748b5b8071620fd5f714ddc146511e8d4c02f09ed306271d5322"
   },
   {
     "reference": "ACI0106692",
-    "summary": "Les images chargées par des documents 4D Write Pro stockés dans un champ Object restaient en cache après une [QUERY](https://developer.4d.com/docs/commands/query) séquentielle ou après le passage à un autre enregistrement courant. Elles n’étaient libérées ni par [UNLOAD RECORD](https://developer.4d.com/docs/commands/unload-record), [REDUCE SELECTION](https://developer.4d.com/docs/commands/reduce-selection), [FLUSH CACHE](https://developer.4d.com/docs/commands/flush-cache), ni par le redémarrage de l’interpréteur ; la mémoire restait occupée jusqu’au redémarrage de l’application. Le correctif a permis aux images chargées par un objet d’être libérées en même temps que celui-ci.",
-    "source_fingerprint": "65ae0629275333791004b6a15b6a82728b620a8854088cca6a57d7dd764eb76d"
+    "summary": "Les images chargées par des documents 4D Write Pro stockés dans un champ objet restaient en cache après une [QUERY](https://developer.4d.com/docs/commands/query) séquentielle ou le passage à un autre enregistrement courant. Elles n'étaient libérées ni par [UNLOAD RECORD](https://developer.4d.com/docs/commands/unload-record), [REDUCE SELECTION](https://developer.4d.com/docs/commands/reduce-selection), [FLUSH CACHE](https://developer.4d.com/docs/commands/flush-cache), ni par le redémarrage de l'interpréteur ; la mémoire restait donc occupée jusqu'au redémarrage de l'application. Le correctif a permis aux images chargées par un objet d'être libérées en même temps que cet objet.",
+    "source_fingerprint": "0d92f14a083f22b6a073d7d54ecb339a708903980990b95520f9f9c1b8efaa15"
   },
   {
     "reference": "ACI0106693",
@@ -12663,5 +12693,30 @@
     "reference": "ACI0106706",
     "summary": "Sous Windows, la fermeture d’un formulaire avant la fin de l’initialisation de sa zone Web basée sur CEF pouvait faire planter 4D.",
     "source_fingerprint": "30d8c91ccdef9d650047f1554179e5251b32fd555e0b7e65e95f50871218d98b"
+  },
+  {
+    "reference": "ACI0106707",
+    "summary": "Après le redimensionnement d'une fenêtre, puis son rétablissement à sa taille d'origine à l'aide des contrôles de la fenêtre, une colonne de list box pouvait conserver une largeur incorrecte au lieu de se redimensionner correctement.",
+    "source_fingerprint": "642a31ba54d81695f67c4c7fb3878317fc502dc10a3fb343860cb1d72c708fba"
+  },
+  {
+    "reference": "ACI0106712",
+    "summary": "4D Server pouvait planter dans le gestionnaire de connexions HTTP lorsque le serveur web s’arrêtait alors que des connexions HTTPS étaient encore en attente.",
+    "source_fingerprint": "ed8df9282259944176a4cb205fdf69f6499f4e04bfb0fab98f8a181e1700c8a7"
+  },
+  {
+    "reference": "ACI0106718",
+    "summary": "Lorsque la génération du typage était demandée depuis la fenêtre du compilateur, l’indicateur de progression ne s’affichait pas pendant l’opération.",
+    "source_fingerprint": "ba89dd1b411da3e7a0dbe85227f62ec4078d277d843e59b6f7821fcdf7635de2"
+  },
+  {
+    "reference": "ACI0106724",
+    "summary": "Sur 4D Remote, l’annulation de la boîte de dialogue de connexion pouvait produire l’erreur -10509.",
+    "source_fingerprint": "0317c9db1a4f29e941d4430ecdad30b97e20a59d145bf05d70847dab082a8d1e"
+  },
+  {
+    "reference": "ACI0106727",
+    "summary": "Le défilement d’un formulaire de sortie classique utilisé par [MODIFY SELECTION](https://developer.4d.com/docs/commands/modify-selection) pouvait entraîner une fuite d’objets GDI.",
+    "source_fingerprint": "15b6ee9e0884c08377289e1c4aa056c87b4d3a4f08784c6ade5b5b1eeb20e501"
   }
 ]

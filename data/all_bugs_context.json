@@ -26378,6 +26378,19 @@
     "matched_commands": []
   },
   {
+    "reference": "ACI0104547",
+    "raw_summary": "Unexpected error \"WebSocket connection to 'ws://localhost:8080/' failed ...\" when a decoded blob image send by websocket server to a js code",
+    "versions": [
+      "20",
+      "21_r5",
+      "21.3"
+    ],
+    "jp_notes": [
+      "WebSocketサーバーから`blob`データタイプで送信した画像がブラウザに表示されませんでした。"
+    ],
+    "matched_commands": []
+  },
+  {
     "reference": "ACI0104548",
     "raw_summary": "A Qodly Studio user no longer creates a REST session; so no visible in the 'User' tab of the Administration window.",
     "versions": [
@@ -31161,7 +31174,8 @@
     "raw_summary": "WebSocketConnection.send() incorrectly serializes date properties as ISO-8601 with time zone instead of Date-only format",
     "versions": [
       "21_r4_hf1",
-      "21.2_hf2"
+      "21.2_hf2",
+      "21.3"
     ],
     "jp_notes": [
       "`WebSocketConnection.send()`で日付型のプロパティを送信した場合，データベースパラメーターで`Dates inside objects`が`Date type`に設定されていても，日付がタイムゾーン付きのISO-8601形式にシリアライズされて送信されました。"
@@ -33430,11 +33444,29 @@
     "matched_commands": []
   },
   {
+    "reference": "ACI0105939",
+    "raw_summary": "\"WA SET EXTERNAL LINKS FILTERS\" command does not work with the internal web area: the links that are supposed to be opened externally are opened internally",
+    "versions": [
+      "21_r5"
+    ],
+    "jp_notes": [
+      "CEF版Webエリアに対して`WA SET EXTERNAL LINKS FILTERS`を使用することができませんでした。"
+    ],
+    "matched_commands": [
+      {
+        "title": "WA SET EXTERNAL LINKS FILTERS",
+        "url": "https://developer.4d.com/docs/commands/wa-set-external-links-filters"
+      }
+    ]
+  },
+  {
     "reference": "ACI0105945",
-    "raw_summary": "The event \"On Begin URL Loading\" does not work properly in the internal web area",
+    "raw_summary": "The event \"On Begin URL Loading\" doesn't work properly in the internal web area",
     "versions": [
       "21",
-      "21_r4"
+      "21_r4",
+      "21_r4_hf2",
+      "21.3"
     ],
     "jp_notes": [
       "システムWebエリアでは、フォームイベントの`On Begin URL Loading`が発生しませんでした。CEF版Webエリアでは問題ありません。"
@@ -34157,7 +34189,8 @@
     "reference": "ACI0106102",
     "raw_summary": "Select Block shortcut (Cmd-B) may produce incorrect selection when expression contains string with parenthesis.",
     "versions": [
-      "21.2_hf2"
+      "21.2_hf2",
+      "21.3"
     ],
     "jp_notes": [
       "括弧を含むリテラル文字列が範囲に含まれている場合，キーボードショートカットの`command`+`B`でブロックを選択できませんでした。"
@@ -34862,7 +34895,8 @@
     "raw_summary": "Explorer selection is lost when switching applications",
     "versions": [
       "21_r5",
-      "21.2_hf2"
+      "21.2_hf2",
+      "21.3"
     ],
     "jp_notes": [
       "エクスプローラーのホームタブで項目を選択した状態で最前面アプリケーションを切り替えた場合，再フォーカス時に項目の選択が失われました。\n\n**注記**: デザインモードでは，アプリケーションが最前面に移動するたびにプロジェクトがリロードされますが，ホームタブのみ，項目の選択を復元する仕組みが実装されていませんでした。"
@@ -34971,6 +35005,18 @@
     ],
     "jp_notes": [
       "英語版のみ。ユーザーモードのウィンドウタイトルに表示される\"Entry For\"とテーブル名の間にスペースがありませんでした。"
+    ],
+    "matched_commands": []
+  },
+  {
+    "reference": "ACI0106239",
+    "raw_summary": "Through the 'Project dependencies' dialog, in client-server mode, components from github are \"not found\" on the client side",
+    "versions": [
+      "21.2_hf1",
+      "21.3"
+    ],
+    "jp_notes": [
+      "クライアント/サーバー版のみ。開発モードで起動した場合，GitHubの依存関係がクライアント側でロードされませんでした。"
     ],
     "matched_commands": []
   },
@@ -35742,7 +35788,8 @@
     "reference": "ACI0106377",
     "raw_summary": "4D may crash while regaining focus in the method editor when editing a component's class.",
     "versions": [
-      "21.2_hf2"
+      "21.2_hf2",
+      "21.3"
     ],
     "jp_notes": [
       "Mac版のみ。コンポーネントのクラスをメソッドエディターで開こうとした場合，アプリケーションがクラッシュする恐れがありました。"
@@ -35805,7 +35852,8 @@
     "versions": [
       "20",
       "21_r5",
-      "21.2_hf2"
+      "21.2_hf2",
+      "21.3"
     ],
     "jp_notes": [
       "コンパイルモードのみ。REST APIでエンティティを更新した場合，スレッドアンセーフなトリガが`100`回までは実行されますが，その後は実行されず，エラーが返されこともありませんでした。"
@@ -35882,7 +35930,8 @@
     "reference": "ACI0106399",
     "raw_summary": "Telemetry Bug: Process CPU time in Remote Admin window exceeds server uptime and Get process activity metrics",
     "versions": [
-      "21"
+      "21",
+      "21.3"
     ],
     "jp_notes": [
       "クライアント側のサーバー管理画面に表示されるプロセスのCPU時間が`Get process activity`から返されるサーバー側の起動時間や実際のシステム起動時間を超えていることがありました。\n\n**注記**: プロセスのCPU時間は、サーバー側で計算されたものがクライアント側に表示される仕組みですが、クライアント側のサーバー管理画面が値を再計算していたことが原因でした。"
@@ -36012,7 +36061,8 @@
       "20",
       "21",
       "21_r4",
-      "21.2_hf1"
+      "21.2_hf1",
+      "21.3"
     ],
     "jp_notes": [
       "クライアント/サーバー版のみ。クライアント暗号化通信とシングルサインオン（SSO）の両方を有効にした場合，ServerNetでサーバーに接続することができませんでした。どちらか一方を無効にすれば，問題ありません。QUICネットワークレイヤー（常に暗号化通信）でも問題ありません。ACI0106296が修正されたことによる副作用のようです。"
@@ -36035,7 +36085,8 @@
     "reference": "ACI0106425",
     "raw_summary": "Crash if calling \"Is window maximized\" on macOS Golden Gate (macOS 27) and if web area is in the form",
     "versions": [
-      "21.2_hf1"
+      "21.2_hf1",
+      "21.3"
     ],
     "jp_notes": [
       "Mac版のみ。システムWebエリアが配置されたフォーム上で`\"Is window maximized`または`MAXIMIZE WINDOW`を実行した場合，アプリケーションがクラッシュしました。macOS 27 Golden Gateに特有の現象です。"
@@ -36056,7 +36107,8 @@
     "raw_summary": "Current process debug log recording doesn't contain components logs",
     "versions": [
       "21_r4_hf1",
-      "21.2_hf2"
+      "21.2_hf2",
+      "21.3"
     ],
     "jp_notes": [
       "カレントプロセスデバッグログにコンポーネントメソッドの呼び出しが記録されませんでした。\n\n**注記**: コンポーネントメソッドのサブルーチンが記録されないのは仕様です。"
@@ -36112,8 +36164,10 @@
     "raw_summary": "4D Server may be unresponsive due to the CPU load in the Network Manager process.",
     "versions": [
       "21_r4",
+      "21_r4_hf2",
       "21_r5",
-      "21.2_hf2"
+      "21.2_hf2",
+      "21.3"
     ],
     "jp_notes": [
       "QUICネットワークレイヤーのみ。多数のクライアントが同時に接続した場合，ネットワークマネージャープロセスがCPUを占有し，サーバーが無反応になることがありました。"
@@ -36215,10 +36269,11 @@
   },
   {
     "reference": "ACI0106454",
-    "raw_summary": "WEB Get current session ID doesn't match Session.id",
+    "raw_summary": "The command 'WEB Get current session ID' doesn't match Session.id",
     "versions": [
       "21",
-      "21_r5"
+      "21_r5",
+      "21.3"
     ],
     "jp_notes": [
       "スケーラブルセッション管理を有効にした場合，`WEB Get current session ID`が`Session.id`から返されるカレントのセッション識別子ではなく，ひとつ前のセッション識別子を返しました。"
@@ -36488,7 +36543,8 @@
     "versions": [
       "21",
       "21_r4",
-      "21.2_hf1"
+      "21.2_hf1",
+      "21.3"
     ],
     "jp_notes": [
       "テーブルのジャーナリングが有効にされていない場合，`EntitySelection.drop()`で空のエンティティセレクションを削除するのに`500`㍉秒を要しました。"
@@ -36518,7 +36574,8 @@
     "raw_summary": "#D syntax in QR editor doesn't print the correct date when time is not suitable",
     "versions": [
       "21",
-      "21.2_hf1"
+      "21.2_hf1",
+      "21.3"
     ],
     "jp_notes": [
       "クイックレポートでカレント日付を差し込むために`#D`を使用した場合，UTC時間帯の日付が出力されました。"
@@ -36541,7 +36598,8 @@
     "raw_summary": "Wrong 'While' and 'Until' statement evaluation in 'For each' loops (interpreted only)",
     "versions": [
       "21",
-      "21_r5"
+      "21_r5",
+      "21.3"
     ],
     "jp_notes": [
       "インタープリターモードのみ。`For each`ループ条件に` While (True) & (False)`または`Until (True) & (False)`と記述した場合，外側の式がループ条件とは別の式として評価されました。\n\n**注記**: どちらのモードでもブール式全体がループ条件として評価されるようになりました。"
@@ -36554,7 +36612,8 @@
     "versions": [
       "21",
       "21_r4",
-      "21.2_hf1"
+      "21.2_hf1",
+      "21.3"
     ],
     "jp_notes": [
       "Windows版のみ。印刷中にエラーが発生した場合，「未知のエラー」という大雑把なメッセージが返されました。もっと具体的な情報が表示されるべきです。\n\n**注記**: メッセージに加え，エラーの原因となる印刷関連の不具合も修正されました。特定の状況で印刷APIがメインスレッドから呼び出されないことがありました。"
@@ -36563,9 +36622,10 @@
   },
   {
     "reference": "ACI0106518",
-    "raw_summary": "V2 on_create Macro Event Not Triggered for Some Method Types",
+    "raw_summary": "A V2 macro using the 'on_create' method event is not triggered when creating certain types of methods",
     "versions": [
-      "21"
+      "21",
+      "21.3"
     ],
     "jp_notes": [
       "データベースメソッド・トリガ・フォームメソッド・オブジェクトメソッドを作成した場合，`on_create`マクロイベントが実行されませんでした。"
@@ -36576,7 +36636,8 @@
     "reference": "ACI0106519",
     "raw_summary": "Delete or backspace key pressed during list item entry does not produce 'On After Edit' event.",
     "versions": [
-      "21.2_hf2"
+      "21.2_hf2",
+      "21.3"
     ],
     "jp_notes": [
       "階層リスト項目の編集中に`delete`または`backspace`キーを入力した場合，`On After Edit`イベントが発生しませんでした。"
@@ -36585,10 +36646,11 @@
   },
   {
     "reference": "ACI0106521",
-    "raw_summary": "typing a var with inline comment breaks the editor",
+    "raw_summary": "The method editor no longer flags an error on a var declaration preceded by an inline comment, such as \"/* comment */var $T : Text\". Such lines were wrongly rejected even though inline comments are allowed.",
     "versions": [
       "21",
-      "21_r5"
+      "21_r5",
+      "21.3"
     ],
     "jp_notes": [
       "`var`宣言にインラインコメントを記述することができませんでした。"
@@ -36611,7 +36673,8 @@
     "raw_summary": "4D may crash on a binary structure while processing an MSC Verify, Structure Repair, compiler syntax check and binary to project conversion",
     "versions": [
       "21",
-      "21.2_hf1"
+      "21.2_hf1",
+      "21.3"
     ],
     "jp_notes": [
       "特定のストラクチャーファイルに対し，MSCの検査/修復，コンパイラーのシンタックスチェック，プロジェクト変換を実行しようとした場合，アプリケーションがクラッシュしました。\n\n**注記**: 無効な表示フォーマットにより，スタックオーバーフローが発生することが原因でした。"
@@ -36624,7 +36687,8 @@
     "versions": [
       "21",
       "21_r4",
-      "21.2_hf1"
+      "21.2_hf1",
+      "21.3"
     ],
     "jp_notes": [
       "日付または時間型の入力オブジェクトにフォーカスを移動した場合，入力中もフォーマットが解除されませんでした。オブジェクトの入力順が先頭であれば問題ありません。タブ移動で現象が再現します。また，表示フォーマットに加えて入力フィルターも設定されていれば問題ありません。"
@@ -36636,7 +36700,8 @@
     "raw_summary": "When building an application with the \"Silicon only\" option, the generated executable contains unexpectedly 2 architectures: Intel code is added.",
     "versions": [
       "21_r4",
-      "21.2_hf1"
+      "21.2_hf1",
+      "21.3"
     ],
     "jp_notes": [
       "Mac版のみ。Apple Siliconをビルドターゲットに設定した場合，Intelターゲットのコードも出力されました。ACI0104718と逆のパターンです。"
@@ -36649,7 +36714,9 @@
     "versions": [
       "21",
       "21_r4",
-      "21_r5"
+      "21_r4_hf2",
+      "21_r5",
+      "21.3"
     ],
     "jp_notes": [
       "HTTP変数にパーセントエンコードされるべき`&`とされるべきでない`%26`を含めた場合、`IncomingMessage`オブジェクトの`urlQuery`プロパティがどちらもデコードしてしまうため、区別ができなくなりました。`WEB GET VARIABLES`を使用すれば問題ありません。"
@@ -36660,6 +36727,18 @@
         "url": "https://developer.4d.com/docs/commands/web-get-variables"
       }
     ]
+  },
+  {
+    "reference": "ACI0106536",
+    "raw_summary": "In the 'Project dependencies' dialog, you can't add or edit remote dependencies if no network. An unexpected error appears instead.",
+    "versions": [
+      "21_r5",
+      "21.3"
+    ],
+    "jp_notes": [
+      "ネットワークが利用できない場合，リモート依存関係の追加や編集ができませんでした。"
+    ],
+    "matched_commands": []
   },
   {
     "reference": "ACI0106539",
@@ -36684,7 +36763,8 @@
       "21",
       "21_r4_hf1",
       "21_r5",
-      "21.2_hf1"
+      "21.2_hf1",
+      "21.3"
     ],
     "jp_notes": [
       "プロジェクトを指定せずにアプリケーションを起動した場合，ライセンスの自動アップデートが実行されず，ライセンス番号の入力を求められました。"
@@ -36696,7 +36776,8 @@
     "raw_summary": "Explorer window flickering and possible memory leak with a component named like the host project",
     "versions": [
       "21_r4_hf1",
-      "21.2_hf1"
+      "21.2_hf1",
+      "21.3"
     ],
     "jp_notes": [
       "ホストと同じ名称のコンポーネントをインストールした場合，エクスプローラーのタブを切り替えるたびに画面のちらつき，メモリーリークが発生しました。\n\n**注記**: 修正により，ホストと同じ名称のコンポーネントや依存関係はロードされず，エラーが返されるようになりました。"
@@ -36710,7 +36791,8 @@
       "21",
       "21_r4",
       "21_r5",
-      "21.2_hf1"
+      "21.2_hf1",
+      "21.3"
     ],
     "jp_notes": [
       "「レコードの強制更新」モードで圧縮した場合，「レコードと一緒」に保存したオブジェクト値が失われました。「データファイルの中」（レコード外のBLOBブロックに保存）であれば問題ありません。"
@@ -36729,7 +36811,8 @@
       "21",
       "21_r4",
       "21_r5",
-      "21.2_hf1"
+      "21.2_hf1",
+      "21.3"
     ],
     "jp_notes": [
       "`PackProject`キーを`False`設定してアプリケーションをビルドした場合，初回起動時に純正コンポーネントのインストールを促す依存関係マネージャーのダイアログが表示されました。"
@@ -36746,8 +36829,10 @@
     "raw_summary": "Assertion failure (SIGABRT) in QuicNetwork / ngtcp2 expiry timer handler that cause 4D Server to crash",
     "versions": [
       "21_r4",
+      "21_r4_hf2",
       "21_r5",
-      "21.2_hf2"
+      "21.2_hf2",
+      "21.3"
     ],
     "jp_notes": [
       "QUICレイヤーのみ。長時間にわたってサーバーを運用した場合，ネットワークマネージャーのアサーションにより，アプリケーションがアボートすることがありました。"
@@ -36813,7 +36898,9 @@
     "versions": [
       "21",
       "21_r4",
-      "21_r5"
+      "21_r4_hf2",
+      "21_r5",
+      "21.3"
     ],
     "jp_notes": [
       "`Storage`に接続したことのある共有オブジェクトを再帰的なオブジェクト参照に含めた場合、そのオブジェクトに対する最後の参照がなくなった後もオブジェクトが解放されませんでした。"
@@ -36826,13 +36913,25 @@
     ]
   },
   {
+    "reference": "ACI0106575",
+    "raw_summary": "Issue in the 4D toolbox : user name seems to be duplicated (whereas it isn't) and you can create user name only with space characters.",
+    "versions": [
+      "21.3"
+    ],
+    "jp_notes": [
+      "ツールボックスでユーザー名を登録した場合，前後のスペース記号が取り除かれませんでした。"
+    ],
+    "matched_commands": []
+  },
+  {
     "reference": "ACI0106576",
     "raw_summary": "4D Write Pro: Memory leak with 'WP New' when converting legacy .4w7 documents containing formulas",
     "versions": [
       "20",
       "21_r4_hf1",
       "21_r5",
-      "21.2_hf2"
+      "21.2_hf2",
+      "21.3"
     ],
     "jp_notes": [
       "フォーミュラを含む4D Writeドキュメント（`.4W7`）を`WP New`でWrite Proに変換した場合，メモリーリークが発生しました。"
@@ -36850,11 +36949,21 @@
     "versions": [
       "21_r4_hf1",
       "21_r5",
-      "21.2_hf2"
+      "21.2_hf2",
+      "21.3"
     ],
     "jp_notes": [
       "ホストのWebサーバーでセッションの権限を設定した後，コンポーネントのWebサーバーでRESTリクエストを処理した場合，セッションの権限がリセットされました。"
     ],
+    "matched_commands": []
+  },
+  {
+    "reference": "ACI0106586",
+    "raw_summary": "[DUMP] GDI Objects Leak causing crashes",
+    "versions": [
+      "21_r5"
+    ],
+    "jp_notes": [],
     "matched_commands": []
   },
   {
@@ -36880,7 +36989,8 @@
     "versions": [
       "21_r4_hf1",
       "21_r5",
-      "21.2_hf2"
+      "21.2_hf2",
+      "21.3"
     ],
     "jp_notes": [
       "エクスプローラーでテーブルのドキュメンテーションを追加しようとした場合，アプリケーションがクラッシュしました。"
@@ -36921,7 +37031,8 @@
     "raw_summary": "Code Editor shows false “Missing end of block comment (*/)” warning that does not clear after editing or saving",
     "versions": [
       "21_r5",
-      "21.2_hf2"
+      "21.2_hf2",
+      "21.3"
     ],
     "jp_notes": [
       "メソッドエディターを閉じるか，シンタックスチェックを再実行するまで，ブロックコメントの終わり（`*/`）がありません，という警告が消えませんでした。"
@@ -36932,7 +37043,8 @@
     "reference": "ACI0106605",
     "raw_summary": "Label editor : In Dark mode, the search area of \"List of Fields\" stays light and the typed text is invisible",
     "versions": [
-      "21.2_hf2"
+      "21.2_hf2",
+      "21.3"
     ],
     "jp_notes": [
       "ラベエルエディターのフィールドリストの検索エリアがダークモードに対応していませんでした。"
@@ -36944,7 +37056,8 @@
     "raw_summary": "4D Write Pro: 'WP Get' breaks reports a column/page break inserted after a table on the table's last character",
     "versions": [
       "21_r5",
-      "21.2_hf2"
+      "21.2_hf2",
+      "21.3"
     ],
     "jp_notes": [
       "Write Proドキュメントの表の後にカラムブレークまたはページブレークを挿入した場合，`WP Get breaks`が表の中（`WP Table range`）にある文字のレンジを返しました。表の外にあるブレークのレンジが返されるべきです。\n\n**注記**: 修正により，表の外にあるブレークを`WP INSERT BREAK`と`wk replace`で除去できるようになりました。表の末尾にブレーク（空の段落）を追加することはできないことに留意してください。"
@@ -36968,7 +37081,8 @@
     "reference": "ACI0106608",
     "raw_summary": "4D has no way to distinguish 2 different external volume if path and file name is identical",
     "versions": [
-      "21"
+      "21",
+      "21.3"
     ],
     "jp_notes": [
       "Mac版のみ。同名の外部ボリュームがマウントされている場合、パスが同一になり、ランゲージで区別することができませんでした。\n\n**注記**: macOSの仕様では、HFSが同名のパスを区別することができません。AppleScriptは、たとえばHFSパスが同じであっても、内部的に区別できるような仕組みを持っています。修正により、同名のボリュームが存在する場合、ボリューム名ではなく、マウントフォルダー名が識別子として返されるようになりました。マウントフォルダー名の連番は、一時的なものであり、先にマウントされたほうのディスクをエジェクトすれば、後からマウントしたほうのディスクがの連番なしのマウントフォルダー名を譲り受けることに留意してください。その場合、マウントフォルダー名に基づく連番付きのパスは無効なものとなります。そのことを考えると、やはり、ボリューム名は重複しないようにするのが無難でしょう。"
@@ -36980,7 +37094,8 @@
     "raw_summary": "4D Write Pro: memory leak when reading 'wk font italic' on a range ($range[wk font italic] / WP GET ATTRIBUTES)",
     "versions": [
       "21_r5",
-      "21.2_hf2"
+      "21.2_hf2",
+      "21.3"
     ],
     "jp_notes": [
       "レンジのイタリックフォントをオブジェクト記法（`$range[wk font\nitalic]`）または`WP GET ATTRIBUTES`で参照した場合，`260`バイトほどのメモリーリークが発生しました。"
@@ -36997,7 +37112,8 @@
     "raw_summary": "'FORM GET NAMES' returns an empty array in compiled mode when the table is passed with Table(n)->",
     "versions": [
       "21",
-      "21_r5"
+      "21_r5",
+      "21.3"
     ],
     "jp_notes": [
       "コンパイルモードのみ。`FORM GET NAMES`に`Table`の逆参照を渡した場合，空の配列が返されました。間にローカル変数を介せば問題ありません。"
@@ -37038,7 +37154,8 @@
     "raw_summary": "MSC Encrypt: maintenance operations fail when using passphrase instead of .4DKeyChain",
     "versions": [
       "21_r5",
-      "21.2_hf2"
+      "21.2_hf2",
+      "21.3"
     ],
     "jp_notes": [
       "MSCでパスフレーズを使用したデータファイルの暗号化ができませんでした。`.4DKeyChain`を使用すれば問題ありません。"
@@ -37050,7 +37167,8 @@
     "raw_summary": "'SVG_Define_solidColor' ignores the opacity (4th parameter or \"color:opacity\") the solidColor is drawn fully opaque",
     "versions": [
       "21_r5",
-      "21.2_hf2"
+      "21.2_hf2",
+      "21.3"
     ],
     "jp_notes": [
       "`SVG_Define_solidColor`で透明度（第`4`パラメーターまたは`blue:50`シンタックス）を指定することができませんでした。ACI0105604が修正されたことによる副作用のようです。\n\n**注記**: 透明度が内部的に整数として宣言されていたことが原因でした。"
@@ -37062,6 +37180,7 @@
     "raw_summary": "IP geolocation not working in server admin window",
     "versions": [
       "21_r4",
+      "21_r4_hf2",
       "21_r5"
     ],
     "jp_notes": [
@@ -37071,10 +37190,11 @@
   },
   {
     "reference": "ACI0106636",
-    "raw_summary": "[4DWP] Transparent cell backgrounds are lost when table cells are vertically merged",
+    "raw_summary": "4D Write Pro: vertically merging table cells makes their transparent background opaque, and it cannot be reset",
     "versions": [
       "21_r5",
-      "21.2_hf2"
+      "21.2_hf2",
+      "21.3"
     ],
     "jp_notes": [
       "背景色が透明に設定されたWrite Proドキュメントの表のセルを垂直に結合した場合，セルの背景色が透明ではなくなりました。"
@@ -37083,9 +37203,10 @@
   },
   {
     "reference": "ACI0106639",
-    "raw_summary": "[Regression]Web Area Stops Receiving Mouse and Keyboard Input After Closing a Modal Dialog",
+    "raw_summary": "Web Area Stops Receiving Mouse and Keyboard Input After Closing a Modal Dialog",
     "versions": [
       "21_r4",
+      "21_r4_hf2",
       "21_r5"
     ],
     "jp_notes": [
@@ -37099,7 +37220,8 @@
     "versions": [
       "21",
       "21_r4_hf1",
-      "21_r5"
+      "21_r5",
+      "21.3"
     ],
     "jp_notes": [
       "フランス語版のみ。検索＆置換ダイアログにローカライズされていない箇所がありました。"
@@ -37112,7 +37234,9 @@
     "versions": [
       "21",
       "21_r4",
-      "21_r5"
+      "21_r4_hf2",
+      "21_r5",
+      "21.3"
     ],
     "jp_notes": [
       "新規エンティティの属性にピクチャーを代入した場合、保存前にピクチャーがキャッシュにコピーされました。エンティティと一緒にピクチャーも解放されるので、メモリーリークではありませんが、一時的に占有メモリが増えている点で改良の余地があります。"
@@ -37121,9 +37245,10 @@
   },
   {
     "reference": "ACI0106651",
-    "raw_summary": "[Regression]Component \"Class Instance\" loses its class when passed to a Server-Side ORDA function",
+    "raw_summary": "In Client/Server mode, when an instance of a component class is passed as a parameter to a server-side ORDA class function without the local attribute, the instance loses its original class.",
     "versions": [
       "21_r4",
+      "21_r4_hf2",
       "21_r5"
     ],
     "jp_notes": [
@@ -37136,7 +37261,8 @@
     "raw_summary": "Web server returns 403 Forbidden for any request with an “API-TOKEN” header",
     "versions": [
       "21",
-      "21_r5"
+      "21_r5",
+      "21.3"
     ],
     "jp_notes": [
       "HTTPリクエストに`API-TOKEN`ヘッダーを含めた場合，`On Web Authentication`や`On Web Connection`が実行されず，HTTPステータスコード`403`が返されました。"
@@ -37153,7 +37279,8 @@
     "raw_summary": "The command 'OB Copy' with 'ck shared' option doesn't preserve 4D.CryptoKey instances in nested objects",
     "versions": [
       "21",
-      "21_r5"
+      "21_r5",
+      "21.3"
     ],
     "jp_notes": [
       "`ck shared`を指定して`OB Copy`を実行した場合，入れ子にされたオブジェクトの`4D.CryptoKey`型プロパティのインスタンスが失われました。"
@@ -37181,7 +37308,8 @@
     "raw_summary": "Web server: HTTP 500 “Invalid parameter” on requests with multi-IP X-Forwarded-For / Forwarded when scalable sessions are on",
     "versions": [
       "21",
-      "21_r5"
+      "21_r5",
+      "21.3"
     ],
     "jp_notes": [
       "スケーラブルセッション管理モードでHTTPリクエストの`X-Forwarded-For`または`Forwarded`ヘッダーに複数のIPアドレスを含めた場合，HTTPステータスコード`500`が返されました。"
@@ -37195,9 +37323,10 @@
   },
   {
     "reference": "ACI0106662",
-    "raw_summary": "Web Administration Help Button Opens an Invalid Documentation URL (Page Not Found)",
+    "raw_summary": "Web Administration Help button opens an invalid documentation URL (Page Not Found)",
     "versions": [
-      "21"
+      "21",
+      "21.3"
     ],
     "jp_notes": [
       "Web管理のヘルプボタンをクリックした場合，ドキュメンテーションが表示されませんでした。`/en/`を含む旧URLが設定されているためです。"
@@ -37206,9 +37335,10 @@
   },
   {
     "reference": "ACI0106663",
-    "raw_summary": "The 4D Remote Client does not disconnect after a QUIC network loss timeout",
+    "raw_summary": "The remote 4D Client doesn't disconnect after a QUIC network loss timeout",
     "versions": [
       "21_r4",
+      "21_r4_hf2",
       "21_r5"
     ],
     "jp_notes": [
@@ -37222,7 +37352,9 @@
     "versions": [
       "21",
       "21_r4",
-      "21_r5"
+      "21_r4_hf2",
+      "21_r5",
+      "21.3"
     ],
     "jp_notes": [
       "Mac版のみ。クラスのコンパイルが初回だけ失敗することがありました。ファイルサイズに依存する現象です。"
@@ -37231,12 +37363,15 @@
   },
   {
     "reference": "ACI0106665",
-    "raw_summary": "Drag-and-Drop of Methods and Forms Between Binary Databases No Longer Works",
+    "raw_summary": "Drag-and-Drop of methods and forms between binary databases no longer works",
     "versions": [
       "21_r4",
+      "21_r4_hf2",
       "21_r5"
     ],
-    "jp_notes": [],
+    "jp_notes": [
+      "Mac版バイナリモードのみ。プロジェクト間でフォームやメソッドをドラッグ＆ドロップすることができませんでした。コピー＆ペーストは問題ありません。"
+    ],
     "matched_commands": []
   },
   {
@@ -37257,10 +37392,11 @@
   },
   {
     "reference": "ACI0106678",
-    "raw_summary": "HTML Structure Definition Export No Longer Displays Field IDs",
+    "raw_summary": "HTML Structure definition export no longer displays field IDs",
     "versions": [
       "21",
-      "21_r5"
+      "21_r5",
+      "21.3"
     ],
     "jp_notes": [
       "ストラクチャーをHTML形式でエクスポートした場合、フィールド番号が出力されませんでした。"
@@ -37269,10 +37405,11 @@
   },
   {
     "reference": "ACI0106681",
-    "raw_summary": "Negative Time Duration Is Displayed Incorrectly Depending on the Input Format",
+    "raw_summary": "Negative time duration is displayed incorrectly depending on the input format",
     "versions": [
       "21",
-      "21_r5"
+      "21_r5",
+      "21.3"
     ],
     "jp_notes": [
       "`System time short`を表示フォーマットに設定した場合、`-05:00:00 `のようなマイナスの時間が正しく表示されませんでした。`HH:MM:SS`フォーマットであれば問題ありません。"
@@ -37293,10 +37430,11 @@
   },
   {
     "reference": "ACI0106686",
-    "raw_summary": "since 4D Volume Desktop.4DE file is signed , building failed with SignTool in error \"0x800700C1\"",
+    "raw_summary": "Since '4D Volume Desktop.4DE' file is signed, building failed with SignTool in error \"0x800700C1\" (\"ERROR_BAD_EXE_FORMAT\")",
     "versions": [
       "21",
-      "21_r5"
+      "21_r5",
+      "21.3"
     ],
     "jp_notes": [
       "アプリケーションビルド時に`SignTool`でアプリケーションを署名しようとすると、`0x800700C1`エラーが返されました。4D SASが`4D Volume Desktop.4DE`を署名するようになりましたが、`File.setAppInfo`がその署名を残したまま実行ファイルのリソースを更新していることが原因です。"
@@ -37316,9 +37454,10 @@
   },
   {
     "reference": "ACI0106689",
-    "raw_summary": "[Regression] \":X,Y\" localization string reference in a form object title is not resolved when the title ends with a carriage return",
+    "raw_summary": "The string \":X,Y\" localization reference in a form object title is not resolved when the title ends with a carriage return",
     "versions": [
       "21_r4",
+      "21_r4_hf2",
       "21_r5"
     ],
     "jp_notes": [
@@ -37328,9 +37467,10 @@
   },
   {
     "reference": "ACI0106690",
-    "raw_summary": "NO_LICENSE_OEMMAKER if 4D has been running for more than an hour without a restart",
+    "raw_summary": "Unexpected message \"NO_LICENSE_OEMMAKER ...\" if 4D has been running for more than an hour without a restart",
     "versions": [
       "21_r4",
+      "21_r4_hf2",
       "21_r5"
     ],
     "jp_notes": [
@@ -37340,9 +37480,10 @@
   },
   {
     "reference": "ACI0106692",
-    "raw_summary": "The image data of 4D Write Pro documents stored in an Object field stays allocated after a sequential QUERY or a record loop and is not released by FLUSH CACHE(*)",
+    "raw_summary": "The image data of 4D Write Pro documents stored in an object field stays allocated after a sequential QUERY or a record loop, and is not released by FLUSH CACHE(*)",
     "versions": [
       "21_r4",
+      "21_r4_hf2",
       "21_r5"
     ],
     "jp_notes": [
@@ -37372,7 +37513,8 @@
     "raw_summary": "Possible crash when opening a project with the 4D Server by using shortcuts (Cmd+O) in macOS GoldenGate.",
     "versions": [
       "21",
-      "21_r5"
+      "21_r5",
+      "21.3"
     ],
     "jp_notes": [
       "Mac版のみ。macOS Golden Gateでキーボードショートカットの`command`+`O`を使用し、`.4DProject`ファイルを選択してプロジェクトを開いた場合、アプリケーションがクラッシュする恐れがありました。メニューバーの管理が関係しているようです。"
@@ -37385,7 +37527,9 @@
     "versions": [
       "21",
       "21_r4",
-      "21_r5"
+      "21_r4_hf2",
+      "21_r5",
+      "21.3"
     ],
     "jp_notes": [
       "Mac版のみ。Apple Siliconターゲットのコンパイルを実行した場合、一部の文字列リテラルが一緒のテキストになりました。\n\n**注記**: Apple Siliconターゲットのコンパイルでは、C++では識別子に使用できない文字がコードポイント毎に`_XX`エスケープされていました。デリミターがなく、固定長でもないため、文字の区切りが曖昧になり、たとえば`U+2022`と`U+0020` `U+0022`は同じ`_20_22`というC++シンボルになりました。修正により、コードポイントに応じた桁数が使われるようになりました。"
@@ -37411,15 +37555,72 @@
   },
   {
     "reference": "ACI0106706",
-    "raw_summary": "[Windows][Web Area] 4D crashes in CEF when a Web Area's window is closed before its embedded browser is created",
+    "raw_summary": "4D may crash in CEF (Chromium Embedded Framework) when a Web Area's window is closed before its embedded browser is created",
     "versions": [
       "21",
       "21_r4",
-      "21_r5"
+      "21_r4_hf2",
+      "21_r5",
+      "21.3"
     ],
     "jp_notes": [
       "Windows版のみ。CEF版Webエリアが完全に初期化される前にフォームを閉じた場合、アプリケーションがクラッシュしました。"
     ],
     "matched_commands": []
+  },
+  {
+    "reference": "ACI0106707",
+    "raw_summary": "Listbox column is not resized properly after resizing it back to its original size using the window control buttons",
+    "versions": [
+      "21_r5"
+    ],
+    "jp_notes": [],
+    "matched_commands": []
+  },
+  {
+    "reference": "ACI0106712",
+    "raw_summary": "4D Server crash in \"HTTP connection handler\" (VSslDelegate::Connect) when the web server stops while HTTPS connections are pending",
+    "versions": [
+      "21_r5"
+    ],
+    "jp_notes": [],
+    "matched_commands": [
+      {
+        "title": "WEB Server",
+        "url": "https://developer.4d.com/docs/commands/web-server"
+      }
+    ]
+  },
+  {
+    "reference": "ACI0106718",
+    "raw_summary": "In the compiler window, the progress thermometer doesn’t show up when we request the generate typing.",
+    "versions": [
+      "21_r5"
+    ],
+    "jp_notes": [],
+    "matched_commands": []
+  },
+  {
+    "reference": "ACI0106724",
+    "raw_summary": "Error -10509 when cancelling the login dialog on 4D Remote (since 20 R9)",
+    "versions": [
+      "21_r5"
+    ],
+    "jp_notes": [],
+    "matched_commands": []
+  },
+  {
+    "reference": "ACI0106727",
+    "raw_summary": "GDI Object Leak While Scrolling a Classic MODIFY SELECTION Output Form",
+    "versions": [
+      "21_r5"
+    ],
+    "jp_notes": [],
+    "matched_commands": [
+      {
+        "title": "MODIFY SELECTION",
+        "url": "https://developer.4d.com/docs/commands/modify-selection"
+      }
+    ]
   }
 ]

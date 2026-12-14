@@ -20423,6 +20423,18 @@
     ]
   },
   {
+    "reference": "ACI0104547",
+    "raw_summary": "Unexpected error \"WebSocket connection to 'ws://localhost:8080/' failed ...\" when a decoded blob image send by websocket server to a js code",
+    "raw_summary_variants": [
+      "Unexpected error \"WebSocket connection to 'ws://localhost:8080/' failed ...\" when a decoded blob image send by websocket server to a js code"
+    ],
+    "versions": [
+      "20",
+      "21_r5",
+      "21.3"
+    ]
+  },
+  {
     "reference": "ACI0104548",
     "raw_summary": "A Qodly Studio user no longer creates a REST session; so no visible in the 'User' tab of the Administration window.",
     "raw_summary_variants": [
@@ -24180,7 +24192,8 @@
     ],
     "versions": [
       "21_r4_hf1",
-      "21.2_hf2"
+      "21.2_hf2",
+      "21.3"
     ]
   },
   {
@@ -25961,14 +25974,26 @@
     ]
   },
   {
-    "reference": "ACI0105945",
-    "raw_summary": "The event \"On Begin URL Loading\" does not work properly in the internal web area",
+    "reference": "ACI0105939",
+    "raw_summary": "\"WA SET EXTERNAL LINKS FILTERS\" command does not work with the internal web area: the links that are supposed to be opened externally are opened internally",
     "raw_summary_variants": [
-      "The event \"On Begin URL Loading\" does not work properly in the internal web area"
+      "\"WA SET EXTERNAL LINKS FILTERS\" command does not work with the internal web area: the links that are supposed to be opened externally are opened internally"
+    ],
+    "versions": [
+      "21_r5"
+    ]
+  },
+  {
+    "reference": "ACI0105945",
+    "raw_summary": "The event \"On Begin URL Loading\" doesn't work properly in the internal web area",
+    "raw_summary_variants": [
+      "The event \"On Begin URL Loading\" doesn't work properly in the internal web area"
     ],
     "versions": [
       "21",
-      "21_r4"
+      "21_r4",
+      "21_r4_hf2",
+      "21.3"
     ]
   },
   {
@@ -26548,7 +26573,8 @@
       "Select Block shortcut (Cmd-B) may produce incorrect selection when expression contains string with parenthesis."
     ],
     "versions": [
-      "21.2_hf2"
+      "21.2_hf2",
+      "21.3"
     ]
   },
   {
@@ -27112,7 +27138,8 @@
     ],
     "versions": [
       "21_r5",
-      "21.2_hf2"
+      "21.2_hf2",
+      "21.3"
     ]
   },
   {
@@ -27205,6 +27232,17 @@
       "21.0_hf2",
       "21_r3",
       "21.1"
+    ]
+  },
+  {
+    "reference": "ACI0106239",
+    "raw_summary": "Through the 'Project dependencies' dialog, in client-server mode, components from github are \"not found\" on the client side",
+    "raw_summary_variants": [
+      "Through the 'Project dependencies' dialog, in client-server mode, components from github are \"not found\" on the client side"
+    ],
+    "versions": [
+      "21.2_hf1",
+      "21.3"
     ]
   },
   {
@@ -27839,7 +27877,8 @@
       "4D may crash while regaining focus in the method editor when editing a component's class."
     ],
     "versions": [
-      "21.2_hf2"
+      "21.2_hf2",
+      "21.3"
     ]
   },
   {
@@ -27897,7 +27936,8 @@
     "versions": [
       "20",
       "21_r5",
-      "21.2_hf2"
+      "21.2_hf2",
+      "21.3"
     ]
   },
   {
@@ -27963,7 +28003,8 @@
       "Telemetry Bug: Process CPU time in Remote Admin window exceeds server uptime and Get process activity metrics"
     ],
     "versions": [
-      "21"
+      "21",
+      "21.3"
     ]
   },
   {
@@ -28062,7 +28103,8 @@
       "20",
       "21",
       "21_r4",
-      "21.2_hf1"
+      "21.2_hf1",
+      "21.3"
     ]
   },
   {
@@ -28083,7 +28125,8 @@
       "Crash if calling \"Is window maximized\" on macOS Golden Gate (macOS 27) and if web area is in the form"
     ],
     "versions": [
-      "21.2_hf1"
+      "21.2_hf1",
+      "21.3"
     ]
   },
   {
@@ -28094,7 +28137,8 @@
     ],
     "versions": [
       "21_r4_hf1",
-      "21.2_hf2"
+      "21.2_hf2",
+      "21.3"
     ]
   },
   {
@@ -28141,8 +28185,10 @@
     ],
     "versions": [
       "21_r4",
+      "21_r4_hf2",
       "21_r5",
-      "21.2_hf2"
+      "21.2_hf2",
+      "21.3"
     ]
   },
   {
@@ -28207,13 +28253,14 @@
   },
   {
     "reference": "ACI0106454",
-    "raw_summary": "WEB Get current session ID doesn't match Session.id",
+    "raw_summary": "The command 'WEB Get current session ID' doesn't match Session.id",
     "raw_summary_variants": [
-      "WEB Get current session ID doesn't match Session.id"
+      "The command 'WEB Get current session ID' doesn't match Session.id"
     ],
     "versions": [
       "21",
-      "21_r5"
+      "21_r5",
+      "21.3"
     ]
   },
   {
@@ -28431,7 +28478,8 @@
     "versions": [
       "21",
       "21_r4",
-      "21.2_hf1"
+      "21.2_hf1",
+      "21.3"
     ]
   },
   {
@@ -28454,7 +28502,8 @@
     ],
     "versions": [
       "21",
-      "21.2_hf1"
+      "21.2_hf1",
+      "21.3"
     ]
   },
   {
@@ -28475,7 +28524,8 @@
     ],
     "versions": [
       "21",
-      "21_r5"
+      "21_r5",
+      "21.3"
     ]
   },
   {
@@ -28487,17 +28537,19 @@
     "versions": [
       "21",
       "21_r4",
-      "21.2_hf1"
+      "21.2_hf1",
+      "21.3"
     ]
   },
   {
     "reference": "ACI0106518",
-    "raw_summary": "V2 on_create Macro Event Not Triggered for Some Method Types",
+    "raw_summary": "A V2 macro using the 'on_create' method event is not triggered when creating certain types of methods",
     "raw_summary_variants": [
-      "V2 on_create Macro Event Not Triggered for Some Method Types"
+      "A V2 macro using the 'on_create' method event is not triggered when creating certain types of methods"
     ],
     "versions": [
-      "21"
+      "21",
+      "21.3"
     ]
   },
   {
@@ -28507,18 +28559,20 @@
       "Delete or backspace key pressed during list item entry does not produce 'On After Edit' event."
     ],
     "versions": [
-      "21.2_hf2"
+      "21.2_hf2",
+      "21.3"
     ]
   },
   {
     "reference": "ACI0106521",
-    "raw_summary": "typing a var with inline comment breaks the editor",
+    "raw_summary": "The method editor no longer flags an error on a var declaration preceded by an inline comment, such as \"/* comment */var $T : Text\". Such lines were wrongly rejected even though inline comments are allowed.",
     "raw_summary_variants": [
-      "typing a var with inline comment breaks the editor"
+      "The method editor no longer flags an error on a var declaration preceded by an inline comment, such as \"/* comment */var $T : Text\". Such lines were wrongly rejected even though inline comments are allowed."
     ],
     "versions": [
       "21",
-      "21_r5"
+      "21_r5",
+      "21.3"
     ]
   },
   {
@@ -28539,7 +28593,8 @@
     ],
     "versions": [
       "21",
-      "21.2_hf1"
+      "21.2_hf1",
+      "21.3"
     ]
   },
   {
@@ -28551,7 +28606,8 @@
     "versions": [
       "21",
       "21_r4",
-      "21.2_hf1"
+      "21.2_hf1",
+      "21.3"
     ]
   },
   {
@@ -28562,7 +28618,8 @@
     ],
     "versions": [
       "21_r4",
-      "21.2_hf1"
+      "21.2_hf1",
+      "21.3"
     ]
   },
   {
@@ -28574,7 +28631,20 @@
     "versions": [
       "21",
       "21_r4",
-      "21_r5"
+      "21_r4_hf2",
+      "21_r5",
+      "21.3"
+    ]
+  },
+  {
+    "reference": "ACI0106536",
+    "raw_summary": "In the 'Project dependencies' dialog, you can't add or edit remote dependencies if no network. An unexpected error appears instead.",
+    "raw_summary_variants": [
+      "In the 'Project dependencies' dialog, you can't add or edit remote dependencies if no network. An unexpected error appears instead."
+    ],
+    "versions": [
+      "21_r5",
+      "21.3"
     ]
   },
   {
@@ -28597,7 +28667,8 @@
       "21",
       "21_r4_hf1",
       "21_r5",
-      "21.2_hf1"
+      "21.2_hf1",
+      "21.3"
     ]
   },
   {
@@ -28608,7 +28679,8 @@
     ],
     "versions": [
       "21_r4_hf1",
-      "21.2_hf1"
+      "21.2_hf1",
+      "21.3"
     ]
   },
   {
@@ -28621,7 +28693,8 @@
       "21",
       "21_r4",
       "21_r5",
-      "21.2_hf1"
+      "21.2_hf1",
+      "21.3"
     ]
   },
   {
@@ -28634,7 +28707,8 @@
       "21",
       "21_r4",
       "21_r5",
-      "21.2_hf1"
+      "21.2_hf1",
+      "21.3"
     ]
   },
   {
@@ -28645,8 +28719,10 @@
     ],
     "versions": [
       "21_r4",
+      "21_r4_hf2",
       "21_r5",
-      "21.2_hf2"
+      "21.2_hf2",
+      "21.3"
     ]
   },
   {
@@ -28689,7 +28765,19 @@
     "versions": [
       "21",
       "21_r4",
-      "21_r5"
+      "21_r4_hf2",
+      "21_r5",
+      "21.3"
+    ]
+  },
+  {
+    "reference": "ACI0106575",
+    "raw_summary": "Issue in the 4D toolbox : user name seems to be duplicated (whereas it isn't) and you can create user name only with space characters.",
+    "raw_summary_variants": [
+      "Issue in the 4D toolbox : user name seems to be duplicated (whereas it isn't) and you can create user name only with space characters."
+    ],
+    "versions": [
+      "21.3"
     ]
   },
   {
@@ -28702,7 +28790,8 @@
       "20",
       "21_r4_hf1",
       "21_r5",
-      "21.2_hf2"
+      "21.2_hf2",
+      "21.3"
     ]
   },
   {
@@ -28714,7 +28803,18 @@
     "versions": [
       "21_r4_hf1",
       "21_r5",
-      "21.2_hf2"
+      "21.2_hf2",
+      "21.3"
+    ]
+  },
+  {
+    "reference": "ACI0106586",
+    "raw_summary": "[DUMP] GDI Objects Leak causing crashes",
+    "raw_summary_variants": [
+      "[DUMP] GDI Objects Leak causing crashes"
+    ],
+    "versions": [
+      "21_r5"
     ]
   },
   {
@@ -28737,7 +28837,8 @@
     "versions": [
       "21_r4_hf1",
       "21_r5",
-      "21.2_hf2"
+      "21.2_hf2",
+      "21.3"
     ]
   },
   {
@@ -28758,7 +28859,8 @@
     ],
     "versions": [
       "21_r5",
-      "21.2_hf2"
+      "21.2_hf2",
+      "21.3"
     ]
   },
   {
@@ -28768,7 +28870,8 @@
       "Label editor : In Dark mode, the search area of \"List of Fields\" stays light and the typed text is invisible"
     ],
     "versions": [
-      "21.2_hf2"
+      "21.2_hf2",
+      "21.3"
     ]
   },
   {
@@ -28779,7 +28882,8 @@
     ],
     "versions": [
       "21_r5",
-      "21.2_hf2"
+      "21.2_hf2",
+      "21.3"
     ]
   },
   {
@@ -28789,7 +28893,8 @@
       "4D has no way to distinguish 2 different external volume if path and file name is identical"
     ],
     "versions": [
-      "21"
+      "21",
+      "21.3"
     ]
   },
   {
@@ -28800,7 +28905,8 @@
     ],
     "versions": [
       "21_r5",
-      "21.2_hf2"
+      "21.2_hf2",
+      "21.3"
     ]
   },
   {
@@ -28811,7 +28917,8 @@
     ],
     "versions": [
       "21",
-      "21_r5"
+      "21_r5",
+      "21.3"
     ]
   },
   {
@@ -28842,7 +28949,8 @@
     ],
     "versions": [
       "21_r5",
-      "21.2_hf2"
+      "21.2_hf2",
+      "21.3"
     ]
   },
   {
@@ -28853,7 +28961,8 @@
     ],
     "versions": [
       "21_r5",
-      "21.2_hf2"
+      "21.2_hf2",
+      "21.3"
     ]
   },
   {
@@ -28864,28 +28973,31 @@
     ],
     "versions": [
       "21_r4",
+      "21_r4_hf2",
       "21_r5"
     ]
   },
   {
     "reference": "ACI0106636",
-    "raw_summary": "[4DWP] Transparent cell backgrounds are lost when table cells are vertically merged",
+    "raw_summary": "4D Write Pro: vertically merging table cells makes their transparent background opaque, and it cannot be reset",
     "raw_summary_variants": [
-      "[4DWP] Transparent cell backgrounds are lost when table cells are vertically merged"
+      "4D Write Pro: vertically merging table cells makes their transparent background opaque, and it cannot be reset"
     ],
     "versions": [
       "21_r5",
-      "21.2_hf2"
+      "21.2_hf2",
+      "21.3"
     ]
   },
   {
     "reference": "ACI0106639",
-    "raw_summary": "[Regression]Web Area Stops Receiving Mouse and Keyboard Input After Closing a Modal Dialog",
+    "raw_summary": "Web Area Stops Receiving Mouse and Keyboard Input After Closing a Modal Dialog",
     "raw_summary_variants": [
-      "[Regression]Web Area Stops Receiving Mouse and Keyboard Input After Closing a Modal Dialog"
+      "Web Area Stops Receiving Mouse and Keyboard Input After Closing a Modal Dialog"
     ],
     "versions": [
       "21_r4",
+      "21_r4_hf2",
       "21_r5"
     ]
   },
@@ -28898,7 +29010,8 @@
     "versions": [
       "21",
       "21_r4_hf1",
-      "21_r5"
+      "21_r5",
+      "21.3"
     ]
   },
   {
@@ -28910,17 +29023,20 @@
     "versions": [
       "21",
       "21_r4",
-      "21_r5"
+      "21_r4_hf2",
+      "21_r5",
+      "21.3"
     ]
   },
   {
     "reference": "ACI0106651",
-    "raw_summary": "[Regression]Component \"Class Instance\" loses its class when passed to a Server-Side ORDA function",
+    "raw_summary": "In Client/Server mode, when an instance of a component class is passed as a parameter to a server-side ORDA class function without the local attribute, the instance loses its original class.",
     "raw_summary_variants": [
-      "[Regression]Component \"Class Instance\" loses its class when passed to a Server-Side ORDA function"
+      "In Client/Server mode, when an instance of a component class is passed as a parameter to a server-side ORDA class function without the local attribute, the instance loses its original class."
     ],
     "versions": [
       "21_r4",
+      "21_r4_hf2",
       "21_r5"
     ]
   },
@@ -28932,7 +29048,8 @@
     ],
     "versions": [
       "21",
-      "21_r5"
+      "21_r5",
+      "21.3"
     ]
   },
   {
@@ -28943,7 +29060,8 @@
     ],
     "versions": [
       "21",
-      "21_r5"
+      "21_r5",
+      "21.3"
     ]
   },
   {
@@ -28964,27 +29082,30 @@
     ],
     "versions": [
       "21",
-      "21_r5"
+      "21_r5",
+      "21.3"
     ]
   },
   {
     "reference": "ACI0106662",
-    "raw_summary": "Web Administration Help Button Opens an Invalid Documentation URL (Page Not Found)",
+    "raw_summary": "Web Administration Help button opens an invalid documentation URL (Page Not Found)",
     "raw_summary_variants": [
-      "Web Administration Help Button Opens an Invalid Documentation URL (Page Not Found)"
+      "Web Administration Help button opens an invalid documentation URL (Page Not Found)"
     ],
     "versions": [
-      "21"
+      "21",
+      "21.3"
     ]
   },
   {
     "reference": "ACI0106663",
-    "raw_summary": "The 4D Remote Client does not disconnect after a QUIC network loss timeout",
+    "raw_summary": "The remote 4D Client doesn't disconnect after a QUIC network loss timeout",
     "raw_summary_variants": [
-      "The 4D Remote Client does not disconnect after a QUIC network loss timeout"
+      "The remote 4D Client doesn't disconnect after a QUIC network loss timeout"
     ],
     "versions": [
       "21_r4",
+      "21_r4_hf2",
       "21_r5"
     ]
   },
@@ -28997,17 +29118,20 @@
     "versions": [
       "21",
       "21_r4",
-      "21_r5"
+      "21_r4_hf2",
+      "21_r5",
+      "21.3"
     ]
   },
   {
     "reference": "ACI0106665",
-    "raw_summary": "Drag-and-Drop of Methods and Forms Between Binary Databases No Longer Works",
+    "raw_summary": "Drag-and-Drop of methods and forms between binary databases no longer works",
     "raw_summary_variants": [
-      "Drag-and-Drop of Methods and Forms Between Binary Databases No Longer Works"
+      "Drag-and-Drop of methods and forms between binary databases no longer works"
     ],
     "versions": [
       "21_r4",
+      "21_r4_hf2",
       "21_r5"
     ]
   },
@@ -29023,24 +29147,26 @@
   },
   {
     "reference": "ACI0106678",
-    "raw_summary": "HTML Structure Definition Export No Longer Displays Field IDs",
+    "raw_summary": "HTML Structure definition export no longer displays field IDs",
     "raw_summary_variants": [
-      "HTML Structure Definition Export No Longer Displays Field IDs"
+      "HTML Structure definition export no longer displays field IDs"
     ],
     "versions": [
       "21",
-      "21_r5"
+      "21_r5",
+      "21.3"
     ]
   },
   {
     "reference": "ACI0106681",
-    "raw_summary": "Negative Time Duration Is Displayed Incorrectly Depending on the Input Format",
+    "raw_summary": "Negative time duration is displayed incorrectly depending on the input format",
     "raw_summary_variants": [
-      "Negative Time Duration Is Displayed Incorrectly Depending on the Input Format"
+      "Negative time duration is displayed incorrectly depending on the input format"
     ],
     "versions": [
       "21",
-      "21_r5"
+      "21_r5",
+      "21.3"
     ]
   },
   {
@@ -29056,13 +29182,14 @@
   },
   {
     "reference": "ACI0106686",
-    "raw_summary": "since 4D Volume Desktop.4DE file is signed , building failed with SignTool in error \"0x800700C1\"",
+    "raw_summary": "Since '4D Volume Desktop.4DE' file is signed, building failed with SignTool in error \"0x800700C1\" (\"ERROR_BAD_EXE_FORMAT\")",
     "raw_summary_variants": [
-      "since 4D Volume Desktop.4DE file is signed , building failed with SignTool in error \"0x800700C1\""
+      "Since '4D Volume Desktop.4DE' file is signed, building failed with SignTool in error \"0x800700C1\" (\"ERROR_BAD_EXE_FORMAT\")"
     ],
     "versions": [
       "21",
-      "21_r5"
+      "21_r5",
+      "21.3"
     ]
   },
   {
@@ -29077,34 +29204,37 @@
   },
   {
     "reference": "ACI0106689",
-    "raw_summary": "[Regression] \":X,Y\" localization string reference in a form object title is not resolved when the title ends with a carriage return",
+    "raw_summary": "The string \":X,Y\" localization reference in a form object title is not resolved when the title ends with a carriage return",
     "raw_summary_variants": [
-      "[Regression] \":X,Y\" localization string reference in a form object title is not resolved when the title ends with a carriage return"
+      "The string \":X,Y\" localization reference in a form object title is not resolved when the title ends with a carriage return"
     ],
     "versions": [
       "21_r4",
+      "21_r4_hf2",
       "21_r5"
     ]
   },
   {
     "reference": "ACI0106690",
-    "raw_summary": "NO_LICENSE_OEMMAKER if 4D has been running for more than an hour without a restart",
+    "raw_summary": "Unexpected message \"NO_LICENSE_OEMMAKER ...\" if 4D has been running for more than an hour without a restart",
     "raw_summary_variants": [
-      "NO_LICENSE_OEMMAKER if 4D has been running for more than an hour without a restart"
+      "Unexpected message \"NO_LICENSE_OEMMAKER ...\" if 4D has been running for more than an hour without a restart"
     ],
     "versions": [
       "21_r4",
+      "21_r4_hf2",
       "21_r5"
     ]
   },
   {
     "reference": "ACI0106692",
-    "raw_summary": "The image data of 4D Write Pro documents stored in an Object field stays allocated after a sequential QUERY or a record loop and is not released by FLUSH CACHE(*)",
+    "raw_summary": "The image data of 4D Write Pro documents stored in an object field stays allocated after a sequential QUERY or a record loop, and is not released by FLUSH CACHE(*)",
     "raw_summary_variants": [
-      "The image data of 4D Write Pro documents stored in an Object field stays allocated after a sequential QUERY or a record loop and is not released by FLUSH CACHE(*)"
+      "The image data of 4D Write Pro documents stored in an object field stays allocated after a sequential QUERY or a record loop, and is not released by FLUSH CACHE(*)"
     ],
     "versions": [
       "21_r4",
+      "21_r4_hf2",
       "21_r5"
     ]
   },
@@ -29116,7 +29246,8 @@
     ],
     "versions": [
       "21",
-      "21_r5"
+      "21_r5",
+      "21.3"
     ]
   },
   {
@@ -29128,7 +29259,9 @@
     "versions": [
       "21",
       "21_r4",
-      "21_r5"
+      "21_r4_hf2",
+      "21_r5",
+      "21.3"
     ]
   },
   {
@@ -29144,13 +29277,65 @@
   },
   {
     "reference": "ACI0106706",
-    "raw_summary": "[Windows][Web Area] 4D crashes in CEF when a Web Area's window is closed before its embedded browser is created",
+    "raw_summary": "4D may crash in CEF (Chromium Embedded Framework) when a Web Area's window is closed before its embedded browser is created",
     "raw_summary_variants": [
-      "[Windows][Web Area] 4D crashes in CEF when a Web Area's window is closed before its embedded browser is created"
+      "4D may crash in CEF (Chromium Embedded Framework) when a Web Area's window is closed before its embedded browser is created"
     ],
     "versions": [
       "21",
       "21_r4",
+      "21_r4_hf2",
+      "21_r5",
+      "21.3"
+    ]
+  },
+  {
+    "reference": "ACI0106707",
+    "raw_summary": "Listbox column is not resized properly after resizing it back to its original size using the window control buttons",
+    "raw_summary_variants": [
+      "Listbox column is not resized properly after resizing it back to its original size using the window control buttons"
+    ],
+    "versions": [
+      "21_r5"
+    ]
+  },
+  {
+    "reference": "ACI0106712",
+    "raw_summary": "4D Server crash in \"HTTP connection handler\" (VSslDelegate::Connect) when the web server stops while HTTPS connections are pending",
+    "raw_summary_variants": [
+      "4D Server crash in \"HTTP connection handler\" (VSslDelegate::Connect) when the web server stops while HTTPS connections are pending"
+    ],
+    "versions": [
+      "21_r5"
+    ]
+  },
+  {
+    "reference": "ACI0106718",
+    "raw_summary": "In the compiler window, the progress thermometer doesn’t show up when we request the generate typing.",
+    "raw_summary_variants": [
+      "In the compiler window, the progress thermometer doesn’t show up when we request the generate typing."
+    ],
+    "versions": [
+      "21_r5"
+    ]
+  },
+  {
+    "reference": "ACI0106724",
+    "raw_summary": "Error -10509 when cancelling the login dialog on 4D Remote (since 20 R9)",
+    "raw_summary_variants": [
+      "Error -10509 when cancelling the login dialog on 4D Remote (since 20 R9)"
+    ],
+    "versions": [
+      "21_r5"
+    ]
+  },
+  {
+    "reference": "ACI0106727",
+    "raw_summary": "GDI Object Leak While Scrolling a Classic MODIFY SELECTION Output Form",
+    "raw_summary_variants": [
+      "GDI Object Leak While Scrolling a Classic MODIFY SELECTION Output Form"
+    ],
+    "versions": [
       "21_r5"
     ]
   }
