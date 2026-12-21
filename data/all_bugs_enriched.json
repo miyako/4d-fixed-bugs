@@ -14141,7 +14141,7 @@
   },
   {
     "reference": "ACI0106532",
-    "summary": "`IncomingMessage.urlQuery` decoded both an encoded `&` in a parameter value and a real query separator, making requests that should have been distinguishable appear identical. [WEB GET VARIABLES](https://developer.4d.com/docs/commands/web-get-variables) provided a workaround.",
+    "summary": "`IncomingMessage.urlQuery` decoded an encoded `&` in a parameter value, making it indistinguishable from a real query separator. Using [WEB GET VARIABLES](https://developer.4d.com/docs/commands/web-get-variables) avoided the problem.",
     "commands": [
       "WEB GET VARIABLES"
     ]
@@ -14220,13 +14220,18 @@
     ]
   },
   {
+    "reference": "ACI0106577",
+    "summary": "On Windows, the Web Area flickered while it was displayed.",
+    "commands": []
+  },
+  {
     "reference": "ACI0106581",
     "summary": "After session privileges were set through the host's web server, handling a REST request on a component's web server reset those privileges, so the session lost its access rights.",
     "commands": []
   },
   {
     "reference": "ACI0106586",
-    "summary": "A GDI object leak caused the application to consume graphics resources and eventually crash.",
+    "summary": "On Windows, displaying multiple subforms leaked GDI objects and could make the application unstable or cause it to crash.",
     "commands": []
   },
   {
@@ -14267,6 +14272,11 @@
       "WP Table range",
       "WP Insert break"
     ]
+  },
+  {
+    "reference": "ACI0106607",
+    "summary": "When a form was selected in the record export dialog, its fields and variables were not added to the list of fields available for export.",
+    "commands": []
   },
   {
     "reference": "ACI0106608",
@@ -14443,6 +14453,11 @@
     "commands": []
   },
   {
+    "reference": "ACI0106696",
+    "summary": "In client/server deployments, restarting the operating system while 4D Server was being shut down through the operating system could display multiple “Quit 4D Server” dialogs.",
+    "commands": []
+  },
+  {
     "reference": "ACI0106704",
     "summary": "Each HTTP request handler response left its `4D.OutgoingMessage` object allocated, causing memory use to grow as requests were handled.",
     "commands": []
@@ -14454,29 +14469,64 @@
   },
   {
     "reference": "ACI0106707",
-    "summary": "After a window was resized and then restored to its original size using the window controls, a list box column could remain at an incorrect width instead of resizing properly.",
+    "summary": "On macOS, restoring a form window from maximized size using the window controls could leave the rightmost list box column at the wrong width. Resizing the window by dragging it did not cause the problem.",
     "commands": []
   },
   {
     "reference": "ACI0106712",
-    "summary": "4D Server could crash in the HTTP connection handler when the web server stopped while HTTPS connections were still pending.",
+    "summary": "On macOS, 4D Server could crash if the Web Server was stopped while HTTPS connections were pending.",
+    "commands": []
+  },
+  {
+    "reference": "ACI0106713",
+    "summary": "On macOS with the Liquid Glass theme enabled, changes to a Boolean field displayed in a selection list box were not reflected in its checkbox.",
     "commands": []
   },
   {
     "reference": "ACI0106718",
-    "summary": "When typing generation was requested from the compiler window, the progress indicator failed to appear while the operation was underway.",
+    "summary": "When type declaration generation was requested from the compiler window, its progress indicator did not appear while the declarations were being generated.",
     "commands": []
   },
   {
     "reference": "ACI0106724",
-    "summary": "On 4D Remote, cancelling the login dialog could produce error -10509.",
+    "summary": "In client/server deployments, cancelling the login dialog on 4D Remote returned error `-10509`.",
     "commands": []
   },
   {
     "reference": "ACI0106727",
-    "summary": "Scrolling a classic output form used by [MODIFY SELECTION](https://developer.4d.com/docs/commands/modify-selection) could leak GDI objects.",
+    "summary": "On Windows, scrolling a classic output list form used by [MODIFY SELECTION](https://developer.4d.com/docs/commands/modify-selection) leaked GDI objects.",
     "commands": [
       "MODIFY SELECTION"
+    ]
+  },
+  {
+    "reference": "ACI0106731",
+    "summary": "In client/server deployments, receiving an invalid REST or Web request while the Server Administration window was open caused an internal timer-process error dialog at the next backup. The request produced no immediate message, and the backup still ran; closing the administration window avoided the error.",
+    "commands": []
+  },
+  {
+    "reference": "ACI0106733",
+    "summary": "The HTTPS server did not negotiate the `X25519MLKEM768` hybrid post-quantum key exchange group, even though its OpenSSL version supported post-quantum cryptography.",
+    "commands": []
+  },
+  {
+    "reference": "ACI0106739",
+    "summary": "In `tool4d`, [Create deployment license](https://developer.4d.com/docs/commands/create-deployment-license) crashed when the license file had not been updated, instead of returning an error.",
+    "commands": [
+      "Create deployment license"
+    ]
+  },
+  {
+    "reference": "ACI0106744",
+    "summary": "On Windows Server 2019, clients could not connect to 4D Server over the QUIC layer, and automatic client updates also failed. Windows Server 2022 and 2025 were unaffected.",
+    "commands": []
+  },
+  {
+    "reference": "ACI0106756",
+    "summary": "On Windows, [OPEN PRINTING JOB](https://developer.4d.com/docs/commands/open-printing-job) or [WP PRINT](https://developer.4d.com/docs/WritePro/commands/wp-print) could return error 3122 with some printer drivers.",
+    "commands": [
+      "OPEN PRINTING JOB",
+      "WP PRINT"
     ]
   }
 ]

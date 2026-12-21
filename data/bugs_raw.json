@@ -28624,9 +28624,9 @@
   },
   {
     "reference": "ACI0106532",
-    "raw_summary": "IncomingMessage.urlQuery\\`: an encoded \\`&\\` makes two different requests indistinguishable",
+    "raw_summary": "The new HTTP Handlers query parser wrongly interprets an encoded \"&\" character within a parameter value as a parameter separator. As a result, two different URLs are treated the same way, whereas the old parser handled this case correctly.",
     "raw_summary_variants": [
-      "IncomingMessage.urlQuery\\`: an encoded \\`&\\` makes two different requests indistinguishable"
+      "The new HTTP Handlers query parser wrongly interprets an encoded \"&\" character within a parameter value as a parameter separator. As a result, two different URLs are treated the same way, whereas the old parser handled this case correctly."
     ],
     "versions": [
       "21",
@@ -28795,6 +28795,16 @@
     ]
   },
   {
+    "reference": "ACI0106577",
+    "raw_summary": "Webarea flickers",
+    "raw_summary_variants": [
+      "Webarea flickers"
+    ],
+    "versions": [
+      "21"
+    ]
+  },
+  {
     "reference": "ACI0106581",
     "raw_summary": "Privileges are lost after requesting REST resource to the component's WebServer",
     "raw_summary_variants": [
@@ -28814,6 +28824,7 @@
       "[DUMP] GDI Objects Leak causing crashes"
     ],
     "versions": [
+      "21",
       "21_r5"
     ]
   },
@@ -28884,6 +28895,16 @@
       "21_r5",
       "21.2_hf2",
       "21.3"
+    ]
+  },
+  {
+    "reference": "ACI0106607",
+    "raw_summary": "Export Data: selected form fields and variables not loaded in export list (works in v20)",
+    "raw_summary_variants": [
+      "Export Data: selected form fields and variables not loaded in export list (works in v20)"
+    ],
+    "versions": [
+      "21"
     ]
   },
   {
@@ -29104,6 +29125,7 @@
       "The remote 4D Client doesn't disconnect after a QUIC network loss timeout"
     ],
     "versions": [
+      "21",
       "21_r4",
       "21_r4_hf2",
       "21_r5"
@@ -29221,6 +29243,7 @@
       "Unexpected message \"NO_LICENSE_OEMMAKER ...\" if 4D has been running for more than an hour without a restart"
     ],
     "versions": [
+      "21",
       "21_r4",
       "21_r4_hf2",
       "21_r5"
@@ -29265,6 +29288,16 @@
     ]
   },
   {
+    "reference": "ACI0106696",
+    "raw_summary": "Multiple Quit 4D Server dialogs",
+    "raw_summary_variants": [
+      "Multiple Quit 4D Server dialogs"
+    ],
+    "versions": [
+      "21"
+    ]
+  },
+  {
     "reference": "ACI0106704",
     "raw_summary": "4D.OutgoingMessage objects are never released - memory leak on every HTTP request handler response",
     "raw_summary_variants": [
@@ -29296,6 +29329,7 @@
       "Listbox column is not resized properly after resizing it back to its original size using the window control buttons"
     ],
     "versions": [
+      "21",
       "21_r5"
     ]
   },
@@ -29304,6 +29338,17 @@
     "raw_summary": "4D Server crash in \"HTTP connection handler\" (VSslDelegate::Connect) when the web server stops while HTTPS connections are pending",
     "raw_summary_variants": [
       "4D Server crash in \"HTTP connection handler\" (VSslDelegate::Connect) when the web server stops while HTTPS connections are pending"
+    ],
+    "versions": [
+      "21",
+      "21_r5"
+    ]
+  },
+  {
+    "reference": "ACI0106713",
+    "raw_summary": "Checkbox in a selection listbox not updating properly with liquid glass",
+    "raw_summary_variants": [
+      "Checkbox in a selection listbox not updating properly with liquid glass"
     ],
     "versions": [
       "21_r5"
@@ -29336,7 +29381,61 @@
       "GDI Object Leak While Scrolling a Classic MODIFY SELECTION Output Form"
     ],
     "versions": [
+      "21",
       "21_r5"
+    ]
+  },
+  {
+    "reference": "ACI0106731",
+    "raw_summary": "4D Server refused REST requests on the Web Admin server trigger an \"Invalid parameter\" dialog at the next backup",
+    "raw_summary_variants": [
+      "4D Server refused REST requests on the Web Admin server trigger an \"Invalid parameter\" dialog at the next backup"
+    ],
+    "versions": [
+      "21"
+    ]
+  },
+  {
+    "reference": "ACI0106733",
+    "raw_summary": "HTTPS server does not negotiate a post-quantum key exchange",
+    "raw_summary_variants": [
+      "HTTPS server does not negotiate a post-quantum key exchange"
+    ],
+    "versions": [
+      "21",
+      "21_r5"
+    ]
+  },
+  {
+    "reference": "ACI0106739",
+    "raw_summary": "tool4d 21 R5: “Create deployment license” crashes if the license has not been updated, instead of reporting an error",
+    "raw_summary_variants": [
+      "tool4d 21 R5: “Create deployment license” crashes if the license has not been updated, instead of reporting an error"
+    ],
+    "versions": [
+      "21",
+      "21_r5"
+    ]
+  },
+  {
+    "reference": "ACI0106744",
+    "raw_summary": "4D Server 21 R4 on Windows Server 2019 rejects client connections",
+    "raw_summary_variants": [
+      "4D Server 21 R4 on Windows Server 2019 rejects client connections"
+    ],
+    "versions": [
+      "21_r4",
+      "21_r5"
+    ]
+  },
+  {
+    "reference": "ACI0106756",
+    "raw_summary": "[Regression] Since 21.2 and 21 R4, printing fails on Windows: OPEN PRINTING JOB and WP PRINT raise error 3122 (PTConvertDevModeToPrintTicket, 0x80050001)",
+    "raw_summary_variants": [
+      "[Regression] Since 21.2 and 21 R4, printing fails on Windows: OPEN PRINTING JOB and WP PRINT raise error 3122 (PTConvertDevModeToPrintTicket, 0x80050001)"
+    ],
+    "versions": [
+      "21_r4"
     ]
   }
 ]

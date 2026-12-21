@@ -12416,8 +12416,8 @@
   },
   {
     "reference": "ACI0106532",
-    "summary": "`IncomingMessage.urlQuery`は、パラメーター値内でエンコードされた`&`と実際のクエリ区切り文字の両方をデコードしていたため、本来は区別できるリクエストが同一に見えることがありました。回避策として、[WEB GET VARIABLES](https://developer.4d.com/docs/ja/commands/web-get-variables)を使用できました。",
-    "source_fingerprint": "c2b7271449ee5e20e0d2ab0a64f03d214cf81b239fa51dae1f604f531b6dd683"
+    "summary": "`IncomingMessage.urlQuery`は、パラメーター値に含まれるエンコードされた`&`をデコードしていたため、実際のクエリ区切り文字と区別できなくなっていました。回避策として、[WEB GET VARIABLES](https://developer.4d.com/docs/ja/commands/web-get-variables)を使用できました。",
+    "source_fingerprint": "ef9bf91c414d2f47780def7f66466398a77915ae9759c062a427a778287aa33b"
   },
   {
     "reference": "ACI0106536",
@@ -12485,14 +12485,19 @@
     "source_fingerprint": "a0c7a243443ab1887cc792d089ff82753f8245f2852b083b9b68d96bee1c9267"
   },
   {
+    "reference": "ACI0106577",
+    "summary": "Windows 版でのみ、Web エリアの表示がちらついていました。",
+    "source_fingerprint": "2f612550303772c906f8589c064b5600b440d8b285f435607f55f8c4d58f6d4c"
+  },
+  {
     "reference": "ACI0106581",
     "summary": "ホストの Web サーバーでセッションの権限を設定した後、コンポーネントの Web サーバーで REST リクエストを処理すると、その権限がリセットされ、セッションがアクセス権を失っていました。",
     "source_fingerprint": "516c5f33459544f4b6ad850f3cfd9a02bd7cebce1b5396b69a2919e767fc25a8"
   },
   {
     "reference": "ACI0106586",
-    "summary": "GDIオブジェクトのリークにより、アプリケーションがグラフィックリソースを消費し続け、最終的にクラッシュしていました。",
-    "source_fingerprint": "8b29356014f173ee732a20114941cb6916d0ef39b894590c29ae9908335a9509"
+    "summary": "Windows 版でのみ、複数のサブフォームを表示するとGDIオブジェクトのメモリーリークが発生し、アプリケーションが不安定になったりクラッシュしたりすることがありました。",
+    "source_fingerprint": "374c47c56dd48d757e62dfbd0983e69e213909dc58aaa27aca6ac199fcc3639f"
   },
   {
     "reference": "ACI0106590",
@@ -12523,6 +12528,11 @@
     "reference": "ACI0106606",
     "summary": "4D Write Pro ドキュメントで、表の直後にカラムブレークまたはページブレークを挿入した場合、[WP Get breaks](https://developer.4d.com/docs/ja/WritePro/commands/wp-get-breaks) が表の外にあるブレークではなく、表の中にある文字のレンジ（[WP Table range](https://developer.4d.com/docs/ja/WritePro/commands/wp-table-range) で取得されるもの）を返していました。現在は、表の後に配置されたブレークも [WP Insert break](https://developer.4d.com/docs/ja/WritePro/commands/wp-insert-break) と `wk replace` で除去できます。ただし、表の末尾に空の段落としてブレークを追加することはできません。",
     "source_fingerprint": "3fe0bdd37221709b70ed0a5194788a002252f6611ebff62f15b97328b96e1787"
+  },
+  {
+    "reference": "ACI0106607",
+    "summary": "レコード書き出しダイアログでフォームを選択した場合、フォームに配置されているフィールドや変数が、書き出しに使用できるフィールドのリストに追加されませんでした。",
+    "source_fingerprint": "5c389bcb02357abb78bce9d37d199b9c7bf3d17d138271025d6741b32c5585f9"
   },
   {
     "reference": "ACI0106608",
@@ -12685,6 +12695,11 @@
     "source_fingerprint": "895585881153716c3c7f81367c4fc80f3b8bbcbaad3b3ae7ecd56d0c72caf16c"
   },
   {
+    "reference": "ACI0106696",
+    "summary": "クライアント/サーバー版で、オペレーティングシステムから4D Serverを終了している最中にオペレーティングシステムを再起動すると、「Quit 4D Server」ダイアログが複数表示されることがありました。",
+    "source_fingerprint": "50e07952bbc7605fc78af8df010fd2fc3707213acfffe73fb77758afd3b88400"
+  },
+  {
     "reference": "ACI0106704",
     "summary": "HTTPリクエストハンドラーの応答ごとに`4D.OutgoingMessage`オブジェクトがメモリに割り当てられたままになり、リクエストを処理するにつれてメモリ使用量が増加していました。",
     "source_fingerprint": "50d533dc14b7f93534e922316e1ca9d6500ae7a59f91aec0442710c9534f8f8d"
@@ -12696,27 +12711,57 @@
   },
   {
     "reference": "ACI0106707",
-    "summary": "ウィンドウのサイズを変更した後、ウィンドウコントロールを使って元のサイズに戻すと、リストボックスの列が適切にサイズ変更されず、誤った幅のままになることがありました。",
-    "source_fingerprint": "bc789553f586c0a75dac37d801c861d544099c30e4e2bce6a2c2f6640324583e"
+    "summary": "macOS で、ウィンドウコントロールを使ってフォームウィンドウを最大化状態から元のサイズに戻すと、リストボックスのもっとも右の列が誤った幅のままになることがありました。ウィンドウをドラッグしてサイズ変更した場合、この問題は発生しませんでした。",
+    "source_fingerprint": "e330a56028e9c2f45d13bdd2e004250d7be022656245a8a54c8e9e88cc16dde4"
   },
   {
     "reference": "ACI0106712",
-    "summary": "HTTPS 接続がまだ保留中の状態で Web サーバーを停止すると、HTTP 接続ハンドラーで 4D Server がクラッシュすることがありました。",
-    "source_fingerprint": "2fa5b2839c7ce5a4d5799d8eb4295fb51e4445a3cb8fcee52d8aada7cbeb882f"
+    "summary": "macOS で、HTTPS 接続が保留中の状態でWebサーバーを停止すると、4D Serverがクラッシュすることがありました。",
+    "source_fingerprint": "cf48671086850a7a9152cb6bf31122ce314a48d5a0c9bcb5b740d9cda1161db6"
+  },
+  {
+    "reference": "ACI0106713",
+    "summary": "macOS でLiquid Glassテーマが有効な場合、セレクション型リストボックスに表示されたブール型フィールドの変更が、チェックボックスの表示に反映されませんでした。",
+    "source_fingerprint": "45b5c3e62914642f14526d6ed1acca2839c7829d478a22205a56af00711a9946"
   },
   {
     "reference": "ACI0106718",
-    "summary": "コンパイラーウィンドウから型生成を要求したとき、処理中に進捗インジケーターが表示されませんでした。",
-    "source_fingerprint": "b69833407114ab28394e54834991d9558f18e93821b19fd82cf74c3d0254937f"
+    "summary": "コンパイラーウィンドウから型宣言の生成を要求した場合、宣言の生成中に進捗インジケーターが表示されませんでした。",
+    "source_fingerprint": "06f85524aa47cd851f5692a44802bc6ae127a78c645eb2c723391a2a93776ac1"
   },
   {
     "reference": "ACI0106724",
-    "summary": "4D Remote でログインダイアログをキャンセルすると、エラー -10509 が発生することがありました。",
-    "source_fingerprint": "1ea6a549cdf77dff5786f9ff45acaf93ac863e8258bd3cda9bbf81b5cd0f0eef"
+    "summary": "クライアント/サーバー版で、4D Remoteのログインダイアログをキャンセルすると、エラー`-10509`が返されていました。",
+    "source_fingerprint": "9d9062e154c19c839b8a044faf367478bcd7d55143ed36aebab8f0ae888efcff"
   },
   {
     "reference": "ACI0106727",
-    "summary": "[MODIFY SELECTION](https://developer.4d.com/docs/ja/commands/modify-selection)で使用するクラシック出力フォームをスクロールすると、GDI オブジェクトがリークすることがありました。",
-    "source_fingerprint": "0b54b13bafbbdcadad21ad48543e28c70e86722d08cb4828a30e1500749e47c2"
+    "summary": "Windows 版で、[MODIFY SELECTION](https://developer.4d.com/docs/ja/commands/modify-selection)で使用するクラシック出力リストフォームをスクロールすると、GDI オブジェクトのメモリーリークが発生していました。",
+    "source_fingerprint": "42541bed3a515f2f789e28e51080580482c16a2b2d828726ac959745e0c00fcd"
+  },
+  {
+    "reference": "ACI0106731",
+    "summary": "クライアント/サーバー環境で、サーバー管理画面を開いている間に無効なRESTまたはWebリクエストを受信すると、その時点ではメッセージが表示されませんでしたが、次回のバックアップ時に内部タイマープロセスのエラーダイアログが表示されていました。バックアップは実行され、サーバー管理画面を閉じるとエラーは発生しませんでした。",
+    "source_fingerprint": "ef7cb294f1b10ea01ffeac63bcab05a1e2f175481111e1c91dfdee338243e89f"
+  },
+  {
+    "reference": "ACI0106733",
+    "summary": "OpenSSL のバージョンがポスト量子暗号に対応していたにもかかわらず、HTTPS サーバーで`X25519MLKEM768`ハイブリッド鍵交換グループをネゴシエートできていませんでした。",
+    "source_fingerprint": "9d65223a3b98256ca664ac6f36a34b7d4cee830768e11d31f789e1656a6455f2"
+  },
+  {
+    "reference": "ACI0106739",
+    "summary": "ライセンスファイルが更新されていない状態で`tool4d`から[Create deployment license](https://developer.4d.com/docs/ja/commands/create-deployment-license)を実行すると、エラーを返さずにクラッシュしていました。",
+    "source_fingerprint": "fd1652f432b3223ac2cb40c59858300fdbb75a2d20fd2fd57782fccf2f4226a2"
+  },
+  {
+    "reference": "ACI0106744",
+    "summary": "Windows Server 2019 で運用する 4D Server に、クライアントが QUIC レイヤー経由で接続できず、クライアントの自動アップデートも失敗していました。Windows Server 2022 および 2025 では影響ありませんでした。",
+    "source_fingerprint": "25390d3ffebbee396813f4a978d5a81e1023d59fb5d4e379e777f113b9f91e47"
+  },
+  {
+    "reference": "ACI0106756",
+    "summary": "Windows 版でのみ、[OPEN PRINTING JOB](https://developer.4d.com/docs/ja/commands/open-printing-job)または[WP PRINT](https://developer.4d.com/docs/ja/WritePro/commands/wp-print)を実行すると、一部のプリンタードライバーでエラー 3122 が返されることがありました。",
+    "source_fingerprint": "d10c2a7f9aa42c8332b01d29bb2d32f2435b74b3c201bef6642a3d0d49c21241"
   }
 ]
