@@ -36710,7 +36710,7 @@
   },
   {
     "reference": "ACI0106532",
-    "raw_summary": "IncomingMessage.urlQuery\\`: an encoded \\`&\\` makes two different requests indistinguishable",
+    "raw_summary": "The new HTTP Handlers query parser wrongly interprets an encoded \"&\" character within a parameter value as a parameter separator. As a result, two different URLs are treated the same way, whereas the old parser handled this case correctly.",
     "versions": [
       "21",
       "21_r4",
@@ -36944,6 +36944,17 @@
     ]
   },
   {
+    "reference": "ACI0106577",
+    "raw_summary": "Webarea flickers",
+    "versions": [
+      "21"
+    ],
+    "jp_notes": [
+      "Windows版のみ。Webエリアの表示がちらつきました。"
+    ],
+    "matched_commands": []
+  },
+  {
     "reference": "ACI0106581",
     "raw_summary": "Privileges are lost after requesting REST resource to the component's WebServer",
     "versions": [
@@ -36961,9 +36972,12 @@
     "reference": "ACI0106586",
     "raw_summary": "[DUMP] GDI Objects Leak causing crashes",
     "versions": [
+      "21",
       "21_r5"
     ],
-    "jp_notes": [],
+    "jp_notes": [
+      "Windows版のみ。複数のサブフォームを表示した場合、GDIオブジェクトのメモリーリークが発生し、アプリケーションが不安定になる恐れがありました。"
+    ],
     "matched_commands": []
   },
   {
@@ -37074,6 +37088,22 @@
       {
         "title": "WP Table range",
         "url": "https://developer.4d.com/docs/WritePro/commands/wp-table-range"
+      }
+    ]
+  },
+  {
+    "reference": "ACI0106607",
+    "raw_summary": "Export Data: selected form fields and variables not loaded in export list (works in v20)",
+    "versions": [
+      "21"
+    ],
+    "jp_notes": [
+      "レコード書き出しダイアログでフォームを指定した場合、フォームに配置されているフィールドや変数が書き出しフィールドに追加されませんでした。"
+    ],
+    "matched_commands": [
+      {
+        "title": "EXPORT DATA",
+        "url": "https://developer.4d.com/docs/commands/export-data"
       }
     ]
   },
@@ -37337,6 +37367,7 @@
     "reference": "ACI0106663",
     "raw_summary": "The remote 4D Client doesn't disconnect after a QUIC network loss timeout",
     "versions": [
+      "21",
       "21_r4",
       "21_r4_hf2",
       "21_r5"
@@ -37469,6 +37500,7 @@
     "reference": "ACI0106690",
     "raw_summary": "Unexpected message \"NO_LICENSE_OEMMAKER ...\" if 4D has been running for more than an hour without a restart",
     "versions": [
+      "21",
       "21_r4",
       "21_r4_hf2",
       "21_r5"
@@ -37537,6 +37569,22 @@
     "matched_commands": []
   },
   {
+    "reference": "ACI0106696",
+    "raw_summary": "Multiple Quit 4D Server dialogs",
+    "versions": [
+      "21"
+    ],
+    "jp_notes": [
+      "クライアント/サーバー版のみ。`taskkill /im \"4D Server.exe\"（Windows）または`osascript -e 'quit app \"4D Server\"'`（Mac）でサーバーを終了した場合、終了画面がいくつも表示されました。オペレーティングシステムの再起動時に現象が発生します。"
+    ],
+    "matched_commands": [
+      {
+        "title": "QUIT 4D",
+        "url": "https://developer.4d.com/docs/commands/quit-4d"
+      }
+    ]
+  },
+  {
     "reference": "ACI0106704",
     "raw_summary": "4D.OutgoingMessage objects are never released - memory leak on every HTTP request handler response",
     "versions": [
@@ -37572,18 +37620,24 @@
     "reference": "ACI0106707",
     "raw_summary": "Listbox column is not resized properly after resizing it back to its original size using the window control buttons",
     "versions": [
+      "21",
       "21_r5"
     ],
-    "jp_notes": [],
+    "jp_notes": [
+      "Mac版のみ。リストボックスが配置されたフォームのウィンドウ最大化を解除した場合、もっとも右にあるリストボックス列が正しくリサイズされませんでした。マウス操作でウィンドウをリサイズした場合は問題ありません。"
+    ],
     "matched_commands": []
   },
   {
     "reference": "ACI0106712",
     "raw_summary": "4D Server crash in \"HTTP connection handler\" (VSslDelegate::Connect) when the web server stops while HTTPS connections are pending",
     "versions": [
+      "21",
       "21_r5"
     ],
-    "jp_notes": [],
+    "jp_notes": [
+      "Mac版のみ。HTTPS接続が保留中になっているタイミングでWebサーバーを停止した場合、アプリケーションがクラッシュしました。"
+    ],
     "matched_commands": [
       {
         "title": "WEB Server",
@@ -37592,12 +37646,25 @@
     ]
   },
   {
+    "reference": "ACI0106713",
+    "raw_summary": "Checkbox in a selection listbox not updating properly with liquid glass",
+    "versions": [
+      "21_r5"
+    ],
+    "jp_notes": [
+      "Mac版のみ。Liquid Glassテーマが有効にされている場合，セレクション型リストボックスに表示されたブール型フィールドの値の更新がチェックボックスの表示に反映されませんでした。"
+    ],
+    "matched_commands": []
+  },
+  {
     "reference": "ACI0106718",
     "raw_summary": "In the compiler window, the progress thermometer doesn’t show up when we request the generate typing.",
     "versions": [
       "21_r5"
     ],
-    "jp_notes": [],
+    "jp_notes": [
+      "型宣言の生成中にコンパイラー画面の進捗サーモメーターが表示されませんでした。"
+    ],
     "matched_commands": []
   },
   {
@@ -37606,20 +37673,98 @@
     "versions": [
       "21_r5"
     ],
-    "jp_notes": [],
+    "jp_notes": [
+      "クライアント/サーバー版のみ。ログイン画面をキャンセルした場合、エラー`-10509`が返されました。"
+    ],
     "matched_commands": []
   },
   {
     "reference": "ACI0106727",
     "raw_summary": "GDI Object Leak While Scrolling a Classic MODIFY SELECTION Output Form",
     "versions": [
+      "21",
       "21_r5"
     ],
-    "jp_notes": [],
+    "jp_notes": [
+      "Windows版のみ。リストフォームをスクロールするたびにGDIオブジェクトのメモリーリークが発生しました。"
+    ],
     "matched_commands": [
       {
         "title": "MODIFY SELECTION",
         "url": "https://developer.4d.com/docs/commands/modify-selection"
+      }
+    ]
+  },
+  {
+    "reference": "ACI0106731",
+    "raw_summary": "4D Server refused REST requests on the Web Admin server trigger an \"Invalid parameter\" dialog at the next backup",
+    "versions": [
+      "21"
+    ],
+    "jp_notes": [
+      "クライアント/サーバー版のみ。サーバー管理画面を表示した状態で無効なRESTリクエストまたはWebリクエストを受信した場合、そのときは何も表示されませんが、バックアップ開始時に内部タイマープロセスのエラーが表示されました。バックアップそのものは実行されます。サーバー管理画面を閉じれば問題はありません。"
+    ],
+    "matched_commands": []
+  },
+  {
+    "reference": "ACI0106733",
+    "raw_summary": "HTTPS server does not negotiate a post-quantum key exchange",
+    "versions": [
+      "21",
+      "21_r5"
+    ],
+    "jp_notes": [
+      "HTTPサーバーが耐量子計算機暗号鍵交換に対応していませんでした。OpenSSLのバージョン（`4.0.4`）はポスト量子暗号に対応していますが、`X25519MLKEM768`ハイブリッド鍵交換グループが使用できませんでした。",
+      "HTTPサーバーが耐量子計算機暗号鍵交換に対応していませんでした。OpenSSLのバージョン（`3.5.10`）はポスト量子暗号に対応していますが、`X25519MLKEM768`ハイブリッド鍵交換グループが使用できませんでした。"
+    ],
+    "matched_commands": []
+  },
+  {
+    "reference": "ACI0106739",
+    "raw_summary": "tool4d 21 R5: “Create deployment license” crashes if the license has not been updated, instead of reporting an error",
+    "versions": [
+      "21",
+      "21_r5"
+    ],
+    "jp_notes": [
+      "ライセンスファイルをアップデートせずに`tool4d`で`Create deployment license`を実行した場合、アプリケーションがクラッシュしました。エラーが返されるべきです。"
+    ],
+    "matched_commands": [
+      {
+        "title": "Create deployment license",
+        "url": "https://developer.4d.com/docs/commands/create-deployment-license"
+      }
+    ]
+  },
+  {
+    "reference": "ACI0106744",
+    "raw_summary": "4D Server 21 R4 on Windows Server 2019 rejects client connections",
+    "versions": [
+      "21_r4",
+      "21_r5"
+    ],
+    "jp_notes": [
+      "クライアント/サーバー版のみ。Windows Server 2019でサーバーを運用した場合、QUICレイヤーでクライアントから接続することができませんでした。また、クライアント自動アップデートもできませんでした。Windows Server 2022および2025では問題ありません。"
+    ],
+    "matched_commands": []
+  },
+  {
+    "reference": "ACI0106756",
+    "raw_summary": "[Regression] Since 21.2 and 21 R4, printing fails on Windows: OPEN PRINTING JOB and WP PRINT raise error 3122 (PTConvertDevModeToPrintTicket, 0x80050001)",
+    "versions": [
+      "21_r4"
+    ],
+    "jp_notes": [
+      "Windows版のみ。`OPEN PRINTING JOB`または`WP PRINT`を実行した場合、エラー`3122`が返されることがありました。ACI0106517が修正されたことによる副作用のようです。すべてのプリントドライバーで現象が再現するわけではありません。"
+    ],
+    "matched_commands": [
+      {
+        "title": "OPEN PRINTING JOB",
+        "url": "https://developer.4d.com/docs/commands/open-printing-job"
+      },
+      {
+        "title": "WP PRINT",
+        "url": "https://developer.4d.com/docs/WritePro/commands/wp-print"
       }
     ]
   }

@@ -12416,8 +12416,8 @@
   },
   {
     "reference": "ACI0106532",
-    "summary": "`IncomingMessage.urlQuery` décodait à la fois un `&` encodé dans la valeur d’un paramètre et un véritable séparateur de requête, donnant l’impression que des requêtes qui auraient dû être différenciables étaient identiques. [WEB GET VARIABLES](https://developer.4d.com/docs/commands/web-get-variables) constituait une solution de contournement.",
-    "source_fingerprint": "3e95776066fbc782683dbc12d2bf4b42436473a651f487896c90495cd8457942"
+    "summary": "`IncomingMessage.urlQuery` décodait un `&` encodé dans la valeur d’un paramètre, le rendant impossible à distinguer d’un véritable séparateur de requête. L’utilisation de [WEB GET VARIABLES](https://developer.4d.com/docs/commands/web-get-variables) permettait d’éviter le problème.",
+    "source_fingerprint": "57ed9783cc61a0725e574f1de65208d20ac1475836fab88caece767c71d7bf41"
   },
   {
     "reference": "ACI0106536",
@@ -12485,14 +12485,19 @@
     "source_fingerprint": "eb7f1ae144697a3d5731dcc9b9fd830370ed7f403d7578ae43bb56cf46103728"
   },
   {
+    "reference": "ACI0106577",
+    "summary": "Sous Windows, la zone Web clignotait pendant son affichage.",
+    "source_fingerprint": "004f6e159c242a152f4529320224c40a3bb5ab177f0c431f5bb9725217404b50"
+  },
+  {
     "reference": "ACI0106581",
     "summary": "Après la définition des privilèges de session via le serveur web de l'hôte, le traitement d'une requête REST sur le serveur web d'un composant réinitialisait ces privilèges, de sorte que la session perdait ses droits d'accès.",
     "source_fingerprint": "b886104b91564c147edeca005c70e8bd3fb37a395582ece508c8f7a70da4ee91"
   },
   {
     "reference": "ACI0106586",
-    "summary": "Une fuite d’objets GDI entraînait la consommation de ressources graphiques par l’application, qui finissait par planter.",
-    "source_fingerprint": "0c59d4bae1996952cc0d13b8f95738209683464b78b141fd568b7f9ee7e75593"
+    "summary": "Sous Windows, l’affichage de plusieurs sous-formulaires provoquait une fuite d’objets GDI, ce qui pouvait rendre l’application instable ou la faire planter.",
+    "source_fingerprint": "a582444b20d54641264978550c2a12cdf1c70cbc71c67984aa61f181ebb271dd"
   },
   {
     "reference": "ACI0106590",
@@ -12523,6 +12528,11 @@
     "reference": "ACI0106606",
     "summary": "Dans un document 4D Write Pro, lorsqu'un saut de colonne ou de page était inséré juste après un tableau, [WP Get breaks](https://developer.4d.com/docs/WritePro/commands/wp-get-breaks) renvoyait une plage de caractères située à l'intérieur du tableau (telle que fournie par [WP Table range](https://developer.4d.com/docs/WritePro/commands/wp-table-range)) au lieu du saut situé à l'extérieur. Les sauts placés après un tableau peuvent désormais aussi être supprimés avec [WP Insert break](https://developer.4d.com/docs/WritePro/commands/wp-insert-break) et `wk replace`, bien qu'un saut ne puisse pas être ajouté sous forme de paragraphe vide à la toute fin d'un tableau.",
     "source_fingerprint": "2a0fbed7487ad598430375ddb7bbb36989e37ccd1ab25d9023f28f164d81f6ea"
+  },
+  {
+    "reference": "ACI0106607",
+    "summary": "Lorsqu’un formulaire était sélectionné dans la boîte de dialogue d’exportation des enregistrements, ses champs et ses variables n’étaient pas ajoutés à la liste des champs disponibles pour l’exportation.",
+    "source_fingerprint": "5bb8c80cd9a9869c6e092e57eb1ee79589a52db6935a4b5fb966ea363df01e9d"
   },
   {
     "reference": "ACI0106608",
@@ -12685,6 +12695,11 @@
     "source_fingerprint": "9e2d7344b73c84a1cc91c584da48569e4215140273c3cbd314fdcad4f6286c39"
   },
   {
+    "reference": "ACI0106696",
+    "summary": "Dans les déploiements client/serveur, le redémarrage du système d’exploitation pendant l’arrêt de 4D Server par le système d’exploitation pouvait afficher plusieurs boîtes de dialogue « Quit 4D Server ».",
+    "source_fingerprint": "8240bfebb8df8854353d9b5ee45b07a1f165616ce4ae14b15616234f35938a40"
+  },
+  {
     "reference": "ACI0106704",
     "summary": "La réponse de chaque gestionnaire de requête HTTP laissait son objet `4D.OutgoingMessage` alloué, ce qui entraînait une augmentation de l’utilisation de la mémoire au fil du traitement des requêtes.",
     "source_fingerprint": "2df5eb63688e88373c1d2af18488134b81ad7003f01378a6ccfe90c4773ceb60"
@@ -12696,27 +12711,57 @@
   },
   {
     "reference": "ACI0106707",
-    "summary": "Après le redimensionnement d'une fenêtre, puis son rétablissement à sa taille d'origine à l'aide des contrôles de la fenêtre, une colonne de list box pouvait conserver une largeur incorrecte au lieu de se redimensionner correctement.",
-    "source_fingerprint": "642a31ba54d81695f67c4c7fb3878317fc502dc10a3fb343860cb1d72c708fba"
+    "summary": "Sous macOS, après avoir maximisé une fenêtre de formulaire, le fait de la restaurer à l’aide des contrôles de la fenêtre pouvait laisser la colonne la plus à droite de la list box avec une largeur incorrecte. Le redimensionnement de la fenêtre en la faisant glisser ne provoquait pas le problème.",
+    "source_fingerprint": "fe804c39b33b51288088c39c021ef427e39448986fe8e46cfddff901b1510cec"
   },
   {
     "reference": "ACI0106712",
-    "summary": "4D Server pouvait planter dans le gestionnaire de connexions HTTP lorsque le serveur web s’arrêtait alors que des connexions HTTPS étaient encore en attente.",
-    "source_fingerprint": "ed8df9282259944176a4cb205fdf69f6499f4e04bfb0fab98f8a181e1700c8a7"
+    "summary": "Sous macOS, 4D Server pouvait planter si le serveur Web était arrêté alors que des connexions HTTPS étaient en attente.",
+    "source_fingerprint": "79966830da59a068b18c6214e268995aae20d62b5fe81f70dc49627dd6eb9bef"
+  },
+  {
+    "reference": "ACI0106713",
+    "summary": "Sous macOS, lorsque le thème Liquid Glass était activé, les modifications apportées à un champ booléen affiché dans une list box de sélection n’étaient pas répercutées dans sa case à cocher.",
+    "source_fingerprint": "4183e37de43b1ac05ba1556099228ed8561dcbd69117b437237b850f0e2d88eb"
   },
   {
     "reference": "ACI0106718",
-    "summary": "Lorsque la génération du typage était demandée depuis la fenêtre du compilateur, l’indicateur de progression ne s’affichait pas pendant l’opération.",
-    "source_fingerprint": "ba89dd1b411da3e7a0dbe85227f62ec4078d277d843e59b6f7821fcdf7635de2"
+    "summary": "Lorsque la génération des déclarations de typage était demandée depuis la fenêtre du compilateur, l’indicateur de progression ne s’affichait pas pendant la génération des déclarations.",
+    "source_fingerprint": "f9075a4bbda0d9ac1275a7b2235790b369b9fe7832b15bb281158360cceffde7"
   },
   {
     "reference": "ACI0106724",
-    "summary": "Sur 4D Remote, l’annulation de la boîte de dialogue de connexion pouvait produire l’erreur -10509.",
-    "source_fingerprint": "0317c9db1a4f29e941d4430ecdad30b97e20a59d145bf05d70847dab082a8d1e"
+    "summary": "Dans les déploiements client/serveur, l’annulation de la boîte de dialogue de connexion sur 4D Remote renvoyait l’erreur `-10509`.",
+    "source_fingerprint": "33285a871342cf5be671bb4e9dcf64309170fa324ceedf15be942fb59b6c96cb"
   },
   {
     "reference": "ACI0106727",
-    "summary": "Le défilement d’un formulaire de sortie classique utilisé par [MODIFY SELECTION](https://developer.4d.com/docs/commands/modify-selection) pouvait entraîner une fuite d’objets GDI.",
-    "source_fingerprint": "15b6ee9e0884c08377289e1c4aa056c87b4d3a4f08784c6ade5b5b1eeb20e501"
+    "summary": "Sous Windows, le défilement d’un formulaire de sortie classique utilisé par [MODIFY SELECTION](https://developer.4d.com/docs/commands/modify-selection) provoquait une fuite d’objets GDI.",
+    "source_fingerprint": "b71b6c289fee8c41b497919f5bbe09ebbb31fd8a27cc8a3a42aa91a35d96e3fd"
+  },
+  {
+    "reference": "ACI0106731",
+    "summary": "Dans les déploiements client/serveur, la réception d’une requête REST ou Web invalide alors que la fenêtre d’administration du serveur était ouverte provoquait l’affichage d’une boîte de dialogue signalant une erreur interne de processus de minuterie lors de la sauvegarde suivante. La requête n’affichait aucun message immédiat et la sauvegarde s’exécutait quand même ; fermer la fenêtre d’administration évitait l’erreur.",
+    "source_fingerprint": "00eb1d173752dc7c81802df0789c2060cc79b1ff00a0abc149dab091b04406dc"
+  },
+  {
+    "reference": "ACI0106733",
+    "summary": "Le serveur HTTPS ne négociait pas le groupe hybride d’échange de clés post-quantique `X25519MLKEM768`, même si sa version d’OpenSSL prenait en charge la cryptographie post-quantique.",
+    "source_fingerprint": "8944c9879d3d2420a088f1eac262d2287249f454d909dfb6ce8b6b88f4c8436c"
+  },
+  {
+    "reference": "ACI0106739",
+    "summary": "Dans `tool4d`, [Create deployment license](https://developer.4d.com/docs/commands/create-deployment-license) plantait lorsque le fichier de licence n’avait pas été mis à jour, au lieu de renvoyer une erreur.",
+    "source_fingerprint": "91daddd159fe9977749966332e4ea95c85febda3792f5fa72326816670201d01"
+  },
+  {
+    "reference": "ACI0106744",
+    "summary": "Sous Windows Server 2019, les clients ne pouvaient pas se connecter à 4D Server via la couche QUIC, et les mises à jour automatiques des clients échouaient également. Windows Server 2022 et 2025 n’étaient pas concernés.",
+    "source_fingerprint": "a329ac2dc343dd81cd6649caa07fb1680405e6a4d65a18d1ee90d9184506dcf7"
+  },
+  {
+    "reference": "ACI0106756",
+    "summary": "Sous Windows, [OPEN PRINTING JOB](https://developer.4d.com/docs/commands/open-printing-job) ou [WP PRINT](https://developer.4d.com/docs/WritePro/commands/wp-print) pouvait renvoyer l’erreur 3122 avec certains pilotes d’imprimante.",
+    "source_fingerprint": "0e221c650992b06486a0aff8ed609d396a2b5479052bf845919d781d124fe83c"
   }
 ]
