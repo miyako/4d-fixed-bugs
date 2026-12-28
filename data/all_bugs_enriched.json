@@ -14225,6 +14225,13 @@
     "commands": []
   },
   {
+    "reference": "ACI0106579",
+    "summary": "When a project was compiled with Tool4D, [Begin SQL](https://developer.4d.com/docs/commands/begin-sql) could not access local variables, so SQL statements could not use values defined in the calling method.",
+    "commands": [
+      "Begin SQL"
+    ]
+  },
+  {
     "reference": "ACI0106581",
     "summary": "After session privileges were set through the host's web server, handling a REST request on a component's web server reset those privileges, so the session lost its access rights.",
     "commands": []
