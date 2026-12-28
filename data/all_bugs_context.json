@@ -36955,6 +36955,20 @@
     "matched_commands": []
   },
   {
+    "reference": "ACI0106579",
+    "raw_summary": "Begin SQL cannot access local variables when the project is compiled by Tool4D",
+    "versions": [
+      "21"
+    ],
+    "jp_notes": [],
+    "matched_commands": [
+      {
+        "title": "Begin SQL",
+        "url": "https://developer.4d.com/docs/commands/begin-sql"
+      }
+    ]
+  },
+  {
     "reference": "ACI0106581",
     "raw_summary": "Privileges are lost after requesting REST resource to the component's WebServer",
     "versions": [
@@ -37514,6 +37528,7 @@
     "reference": "ACI0106692",
     "raw_summary": "The image data of 4D Write Pro documents stored in an object field stays allocated after a sequential QUERY or a record loop, and is not released by FLUSH CACHE(*)",
     "versions": [
+      "21",
       "21_r4",
       "21_r4_hf2",
       "21_r5"
@@ -37752,6 +37767,7 @@
     "reference": "ACI0106756",
     "raw_summary": "[Regression] Since 21.2 and 21 R4, printing fails on Windows: OPEN PRINTING JOB and WP PRINT raise error 3122 (PTConvertDevModeToPrintTicket, 0x80050001)",
     "versions": [
+      "21",
       "21_r4"
     ],
     "jp_notes": [

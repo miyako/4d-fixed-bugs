@@ -12490,6 +12490,11 @@
     "source_fingerprint": "004f6e159c242a152f4529320224c40a3bb5ab177f0c431f5bb9725217404b50"
   },
   {
+    "reference": "ACI0106579",
+    "summary": "Lorsqu’un projet était compilé avec Tool4D, [Begin SQL](https://developer.4d.com/docs/commands/begin-sql) ne pouvait pas accéder aux variables locales, si bien que les instructions SQL ne pouvaient pas utiliser les valeurs définies dans la méthode appelante.",
+    "source_fingerprint": "cb30934ac23486d8fe308c41054882331ad301b7c8859ee7f6c08ef1dbe7062d"
+  },
+  {
     "reference": "ACI0106581",
     "summary": "Après la définition des privilèges de session via le serveur web de l'hôte, le traitement d'une requête REST sur le serveur web d'un composant réinitialisait ces privilèges, de sorte que la session perdait ses droits d'accès.",
     "source_fingerprint": "b886104b91564c147edeca005c70e8bd3fb37a395582ece508c8f7a70da4ee91"

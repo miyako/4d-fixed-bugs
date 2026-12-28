@@ -464,7 +464,7 @@ branch	20_r9_hf3	not_found	404	9379	0
 branch	20_r9_hf4	not_found	404	9379	0
 branch	20_r9_hf5	not_found	404	9379	0
 branch	20_r9_hf6	not_found	404	9379	0
-branch	21	found	200	4190	12
+branch	21	found	200	5213	15
 branch	21.1	not_found	404	9379	0
 branch	21.1_hf1	not_found	404	9379	0
 branch	21.1_hf2	not_found	404	9379	0
@@ -591,7 +591,7 @@ branch	21_r5_hf3	not_found	404	9379	0
 branch	21_r5_hf4	not_found	404	9379	0
 branch	21_r5_hf5	not_found	404	9379	0
 branch	21_r5_hf6	not_found	404	9379	0
-branch	21_r6	not_found	404	9379	0
+branch	21_r6	found	200	716	0
 branch	21_r6_hf1	not_found	404	9379	0
 branch	21_r6_hf2	not_found	404	9379	0
 branch	21_r6_hf3	not_found	404	9379	0

@@ -12490,6 +12490,11 @@
     "source_fingerprint": "2f612550303772c906f8589c064b5600b440d8b285f435607f55f8c4d58f6d4c"
   },
   {
+    "reference": "ACI0106579",
+    "summary": "プロジェクトを Tool4D でコンパイルした場合、[Begin SQL](https://developer.4d.com/docs/ja/commands/begin-sql)からローカル変数にアクセスできず、SQL 文で呼び出し元メソッド内で定義された値を使用できませんでした。",
+    "source_fingerprint": "9b46cbe2ddd26eb514586917eb19cdea05fa07a829439cccbb07465caeb8a2c0"
+  },
+  {
     "reference": "ACI0106581",
     "summary": "ホストの Web サーバーでセッションの権限を設定した後、コンポーネントの Web サーバーで REST リクエストを処理すると、その権限がリセットされ、セッションがアクセス権を失っていました。",
     "source_fingerprint": "516c5f33459544f4b6ad850f3cfd9a02bd7cebce1b5396b69a2919e767fc25a8"
